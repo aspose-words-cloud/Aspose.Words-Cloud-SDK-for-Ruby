@@ -29,7 +29,7 @@ module AsposeWordsCloud
   # Response model for compare_document_online operation.
   #
   class CompareDocumentOnlineResponse
-    # The REST response with a document description.
+    # The REST response with a description of the document produced by the comparison.
     attr_accessor :model
 
     # The document after modification.

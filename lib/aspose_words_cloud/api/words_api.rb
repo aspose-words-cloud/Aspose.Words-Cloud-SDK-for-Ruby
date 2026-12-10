@@ -529,7 +529,7 @@ module AsposeWordsCloud
 
     # Compares two documents.
     # @param request CompareDocumentRequest
-    # @return [DocumentResponse]
+    # @return [CompareDocumentResponse]
     def compare_document(request)
         begin
         data, _status_code, _headers = compare_document_with_http_info(request)
@@ -546,8 +546,8 @@ module AsposeWordsCloud
 
     # Compares two documents.
     # @param request CompareDocumentRequest
-    # @return [Array<(DocumentResponse, Fixnum, Hash)>]
-    # DocumentResponse, response status code and response headers
+    # @return [Array<(CompareDocumentResponse, Fixnum, Hash)>]
+    # CompareDocumentResponse, response status code and response headers
     private def compare_document_with_http_info(request)
         raise ArgumentError, 'Incorrect request type' unless request.is_a? CompareDocumentRequest
 
@@ -560,7 +560,7 @@ module AsposeWordsCloud
                                                         header_params: request_data[:'header_params'],
                                                         query_params: request_data[:'query_params'],
                                                         body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+                                                        return_type: 'CompareDocumentResponse')
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#compare_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -610,7 +610,7 @@ module AsposeWordsCloud
         end
 
         mp_data = CompareDocumentOnlineResponse.new()
-        mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
+        mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'CompareDocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
     end

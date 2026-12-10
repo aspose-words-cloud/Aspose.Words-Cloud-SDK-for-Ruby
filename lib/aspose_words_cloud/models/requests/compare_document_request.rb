@@ -218,11 +218,11 @@ module AsposeWordsCloud
 
     # Get response type
     def get_response_type
-      'DocumentResponse'
+      'CompareDocumentResponse'
     end
 
     def deserialize_response(api_client, body, headers)
-      api_client.deserialize(body, headers, 'DocumentResponse')
+      api_client.deserialize(body, headers, 'CompareDocumentResponse')
     end
   end
 end

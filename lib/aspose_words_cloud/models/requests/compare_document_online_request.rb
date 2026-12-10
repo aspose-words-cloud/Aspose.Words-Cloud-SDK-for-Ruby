@@ -222,7 +222,7 @@ module AsposeWordsCloud
     def deserialize_response(api_client, body, headers)
       mp_data = CompareDocumentOnlineResponse.new()
       multipart_data = api_client.deserialize_multipart(body, headers)
-      mp_data.model = multipart_data['Model'].nil? ? nil : api_client.deserialize(multipart_data['Model'][:data], multipart_data['Model'][:headers], 'DocumentResponse')
+      mp_data.model = multipart_data['Model'].nil? ? nil : api_client.deserialize(multipart_data['Model'][:data], multipart_data['Model'][:headers], 'CompareDocumentResponse')
       mp_data.document = multipart_data['Document'].nil? ? nil : api_client.parse_files_collection(multipart_data['Document'][:data], multipart_data['Document'][:headers])
             mp_data
     end
