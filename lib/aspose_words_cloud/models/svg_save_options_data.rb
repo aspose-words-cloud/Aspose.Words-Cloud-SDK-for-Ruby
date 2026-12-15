@@ -399,7 +399,7 @@ module AsposeWordsCloud
       return false unless color_mode_validator.valid?(@color_mode)
       numeral_format_validator = EnumAttributeValidator.new('String', ["European", "ArabicIndic", "EasternArabicIndic", "Context", "System"])
       return false unless numeral_format_validator.valid?(@numeral_format)
-      text_output_mode_validator = EnumAttributeValidator.new('String', ["UseSvgFonts", "UseTargetMachineFonts", "UsePlacedGlyphs"])
+      text_output_mode_validator = EnumAttributeValidator.new('String', ["UseSvgFonts", "UseTargetMachineFonts", "UsePlacedGlyphs", "UseWebFonts"])
       return false unless text_output_mode_validator.valid?(@text_output_mode)
 
       return true
@@ -492,7 +492,7 @@ module AsposeWordsCloud
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] text_output_mode Object to be assigned
     def text_output_mode=(text_output_mode)
-      validator = EnumAttributeValidator.new('String', ["UseSvgFonts", "UseTargetMachineFonts", "UsePlacedGlyphs"])
+      validator = EnumAttributeValidator.new('String', ["UseSvgFonts", "UseTargetMachineFonts", "UsePlacedGlyphs", "UseWebFonts"])
       if text_output_mode.to_i == 0
         unless validator.valid?(text_output_mode)
           raise ArgumentError, "invalid value for 'text_output_mode', must be one of #{validator.allowable_values}."
