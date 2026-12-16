@@ -13,6 +13,12 @@ This repository contains Aspose.Words Cloud SDK for Ruby source code. This SDK a
 * Watermarks and protection
 * Full read & write access to Document Object Model, including sections, paragraphs, text, images, tables, headers/footers and many others
 
+## Enhancements in Version 26.12
+
+- Added 'InsertDrawingObjectByReference' method to insert a drawing object with the image passed as 'FileReference': a storage path in the document folder or its subfolders, a public HTTP(S) URL, or a request part.
+- Added 'CompareDocumentResponse' class with 'RevisionsCount' property, returned by 'CompareDocument' and 'CompareDocumentOnline' methods to report the number of revisions created by the comparison.
+
+
 ## Enhancements in Version 26.10
 
 - Added 'AdvancedOptions' property for CompareData class.
@@ -445,7 +451,7 @@ To use Aspose Words for Cloud Ruby SDK you need to register an account with [Asp
 To install this package do the following:
 update your Gemfile
 ```ruby
-gem 'aspose_words_cloud', '~> 26.11'
+gem 'aspose_words_cloud', '~> 26.12'
 ```
 or install directly
 ```bash
@@ -470,7 +476,7 @@ In case when method's result is file then Tempfile class is used to store data. 
 [Tests](tests/) contain various examples of using the SDK.
 
 ## Dependencies
-- Ruby 2.6 or later
+- Ruby 3.3 or later
 - referenced packages (see [here](Gemfile) for more details)
 
 ## Licensing
