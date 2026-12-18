@@ -38,7 +38,7 @@ def publishGem()
 				}
 				
 				stage('clean-compiled'){
-					sh "rm -rf %s"
+					sh "rm -f aspose_words_cloud-*.gem ~/.gem/credentials"
 				}
 				} finally {
 					sh "chown -R ${agentUid}:${agentGid} ."

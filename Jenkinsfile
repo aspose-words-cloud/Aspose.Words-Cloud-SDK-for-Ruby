@@ -48,7 +48,7 @@ def runtests(dockerImageVersion)
                     }
                     stage('build'){
                             sh "mkdir testReports"
-                            sh "bundle install"
+                            sh "bundle install --quiet"
                     }
                 
                     stage('tests'){   
@@ -64,7 +64,7 @@ def runtests(dockerImageVersion)
                     }
                     
                     stage('clean-compiled'){
-                        sh "rm -rf %s"
+                        sh "rm -rf testReports"
                     }
                     } finally {
                         sh "chown -R ${agentUid}:${agentGid} ."

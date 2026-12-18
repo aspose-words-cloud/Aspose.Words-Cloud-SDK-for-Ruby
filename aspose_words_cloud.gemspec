@@ -14,6 +14,8 @@ Gem::Specification.new do |s|
   s.add_runtime_dependency 'faraday', '~> 1.9', '>= 1.9.3'
   s.add_runtime_dependency 'marcel', '>= 1.0.0'
   s.add_runtime_dependency 'multipart-parser', '>= 0.1.1'
+  # base64 is no longer a default gem since Ruby 3.4.
+  s.add_runtime_dependency 'base64'
   
   s.add_development_dependency 'minitest', '~> 6.0'
 
