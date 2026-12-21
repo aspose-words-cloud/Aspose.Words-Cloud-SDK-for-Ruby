@@ -796,11 +796,11 @@ module AsposeWordsCloud
     # @return [nil]
     def copy_file(request)
         begin
-        data, _status_code, _headers = copy_file_with_http_info(request)
+        _data, _status_code, _headers = copy_file_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = copy_file_with_http_info(request)
+            _data, _status_code, _headers = copy_file_with_http_info(request)
             else
             raise
             end
@@ -837,11 +837,11 @@ module AsposeWordsCloud
     # @return [nil]
     def copy_folder(request)
         begin
-        data, _status_code, _headers = copy_folder_with_http_info(request)
+        _data, _status_code, _headers = copy_folder_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = copy_folder_with_http_info(request)
+            _data, _status_code, _headers = copy_folder_with_http_info(request)
             else
             raise
             end
@@ -1052,11 +1052,11 @@ module AsposeWordsCloud
     # @return [nil]
     def create_folder(request)
         begin
-        data, _status_code, _headers = create_folder_with_http_info(request)
+        _data, _status_code, _headers = create_folder_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = create_folder_with_http_info(request)
+            _data, _status_code, _headers = create_folder_with_http_info(request)
             else
             raise
             end
@@ -1269,11 +1269,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_bookmark(request)
         begin
-        data, _status_code, _headers = delete_bookmark_with_http_info(request)
+        _data, _status_code, _headers = delete_bookmark_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_bookmark_with_http_info(request)
+            _data, _status_code, _headers = delete_bookmark_with_http_info(request)
             else
             raise
             end
@@ -1353,11 +1353,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_bookmarks(request)
         begin
-        data, _status_code, _headers = delete_bookmarks_with_http_info(request)
+        _data, _status_code, _headers = delete_bookmarks_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_bookmarks_with_http_info(request)
+            _data, _status_code, _headers = delete_bookmarks_with_http_info(request)
             else
             raise
             end
@@ -1621,11 +1621,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_comment(request)
         begin
-        data, _status_code, _headers = delete_comment_with_http_info(request)
+        _data, _status_code, _headers = delete_comment_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_comment_with_http_info(request)
+            _data, _status_code, _headers = delete_comment_with_http_info(request)
             else
             raise
             end
@@ -1705,11 +1705,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_comments(request)
         begin
-        data, _status_code, _headers = delete_comments_with_http_info(request)
+        _data, _status_code, _headers = delete_comments_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_comments_with_http_info(request)
+            _data, _status_code, _headers = delete_comments_with_http_info(request)
             else
             raise
             end
@@ -1789,11 +1789,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_custom_xml_part(request)
         begin
-        data, _status_code, _headers = delete_custom_xml_part_with_http_info(request)
+        _data, _status_code, _headers = delete_custom_xml_part_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_custom_xml_part_with_http_info(request)
+            _data, _status_code, _headers = delete_custom_xml_part_with_http_info(request)
             else
             raise
             end
@@ -1873,11 +1873,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_custom_xml_parts(request)
         begin
-        data, _status_code, _headers = delete_custom_xml_parts_with_http_info(request)
+        _data, _status_code, _headers = delete_custom_xml_parts_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_custom_xml_parts_with_http_info(request)
+            _data, _status_code, _headers = delete_custom_xml_parts_with_http_info(request)
             else
             raise
             end
@@ -1957,11 +1957,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_document_property(request)
         begin
-        data, _status_code, _headers = delete_document_property_with_http_info(request)
+        _data, _status_code, _headers = delete_document_property_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_document_property_with_http_info(request)
+            _data, _status_code, _headers = delete_document_property_with_http_info(request)
             else
             raise
             end
@@ -2041,11 +2041,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_drawing_object(request)
         begin
-        data, _status_code, _headers = delete_drawing_object_with_http_info(request)
+        _data, _status_code, _headers = delete_drawing_object_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_drawing_object_with_http_info(request)
+            _data, _status_code, _headers = delete_drawing_object_with_http_info(request)
             else
             raise
             end
@@ -2125,11 +2125,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_field(request)
         begin
-        data, _status_code, _headers = delete_field_with_http_info(request)
+        _data, _status_code, _headers = delete_field_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_field_with_http_info(request)
+            _data, _status_code, _headers = delete_field_with_http_info(request)
             else
             raise
             end
@@ -2209,11 +2209,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_fields(request)
         begin
-        data, _status_code, _headers = delete_fields_with_http_info(request)
+        _data, _status_code, _headers = delete_fields_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_fields_with_http_info(request)
+            _data, _status_code, _headers = delete_fields_with_http_info(request)
             else
             raise
             end
@@ -2293,11 +2293,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_file(request)
         begin
-        data, _status_code, _headers = delete_file_with_http_info(request)
+        _data, _status_code, _headers = delete_file_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_file_with_http_info(request)
+            _data, _status_code, _headers = delete_file_with_http_info(request)
             else
             raise
             end
@@ -2334,11 +2334,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_folder(request)
         begin
-        data, _status_code, _headers = delete_folder_with_http_info(request)
+        _data, _status_code, _headers = delete_folder_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_folder_with_http_info(request)
+            _data, _status_code, _headers = delete_folder_with_http_info(request)
             else
             raise
             end
@@ -2375,11 +2375,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_footnote(request)
         begin
-        data, _status_code, _headers = delete_footnote_with_http_info(request)
+        _data, _status_code, _headers = delete_footnote_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_footnote_with_http_info(request)
+            _data, _status_code, _headers = delete_footnote_with_http_info(request)
             else
             raise
             end
@@ -2459,11 +2459,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_form_field(request)
         begin
-        data, _status_code, _headers = delete_form_field_with_http_info(request)
+        _data, _status_code, _headers = delete_form_field_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_form_field_with_http_info(request)
+            _data, _status_code, _headers = delete_form_field_with_http_info(request)
             else
             raise
             end
@@ -2543,11 +2543,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_header_footer(request)
         begin
-        data, _status_code, _headers = delete_header_footer_with_http_info(request)
+        _data, _status_code, _headers = delete_header_footer_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_header_footer_with_http_info(request)
+            _data, _status_code, _headers = delete_header_footer_with_http_info(request)
             else
             raise
             end
@@ -2627,11 +2627,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_headers_footers(request)
         begin
-        data, _status_code, _headers = delete_headers_footers_with_http_info(request)
+        _data, _status_code, _headers = delete_headers_footers_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_headers_footers_with_http_info(request)
+            _data, _status_code, _headers = delete_headers_footers_with_http_info(request)
             else
             raise
             end
@@ -2711,11 +2711,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_macros(request)
         begin
-        data, _status_code, _headers = delete_macros_with_http_info(request)
+        _data, _status_code, _headers = delete_macros_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_macros_with_http_info(request)
+            _data, _status_code, _headers = delete_macros_with_http_info(request)
             else
             raise
             end
@@ -2795,11 +2795,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_office_math_object(request)
         begin
-        data, _status_code, _headers = delete_office_math_object_with_http_info(request)
+        _data, _status_code, _headers = delete_office_math_object_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_office_math_object_with_http_info(request)
+            _data, _status_code, _headers = delete_office_math_object_with_http_info(request)
             else
             raise
             end
@@ -2879,11 +2879,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_office_math_objects(request)
         begin
-        data, _status_code, _headers = delete_office_math_objects_with_http_info(request)
+        _data, _status_code, _headers = delete_office_math_objects_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_office_math_objects_with_http_info(request)
+            _data, _status_code, _headers = delete_office_math_objects_with_http_info(request)
             else
             raise
             end
@@ -2963,11 +2963,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_paragraph(request)
         begin
-        data, _status_code, _headers = delete_paragraph_with_http_info(request)
+        _data, _status_code, _headers = delete_paragraph_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_paragraph_with_http_info(request)
+            _data, _status_code, _headers = delete_paragraph_with_http_info(request)
             else
             raise
             end
@@ -3223,11 +3223,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_run(request)
         begin
-        data, _status_code, _headers = delete_run_with_http_info(request)
+        _data, _status_code, _headers = delete_run_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_run_with_http_info(request)
+            _data, _status_code, _headers = delete_run_with_http_info(request)
             else
             raise
             end
@@ -3307,11 +3307,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_section(request)
         begin
-        data, _status_code, _headers = delete_section_with_http_info(request)
+        _data, _status_code, _headers = delete_section_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_section_with_http_info(request)
+            _data, _status_code, _headers = delete_section_with_http_info(request)
             else
             raise
             end
@@ -3391,11 +3391,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_structured_document_tag(request)
         begin
-        data, _status_code, _headers = delete_structured_document_tag_with_http_info(request)
+        _data, _status_code, _headers = delete_structured_document_tag_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_structured_document_tag_with_http_info(request)
+            _data, _status_code, _headers = delete_structured_document_tag_with_http_info(request)
             else
             raise
             end
@@ -3475,11 +3475,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_table(request)
         begin
-        data, _status_code, _headers = delete_table_with_http_info(request)
+        _data, _status_code, _headers = delete_table_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_table_with_http_info(request)
+            _data, _status_code, _headers = delete_table_with_http_info(request)
             else
             raise
             end
@@ -3516,11 +3516,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_table_cell(request)
         begin
-        data, _status_code, _headers = delete_table_cell_with_http_info(request)
+        _data, _status_code, _headers = delete_table_cell_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_table_cell_with_http_info(request)
+            _data, _status_code, _headers = delete_table_cell_with_http_info(request)
             else
             raise
             end
@@ -3643,11 +3643,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_table_row(request)
         begin
-        data, _status_code, _headers = delete_table_row_with_http_info(request)
+        _data, _status_code, _headers = delete_table_row_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_table_row_with_http_info(request)
+            _data, _status_code, _headers = delete_table_row_with_http_info(request)
             else
             raise
             end
@@ -10389,11 +10389,11 @@ module AsposeWordsCloud
     # @return [nil]
     def insert_section(request)
         begin
-        data, _status_code, _headers = insert_section_with_http_info(request)
+        _data, _status_code, _headers = insert_section_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = insert_section_with_http_info(request)
+            _data, _status_code, _headers = insert_section_with_http_info(request)
             else
             raise
             end
@@ -11181,11 +11181,11 @@ module AsposeWordsCloud
     # @return [nil]
     def link_header_footers_to_previous(request)
         begin
-        data, _status_code, _headers = link_header_footers_to_previous_with_http_info(request)
+        _data, _status_code, _headers = link_header_footers_to_previous_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = link_header_footers_to_previous_with_http_info(request)
+            _data, _status_code, _headers = link_header_footers_to_previous_with_http_info(request)
             else
             raise
             end
@@ -11310,11 +11310,11 @@ module AsposeWordsCloud
     # @return [nil]
     def merge_with_next(request)
         begin
-        data, _status_code, _headers = merge_with_next_with_http_info(request)
+        _data, _status_code, _headers = merge_with_next_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = merge_with_next_with_http_info(request)
+            _data, _status_code, _headers = merge_with_next_with_http_info(request)
             else
             raise
             end
@@ -11394,11 +11394,11 @@ module AsposeWordsCloud
     # @return [nil]
     def move_file(request)
         begin
-        data, _status_code, _headers = move_file_with_http_info(request)
+        _data, _status_code, _headers = move_file_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = move_file_with_http_info(request)
+            _data, _status_code, _headers = move_file_with_http_info(request)
             else
             raise
             end
@@ -11435,11 +11435,11 @@ module AsposeWordsCloud
     # @return [nil]
     def move_folder(request)
         begin
-        data, _status_code, _headers = move_folder_with_http_info(request)
+        _data, _status_code, _headers = move_folder_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = move_folder_with_http_info(request)
+            _data, _status_code, _headers = move_folder_with_http_info(request)
             else
             raise
             end
@@ -11476,11 +11476,11 @@ module AsposeWordsCloud
     # @return [nil]
     def optimize_document(request)
         begin
-        data, _status_code, _headers = optimize_document_with_http_info(request)
+        _data, _status_code, _headers = optimize_document_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = optimize_document_with_http_info(request)
+            _data, _status_code, _headers = optimize_document_with_http_info(request)
             else
             raise
             end
@@ -12508,11 +12508,11 @@ module AsposeWordsCloud
     # @return [nil]
     def reset_cache(request)
         begin
-        data, _status_code, _headers = reset_cache_with_http_info(request)
+        _data, _status_code, _headers = reset_cache_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = reset_cache_with_http_info(request)
+            _data, _status_code, _headers = reset_cache_with_http_info(request)
             else
             raise
             end
@@ -15241,7 +15241,7 @@ module AsposeWordsCloud
             @rsa_key = rsa = create_rsa_key(modulus, exponent)
         end
 
-        Base64.encode64(@rsa_key.public_encrypt(data.to_s.force_encoding("utf-8")))
+        Base64.encode64(@rsa_key.public_encrypt(data.to_s.dup.force_encoding("utf-8")))
     end
 
      #
@@ -15259,7 +15259,7 @@ module AsposeWordsCloud
       config = @api_client.config
       request_url = "/v4.0/words/connect/token"
       post_data = "grant_type=client_credentials" + "&client_id=" + config.client_data['ClientId'] + "&client_secret=" + config.client_data['ClientSecret']
-      data, status_code, header = @api_client.call_api(:POST, request_url, :body => post_data, :return_type => 'Object',  :header_params => {'Content-Type': 'application/x-www-form-urlencoded'})
+      data, _status_code, _header = @api_client.call_api(:POST, request_url, :body => post_data, :return_type => 'Object',  :header_params => {'Content-Type': 'application/x-www-form-urlencoded'})
       @api_client.config.access_token = data[:access_token]
     end
 

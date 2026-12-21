@@ -129,7 +129,8 @@ module AsposeWordsCloud
         return URI.join(baseUrl, path).to_s
       end
 
-      p = URI::Parser.new
+      # Ruby 3.4+ switched URI::Parser to RFC 3986, whose escape is obsolete; keep the RFC 2396 escaping.
+      p = defined?(URI::RFC2396_PARSER) ? URI::RFC2396_PARSER : URI::Parser.new
       URI.join(baseUrl, "/v4.0/", p.escape(path)).to_s
     end
 

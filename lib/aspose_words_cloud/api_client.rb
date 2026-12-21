@@ -297,7 +297,7 @@ module AsposeWordsCloud
       reader = MultipartParser::Reader.new(MultipartParser::Reader::extract_boundary_value(content_type))
 
       reader.on_part do |part|
-        part_data = { data: "", headers: part.headers }
+        part_data = { data: +"", headers: part.headers }
         parts << part_data
         part.on_data do |partial_data|
           part_data[:data] << partial_data
