@@ -46,10 +46,10 @@ module AsposeWordsCloud
     end
 
     def resultOf
-      part = ""
-      part.concat("resultOf(".force_encoding('UTF-8'))
+      part = +''
+      part.concat('resultOf(')
       part.concat(self.request_id.force_encoding('UTF-8'))
-      part.concat(")".force_encoding('UTF-8'))
+      part.concat(')')
       part
     end
 

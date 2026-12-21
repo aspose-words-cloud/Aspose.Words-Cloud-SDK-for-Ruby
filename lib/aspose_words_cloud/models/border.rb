@@ -63,8 +63,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -122,29 +121,42 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'BorderType')
         self.border_type = attributes[:'BorderType']
       end
+
+
 
       if attributes.key?(:'Color')
         self.color = attributes[:'Color']
       end
 
+
+
       if attributes.key?(:'DistanceFromText')
         self.distance_from_text = attributes[:'DistanceFromText']
       end
+
+
 
       if attributes.key?(:'LineStyle')
         self.line_style = attributes[:'LineStyle']
       end
 
+
+
       if attributes.key?(:'LineWidth')
         self.line_width = attributes[:'LineWidth']
       end
 
+
+
       if attributes.key?(:'Shadow')
         self.shadow = attributes[:'Shadow']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -152,8 +164,10 @@ module AsposeWordsCloud
     def valid?
       border_type_validator = EnumAttributeValidator.new('String', ["Bottom", "Left", "Right", "Top", "Horizontal", "Vertical", "DiagonalDown", "DiagonalUp", "None"])
       return false unless border_type_validator.valid?(@border_type)
+
       line_style_validator = EnumAttributeValidator.new('String', ["None", "Single", "Thick", "Double", "Hairline", "Dot", "DashLargeGap", "DotDash", "DotDotDash", "Triple", "ThinThickSmallGap", "ThickThinSmallGap", "ThinThickThinSmallGap", "ThinThickMediumGap", "ThickThinMediumGap", "ThinThickThinMediumGap", "ThinThickLargeGap", "ThickThinLargeGap", "ThinThickThinLargeGap", "Wave", "DoubleWave", "DashSmallGap", "DashDotStroker", "Emboss3D", "Engrave3D", "Outset", "Inset"])
       return false unless line_style_validator.valid?(@line_style)
+
 
       return true
     end
@@ -166,6 +180,7 @@ module AsposeWordsCloud
         unless validator.valid?(border_type)
           raise ArgumentError, "invalid value for 'border_type', must be one of #{validator.allowable_values}."
         end
+
         @border_type = border_type
       else
         @border_type = validator.allowable_values[border_type.to_i]
@@ -180,17 +195,18 @@ module AsposeWordsCloud
         unless validator.valid?(line_style)
           raise ArgumentError, "invalid value for 'line_style', must be one of #{validator.allowable_values}."
         end
+
         @line_style = line_style
       else
         @line_style = validator.allowable_values[line_style.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           border_type == other.border_type &&
@@ -218,6 +234,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -300,6 +317,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -323,16 +341,12 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
-      end
-      unless self.color.nil?
-          self.color.validate
-      end
+    def validate
+      self.link&.validate
+      self.color&.validate
 
     end
 

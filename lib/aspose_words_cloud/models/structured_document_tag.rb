@@ -167,8 +167,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -264,103 +263,150 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'NodeId')
         self.node_id = attributes[:'NodeId']
       end
 
-      if attributes.key?(:'ListItems')
-        if (value = attributes[:'ListItems']).is_a?(Array)
-          self.list_items = value
-        end
+
+
+      if attributes.key?(:'ListItems') && (value = attributes[:'ListItems']).is_a?(Array)
+        self.list_items = value
       end
+
+
 
       if attributes.key?(:'Checked')
         self.checked = attributes[:'Checked']
       end
 
+
+
       if attributes.key?(:'Appearance')
         self.appearance = attributes[:'Appearance']
       end
+
+
 
       if attributes.key?(:'DateDisplayLocale')
         self.date_display_locale = attributes[:'DateDisplayLocale']
       end
 
+
+
       if attributes.key?(:'DateDisplayFormat')
         self.date_display_format = attributes[:'DateDisplayFormat']
       end
+
+
 
       if attributes.key?(:'FullDate')
         self.full_date = attributes[:'FullDate']
       end
 
+
+
       if attributes.key?(:'Title')
         self.title = attributes[:'Title']
       end
+
+
 
       if attributes.key?(:'DateStorageFormat')
         self.date_storage_format = attributes[:'DateStorageFormat']
       end
 
+
+
       if attributes.key?(:'BuildingBlockGallery')
         self.building_block_gallery = attributes[:'BuildingBlockGallery']
       end
+
+
 
       if attributes.key?(:'BuildingBlockCategory')
         self.building_block_category = attributes[:'BuildingBlockCategory']
       end
 
+
+
       if attributes.key?(:'Multiline')
         self.multiline = attributes[:'Multiline']
       end
+
+
 
       if attributes.key?(:'Color')
         self.color = attributes[:'Color']
       end
 
+
+
       if attributes.key?(:'StyleName')
         self.style_name = attributes[:'StyleName']
       end
+
+
 
       if attributes.key?(:'CalendarType')
         self.calendar_type = attributes[:'CalendarType']
       end
 
+
+
       if attributes.key?(:'IsTemporary')
         self.is_temporary = attributes[:'IsTemporary']
       end
+
+
 
       if attributes.key?(:'PlaceholderName')
         self.placeholder_name = attributes[:'PlaceholderName']
       end
 
+
+
       if attributes.key?(:'LockContentControl')
         self.lock_content_control = attributes[:'LockContentControl']
       end
+
+
 
       if attributes.key?(:'LockContents')
         self.lock_contents = attributes[:'LockContents']
       end
 
+
+
       if attributes.key?(:'IsShowingPlaceholderText')
         self.is_showing_placeholder_text = attributes[:'IsShowingPlaceholderText']
       end
+
+
 
       if attributes.key?(:'Tag')
         self.tag = attributes[:'Tag']
       end
 
+
+
       if attributes.key?(:'Id')
         self.id = attributes[:'Id']
       end
+
+
 
       if attributes.key?(:'Level')
         self.level = attributes[:'Level']
       end
 
+
+
       if attributes.key?(:'SdtType')
         self.sdt_type = attributes[:'SdtType']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -368,14 +414,19 @@ module AsposeWordsCloud
     def valid?
       appearance_validator = EnumAttributeValidator.new('String', ["BoundingBox", "Default", "Tags", "Hidden"])
       return false unless appearance_validator.valid?(@appearance)
+
       date_storage_format_validator = EnumAttributeValidator.new('String', ["Date", "DateTime", "Default", "Text"])
       return false unless date_storage_format_validator.valid?(@date_storage_format)
+
       calendar_type_validator = EnumAttributeValidator.new('String', ["Default", "Gregorian", "GregorianArabic", "GregorianMeFrench", "GregorianUs", "GregorianXlitEnglish", "GregorianXlitFrench", "Hebrew", "Hijri", "Japan", "Korea", "None", "Saka", "Taiwan", "Thai"])
       return false unless calendar_type_validator.valid?(@calendar_type)
+
       level_validator = EnumAttributeValidator.new('String', ["Unknown", "Inline", "Block", "Row", "Cell"])
       return false unless level_validator.valid?(@level)
+
       sdt_type_validator = EnumAttributeValidator.new('String', ["None", "Bibliography", "Citation", "Equation", "DropDownList", "ComboBox", "Date", "BuildingBlockGallery", "DocPartObj", "Group", "Picture", "RichText", "PlainText", "Checkbox", "RepeatingSection", "RepeatingSectionItem", "EntityPicker"])
       return false unless sdt_type_validator.valid?(@sdt_type)
+
 
       return true
     end
@@ -388,6 +439,7 @@ module AsposeWordsCloud
         unless validator.valid?(appearance)
           raise ArgumentError, "invalid value for 'appearance', must be one of #{validator.allowable_values}."
         end
+
         @appearance = appearance
       else
         @appearance = validator.allowable_values[appearance.to_i]
@@ -402,6 +454,7 @@ module AsposeWordsCloud
         unless validator.valid?(date_storage_format)
           raise ArgumentError, "invalid value for 'date_storage_format', must be one of #{validator.allowable_values}."
         end
+
         @date_storage_format = date_storage_format
       else
         @date_storage_format = validator.allowable_values[date_storage_format.to_i]
@@ -416,6 +469,7 @@ module AsposeWordsCloud
         unless validator.valid?(calendar_type)
           raise ArgumentError, "invalid value for 'calendar_type', must be one of #{validator.allowable_values}."
         end
+
         @calendar_type = calendar_type
       else
         @calendar_type = validator.allowable_values[calendar_type.to_i]
@@ -430,6 +484,7 @@ module AsposeWordsCloud
         unless validator.valid?(level)
           raise ArgumentError, "invalid value for 'level', must be one of #{validator.allowable_values}."
         end
+
         @level = level
       else
         @level = validator.allowable_values[level.to_i]
@@ -444,17 +499,18 @@ module AsposeWordsCloud
         unless validator.valid?(sdt_type)
           raise ArgumentError, "invalid value for 'sdt_type', must be one of #{validator.allowable_values}."
         end
+
         @sdt_type = sdt_type
       else
         @sdt_type = validator.allowable_values[sdt_type.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           node_id == other.node_id &&
@@ -501,6 +557,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -583,6 +640,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -606,23 +664,15 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
+    def validate
+      self.link&.validate
+      self.list_items&.each do |element|
+          element&.validate
       end
-      unless self.list_items.nil?
-          for elementListItems in self.list_items
-              unless elementListItems.nil?
-                  elementListItems.validate
-              end
-          end
-      end
-      unless self.color.nil?
-          self.color.validate
-      end
+      self.color&.validate
 
     end
 

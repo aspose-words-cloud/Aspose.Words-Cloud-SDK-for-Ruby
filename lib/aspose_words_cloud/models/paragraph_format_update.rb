@@ -146,8 +146,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -245,109 +244,162 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'AddSpaceBetweenFarEastAndAlpha')
         self.add_space_between_far_east_and_alpha = attributes[:'AddSpaceBetweenFarEastAndAlpha']
       end
+
+
 
       if attributes.key?(:'AddSpaceBetweenFarEastAndDigit')
         self.add_space_between_far_east_and_digit = attributes[:'AddSpaceBetweenFarEastAndDigit']
       end
 
+
+
       if attributes.key?(:'Alignment')
         self.alignment = attributes[:'Alignment']
       end
+
+
 
       if attributes.key?(:'Bidi')
         self.bidi = attributes[:'Bidi']
       end
 
+
+
       if attributes.key?(:'DropCapPosition')
         self.drop_cap_position = attributes[:'DropCapPosition']
       end
+
+
 
       if attributes.key?(:'FirstLineIndent')
         self.first_line_indent = attributes[:'FirstLineIndent']
       end
 
+
+
       if attributes.key?(:'KeepTogether')
         self.keep_together = attributes[:'KeepTogether']
       end
+
+
 
       if attributes.key?(:'KeepWithNext')
         self.keep_with_next = attributes[:'KeepWithNext']
       end
 
+
+
       if attributes.key?(:'LeftIndent')
         self.left_indent = attributes[:'LeftIndent']
       end
+
+
 
       if attributes.key?(:'LineSpacing')
         self.line_spacing = attributes[:'LineSpacing']
       end
 
+
+
       if attributes.key?(:'LineSpacingRule')
         self.line_spacing_rule = attributes[:'LineSpacingRule']
       end
+
+
 
       if attributes.key?(:'LinesToDrop')
         self.lines_to_drop = attributes[:'LinesToDrop']
       end
 
+
+
       if attributes.key?(:'NoSpaceBetweenParagraphsOfSameStyle')
         self.no_space_between_paragraphs_of_same_style = attributes[:'NoSpaceBetweenParagraphsOfSameStyle']
       end
+
+
 
       if attributes.key?(:'OutlineLevel')
         self.outline_level = attributes[:'OutlineLevel']
       end
 
+
+
       if attributes.key?(:'PageBreakBefore')
         self.page_break_before = attributes[:'PageBreakBefore']
       end
+
+
 
       if attributes.key?(:'RightIndent')
         self.right_indent = attributes[:'RightIndent']
       end
 
+
+
       if attributes.key?(:'SpaceAfter')
         self.space_after = attributes[:'SpaceAfter']
       end
+
+
 
       if attributes.key?(:'SpaceAfterAuto')
         self.space_after_auto = attributes[:'SpaceAfterAuto']
       end
 
+
+
       if attributes.key?(:'SpaceBefore')
         self.space_before = attributes[:'SpaceBefore']
       end
+
+
 
       if attributes.key?(:'SpaceBeforeAuto')
         self.space_before_auto = attributes[:'SpaceBeforeAuto']
       end
 
+
+
       if attributes.key?(:'StyleIdentifier')
         self.style_identifier = attributes[:'StyleIdentifier']
       end
+
+
 
       if attributes.key?(:'StyleName')
         self.style_name = attributes[:'StyleName']
       end
 
+
+
       if attributes.key?(:'SuppressAutoHyphens')
         self.suppress_auto_hyphens = attributes[:'SuppressAutoHyphens']
       end
+
+
 
       if attributes.key?(:'SuppressLineNumbers')
         self.suppress_line_numbers = attributes[:'SuppressLineNumbers']
       end
 
+
+
       if attributes.key?(:'WidowControl')
         self.widow_control = attributes[:'WidowControl']
       end
 
+
+
       if attributes.key?(:'Shading')
         self.shading = attributes[:'Shading']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -355,14 +407,19 @@ module AsposeWordsCloud
     def valid?
       alignment_validator = EnumAttributeValidator.new('String', ["Left", "Center", "Right", "Justify", "Distributed", "ArabicMediumKashida", "ArabicHighKashida", "ArabicLowKashida", "ThaiDistributed", "MathElementCenterAsGroup"])
       return false unless alignment_validator.valid?(@alignment)
+
       drop_cap_position_validator = EnumAttributeValidator.new('String', ["None", "Normal", "Margin"])
       return false unless drop_cap_position_validator.valid?(@drop_cap_position)
+
       line_spacing_rule_validator = EnumAttributeValidator.new('String', ["AtLeast", "Exactly", "Multiple"])
       return false unless line_spacing_rule_validator.valid?(@line_spacing_rule)
+
       outline_level_validator = EnumAttributeValidator.new('String', ["Level1", "Level2", "Level3", "Level4", "Level5", "Level6", "Level7", "Level8", "Level9", "BodyText"])
       return false unless outline_level_validator.valid?(@outline_level)
+
       style_identifier_validator = EnumAttributeValidator.new('String', ["Normal", "Heading1", "Heading2", "Heading3", "Heading4", "Heading5", "Heading6", "Heading7", "Heading8", "Heading9", "Index1", "Index2", "Index3", "Index4", "Index5", "Index6", "Index7", "Index8", "Index9", "Toc1", "Toc2", "Toc3", "Toc4", "Toc5", "Toc6", "Toc7", "Toc8", "Toc9", "NormalIndent", "FootnoteText", "CommentText", "Header", "Footer", "IndexHeading", "Caption", "TableOfFigures", "EnvelopeAddress", "EnvelopeReturn", "FootnoteReference", "CommentReference", "LineNumber", "PageNumber", "EndnoteReference", "EndnoteText", "TableOfAuthorities", "Macro", "ToaHeading", "List", "ListBullet", "ListNumber", "List2", "List3", "List4", "List5", "ListBullet2", "ListBullet3", "ListBullet4", "ListBullet5", "ListNumber2", "ListNumber3", "ListNumber4", "ListNumber5", "Title", "Closing", "Signature", "DefaultParagraphFont", "BodyText", "BodyTextInd", "ListContinue", "ListContinue2", "ListContinue3", "ListContinue4", "ListContinue5", "MessageHeader", "Subtitle", "Salutation", "Date", "BodyText1I", "BodyText1I2", "NoteHeading", "BodyText2", "BodyText3", "BodyTextInd2", "BodyTextInd3", "BlockText", "Hyperlink", "FollowedHyperlink", "Strong", "Emphasis", "DocumentMap", "PlainText", "EmailSignature", "HtmlTopOfForm", "HtmlBottomOfForm", "NormalWeb", "HtmlAcronym", "HtmlAddress", "HtmlCite", "HtmlCode", "HtmlDefinition", "HtmlKeyboard", "HtmlPreformatted", "HtmlSample", "HtmlTypewriter", "HtmlVariable", "TableNormal", "CommentSubject", "NoList", "OutlineList1", "OutlineList2", "OutlineList3", "TableSimple1", "TableSimple2", "TableSimple3", "TableClassic1", "TableClassic2", "TableClassic3", "TableClassic4", "TableColorful1", "TableColorful2", "TableColorful3", "TableColumns1", "TableColumns2", "TableColumns3", "TableColumns4", "TableColumns5", "TableGrid1", "TableGrid2", "TableGrid3", "TableGrid4", "TableGrid5", "TableGrid6", "TableGrid7", "TableGrid8", "TableList1", "TableList2", "TableList3", "TableList4", "TableList5", "TableList6", "TableList7", "TableList8", "Table3DEffects1", "Table3DEffects2", "Table3DEffects3", "TableContemporary", "TableElegant", "TableProfessional", "TableSubtle1", "TableSubtle2", "TableWeb1", "TableWeb2", "TableWeb3", "BalloonText", "TableGrid", "TableTheme", "PlaceholderText", "NoSpacing", "LightShading", "LightList", "LightGrid", "MediumShading1", "MediumShading2", "MediumList1", "MediumList2", "MediumGrid1", "MediumGrid2", "MediumGrid3", "DarkList", "ColorfulShading", "ColorfulList", "ColorfulGrid", "LightShadingAccent1", "LightListAccent1", "LightGridAccent1", "MediumShading1Accent1", "MediumShading2Accent1", "MediumList1Accent1", "Revision", "ListParagraph", "Quote", "IntenseQuote", "MediumList2Accent1", "MediumGrid1Accent1", "MediumGrid2Accent1", "MediumGrid3Accent1", "DarkListAccent1", "ColorfulShadingAccent1", "ColorfulListAccent1", "ColorfulGridAccent1", "LightShadingAccent2", "LightListAccent2", "LightGridAccent2", "MediumShading1Accent2", "MediumShading2Accent2", "MediumList1Accent2", "MediumList2Accent2", "MediumGrid1Accent2", "MediumGrid2Accent2", "MediumGrid3Accent2", "DarkListAccent2", "ColorfulShadingAccent2", "ColorfulListAccent2", "ColorfulGridAccent2", "LightShadingAccent3", "LightListAccent3", "LightGridAccent3", "MediumShading1Accent3", "MediumShading2Accent3", "MediumList1Accent3", "MediumList2Accent3", "MediumGrid1Accent3", "MediumGrid2Accent3", "MediumGrid3Accent3", "DarkListAccent3", "ColorfulShadingAccent3", "ColorfulListAccent3", "ColorfulGridAccent3", "LightShadingAccent4", "LightListAccent4", "LightGridAccent4", "MediumShading1Accent4", "MediumShading2Accent4", "MediumList1Accent4", "MediumList2Accent4", "MediumGrid1Accent4", "MediumGrid2Accent4", "MediumGrid3Accent4", "DarkListAccent4", "ColorfulShadingAccent4", "ColorfulListAccent4", "ColorfulGridAccent4", "LightShadingAccent5", "LightListAccent5", "LightGridAccent5", "MediumShading1Accent5", "MediumShading2Accent5", "MediumList1Accent5", "MediumList2Accent5", "MediumGrid1Accent5", "MediumGrid2Accent5", "MediumGrid3Accent5", "DarkListAccent5", "ColorfulShadingAccent5", "ColorfulListAccent5", "ColorfulGridAccent5", "LightShadingAccent6", "LightListAccent6", "LightGridAccent6", "MediumShading1Accent6", "MediumShading2Accent6", "MediumList1Accent6", "MediumList2Accent6", "MediumGrid1Accent6", "MediumGrid2Accent6", "MediumGrid3Accent6", "DarkListAccent6", "ColorfulShadingAccent6", "ColorfulListAccent6", "ColorfulGridAccent6", "SubtleEmphasis", "IntenseEmphasis", "SubtleReference", "IntenseReference", "BookTitle", "Bibliography", "TocHeading", "PlainTable1", "PlainTable2", "PlainTable3", "PlainTable4", "PlainTable5", "TableGridLight", "GridTable1Light", "GridTable2", "GridTable3", "GridTable4", "GridTable5Dark", "GridTable6Colorful", "GridTable7Colorful", "GridTable1LightAccent1", "GridTable2Accent1", "GridTable3Accent1", "GridTable4Accent1", "GridTable5DarkAccent1", "GridTable6ColorfulAccent1", "GridTable7ColorfulAccent1", "GridTable1LightAccent2", "GridTable2Accent2", "GridTable3Accent2", "GridTable4Accent2", "GridTable5DarkAccent2", "GridTable6ColorfulAccent2", "GridTable7ColorfulAccent2", "GridTable1LightAccent3", "GridTable2Accent3", "GridTable3Accent3", "GridTable4Accent3", "GridTable5DarkAccent3", "GridTable6ColorfulAccent3", "GridTable7ColorfulAccent3", "GridTable1LightAccent4", "GridTable2Accent4", "GridTable3Accent4", "GridTable4Accent4", "GridTable5DarkAccent4", "GridTable6ColorfulAccent4", "GridTable7ColorfulAccent4", "GridTable1LightAccent5", "GridTable2Accent5", "GridTable3Accent5", "GridTable4Accent5", "GridTable5DarkAccent5", "GridTable6ColorfulAccent5", "GridTable7ColorfulAccent5", "GridTable1LightAccent6", "GridTable2Accent6", "GridTable3Accent6", "GridTable4Accent6", "GridTable5DarkAccent6", "GridTable6ColorfulAccent6", "GridTable7ColorfulAccent6", "ListTable1Light", "ListTable2", "ListTable3", "ListTable4", "ListTable5Dark", "ListTable6Colorful", "ListTable7Colorful", "ListTable1LightAccent1", "ListTable2Accent1", "ListTable3Accent1", "ListTable4Accent1", "ListTable5DarkAccent1", "ListTable6ColorfulAccent1", "ListTable7ColorfulAccent1", "ListTable1LightAccent2", "ListTable2Accent2", "ListTable3Accent2", "ListTable4Accent2", "ListTable5DarkAccent2", "ListTable6ColorfulAccent2", "ListTable7ColorfulAccent2", "ListTable1LightAccent3", "ListTable2Accent3", "ListTable3Accent3", "ListTable4Accent3", "ListTable5DarkAccent3", "ListTable6ColorfulAccent3", "ListTable7ColorfulAccent3", "ListTable1LightAccent4", "ListTable2Accent4", "ListTable3Accent4", "ListTable4Accent4", "ListTable5DarkAccent4", "ListTable6ColorfulAccent4", "ListTable7ColorfulAccent4", "ListTable1LightAccent5", "ListTable2Accent5", "ListTable3Accent5", "ListTable4Accent5", "ListTable5DarkAccent5", "ListTable6ColorfulAccent5", "ListTable7ColorfulAccent5", "ListTable1LightAccent6", "ListTable2Accent6", "ListTable3Accent6", "ListTable4Accent6", "ListTable5DarkAccent6", "ListTable6ColorfulAccent6", "ListTable7ColorfulAccent6", "SmartLink", "Mention", "SmartHyperlink", "Hashtag", "UnresolvedMention", "User", "Nil"])
       return false unless style_identifier_validator.valid?(@style_identifier)
+
 
       return true
     end
@@ -375,6 +432,7 @@ module AsposeWordsCloud
         unless validator.valid?(alignment)
           raise ArgumentError, "invalid value for 'alignment', must be one of #{validator.allowable_values}."
         end
+
         @alignment = alignment
       else
         @alignment = validator.allowable_values[alignment.to_i]
@@ -389,6 +447,7 @@ module AsposeWordsCloud
         unless validator.valid?(drop_cap_position)
           raise ArgumentError, "invalid value for 'drop_cap_position', must be one of #{validator.allowable_values}."
         end
+
         @drop_cap_position = drop_cap_position
       else
         @drop_cap_position = validator.allowable_values[drop_cap_position.to_i]
@@ -403,6 +462,7 @@ module AsposeWordsCloud
         unless validator.valid?(line_spacing_rule)
           raise ArgumentError, "invalid value for 'line_spacing_rule', must be one of #{validator.allowable_values}."
         end
+
         @line_spacing_rule = line_spacing_rule
       else
         @line_spacing_rule = validator.allowable_values[line_spacing_rule.to_i]
@@ -417,6 +477,7 @@ module AsposeWordsCloud
         unless validator.valid?(outline_level)
           raise ArgumentError, "invalid value for 'outline_level', must be one of #{validator.allowable_values}."
         end
+
         @outline_level = outline_level
       else
         @outline_level = validator.allowable_values[outline_level.to_i]
@@ -431,17 +492,18 @@ module AsposeWordsCloud
         unless validator.valid?(style_identifier)
           raise ArgumentError, "invalid value for 'style_identifier', must be one of #{validator.allowable_values}."
         end
+
         @style_identifier = style_identifier
       else
         @style_identifier = validator.allowable_values[style_identifier.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           add_space_between_far_east_and_alpha == other.add_space_between_far_east_and_alpha &&
@@ -489,6 +551,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -571,6 +634,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -594,16 +658,12 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
-      end
-      unless self.shading.nil?
-          self.shading.validate
-      end
+    def validate
+      self.link&.validate
+      self.shading&.validate
 
     end
 

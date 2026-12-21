@@ -80,14 +80,18 @@ module AsposeWordsCloud
     end
 
     # Creating batch part from request
-    def to_batch_part(api_client, requestId, parentRequestId = nil)
+    def to_batch_part(api_client, request_id, parent_request_id = nil)
       # verify the required parameter 'document' is set
       raise ArgumentError, 'Missing the required parameter document when calling WordsApi.compare_document_online' if api_client.config.client_side_validation && self.document.nil?
+
       # verify the required parameter 'compare_data' is set
       raise ArgumentError, 'Missing the required parameter compare_data when calling WordsApi.compare_document_online' if api_client.config.client_side_validation && self.compare_data.nil?
+
       self.compare_data.validate
+
+
       # resource path
-      local_var_path = '/words/online/put/compareDocument'[7..-1]
+      local_var_path = '/words/online/put/compareDocument'[7..]
       local_var_path = local_var_path.sub('//', '/')
 
       # query parameters
@@ -99,69 +103,66 @@ module AsposeWordsCloud
       query_params[downcase_first_letter('DestFileName')] = self.dest_file_name unless self.dest_file_name.nil?
       query_params[downcase_first_letter('FontsLocation')] = self.fonts_location unless self.fonts_location.nil?
 
-      if query_params
-        query_params.each { |key, value| local_var_path = api_client.add_param_to_query(local_var_path, key, value) }
-      end
+      query_params.each { |key, value| local_var_path = api_client.add_param_to_query(local_var_path, key, value) }
 
       header_params = {}
       # header parameters
       # HTTP header 'Content-Type'
       header_params['Content-Type'] = api_client.select_header_content_type(['multipart/form-data'])
-      header_params['RequestId'] = requestId
-
-      if parentRequestId != nil
-        header_params['DependsOn'] = parentRequestId
-      end
+      header_params['RequestId'] = request_id
+      header_params['DependsOn'] = parent_request_id unless parent_request_id.nil?
 
       # form parameters
       form_params = []
       files_content = []
-      if self.document.nil?
-        raise "Parameter Document is required."
-      end
+      raise "Parameter Document is required." if self.document.nil?
+
       unless self.document.nil?
-        form_params.push({:'Name' => 'document', :'Data' => self.document, :'MimeType' =>'application/octet-stream'})
+        form_params.push({ :'Name' => 'document', :'Data' => self.document, :'MimeType' => 'application/octet-stream' })
       end
 
-      if self.compare_data.nil?
-        raise "Parameter CompareData is required."
-      end
+      raise "Parameter CompareData is required." if self.compare_data.nil?
+
       unless self.compare_data.nil?
-        form_params.push({:'Name' => 'compareData', :'Data' => self.compare_data.to_body.to_json, :'MimeType' =>'application/json'})
+        form_params.push({ :'Name' => 'compareData', :'Data' => self.compare_data.to_body.to_json, :'MimeType' => 'application/json' })
         self.compare_data.collectFilesContent(files_content)
       end
 
 
       # http body (model)
       body = api_client.build_request_body_batch(header_params, form_params, files_content)
-      part = ""
-      part.concat("PUT".force_encoding('UTF-8'))
-      part.concat(" ".force_encoding('UTF-8'))
+      part = +''
+      part.concat('PUT')
+      part.concat(' ')
       part.concat(local_var_path.force_encoding('UTF-8'))
-      part.concat(" \r\n".force_encoding('UTF-8'))
+      part.concat(" \r\n")
 
-      header_params.each_pair {|key, value| part.concat(key.dup.force_encoding('UTF-8') , ": ".force_encoding('UTF-8'), value.dup.force_encoding('UTF-8'), "\r\n".force_encoding('UTF-8')) }
-      part.concat("\r\n".force_encoding('UTF-8'))
+      header_params.each_pair { |key, value| part.concat(key.dup.force_encoding('UTF-8'), ': ', value.dup.force_encoding('UTF-8'), "\r\n") }
+      part.concat("\r\n")
       if body
         if body.is_a?(Hash)
-          body.each do |key, value|
+          body.each_value do |value|
             part.concat(value, "\r\n")
           end
         else
           part.concat(body)
         end
       end
-     part
+      part
     end
 
     def create_http_request(api_client)
       # verify the required parameter 'document' is set
       raise ArgumentError, 'Missing the required parameter document when calling WordsApi.compare_document_online' if api_client.config.client_side_validation && self.document.nil?
+
       # verify the required parameter 'compare_data' is set
       raise ArgumentError, 'Missing the required parameter compare_data when calling WordsApi.compare_document_online' if api_client.config.client_side_validation && self.compare_data.nil?
+
       self.compare_data.validate
+
+
       # resource path
-      local_var_path = '/words/online/put/compareDocument'[1..-1]
+      local_var_path = '/words/online/put/compareDocument'[1..]
       local_var_path = local_var_path.sub('//', '/')
 
       # query parameters
@@ -181,18 +182,16 @@ module AsposeWordsCloud
       # form parameters
       form_params = []
       files_content = []
-      if self.document.nil?
-        raise "Parameter Document is required."
-      end
+      raise "Parameter Document is required." if self.document.nil?
+
       unless self.document.nil?
-        form_params.push({:'Name' => 'document', :'Data' => self.document, :'MimeType' =>'application/octet-stream'})
+        form_params.push({ :'Name' => 'document', :'Data' => self.document, :'MimeType' => 'application/octet-stream' })
       end
 
-      if self.compare_data.nil?
-        raise "Parameter CompareData is required."
-      end
+      raise "Parameter CompareData is required." if self.compare_data.nil?
+
       unless self.compare_data.nil?
-        form_params.push({:'Name' => 'compareData', :'Data' => self.compare_data.to_body.to_json, :'MimeType' =>'application/json'})
+        form_params.push({ :'Name' => 'compareData', :'Data' => self.compare_data.to_body.to_json, :'MimeType' => 'application/json' })
         self.compare_data.collectFilesContent(files_content)
       end
 
@@ -211,7 +210,7 @@ module AsposeWordsCloud
     # Helper method to convert first letter to downcase
     #
     def downcase_first_letter(str)
-      str[0].downcase + str[1..-1]
+      str[0].downcase + str[1..]
     end
 
     # Get response type
@@ -220,11 +219,11 @@ module AsposeWordsCloud
     end
 
     def deserialize_response(api_client, body, headers)
-      mp_data = CompareDocumentOnlineResponse.new()
+      mp_data = CompareDocumentOnlineResponse.new
       multipart_data = api_client.deserialize_multipart(body, headers)
       mp_data.model = multipart_data['Model'].nil? ? nil : api_client.deserialize(multipart_data['Model'][:data], multipart_data['Model'][:headers], 'CompareDocumentResponse')
       mp_data.document = multipart_data['Document'].nil? ? nil : api_client.parse_files_collection(multipart_data['Document'][:data], multipart_data['Document'][:headers])
-            mp_data
+      mp_data
     end
   end
 end

@@ -141,8 +141,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -234,89 +233,132 @@ module AsposeWordsCloud
         self.allow_embedding_post_script_fonts = attributes[:'AllowEmbeddingPostScriptFonts']
       end
 
+
+
       if attributes.key?(:'CustomTimeZoneInfoData')
         self.custom_time_zone_info_data = attributes[:'CustomTimeZoneInfoData']
       end
+
+
 
       if attributes.key?(:'Dml3DEffectsRenderingMode')
         self.dml3_d_effects_rendering_mode = attributes[:'Dml3DEffectsRenderingMode']
       end
 
+
+
       if attributes.key?(:'DmlEffectsRenderingMode')
         self.dml_effects_rendering_mode = attributes[:'DmlEffectsRenderingMode']
       end
+
+
 
       if attributes.key?(:'DmlRenderingMode')
         self.dml_rendering_mode = attributes[:'DmlRenderingMode']
       end
 
+
+
       if attributes.key?(:'FileName')
         self.file_name = attributes[:'FileName']
       end
+
+
 
       if attributes.key?(:'ImlRenderingMode')
         self.iml_rendering_mode = attributes[:'ImlRenderingMode']
       end
 
+
+
       if attributes.key?(:'UpdateAmbiguousTextFont')
         self.update_ambiguous_text_font = attributes[:'UpdateAmbiguousTextFont']
       end
+
+
 
       if attributes.key?(:'UpdateCreatedTimeProperty')
         self.update_created_time_property = attributes[:'UpdateCreatedTimeProperty']
       end
 
+
+
       if attributes.key?(:'UpdateFields')
         self.update_fields = attributes[:'UpdateFields']
       end
+
+
 
       if attributes.key?(:'UpdateLastPrintedProperty')
         self.update_last_printed_property = attributes[:'UpdateLastPrintedProperty']
       end
 
+
+
       if attributes.key?(:'UpdateLastSavedTimeProperty')
         self.update_last_saved_time_property = attributes[:'UpdateLastSavedTimeProperty']
       end
+
+
 
       if attributes.key?(:'ZipOutput')
         self.zip_output = attributes[:'ZipOutput']
       end
 
+
+
       if attributes.key?(:'Encoding')
         self.encoding = attributes[:'Encoding']
       end
+
+
 
       if attributes.key?(:'ExportHeadersFootersMode')
         self.export_headers_footers_mode = attributes[:'ExportHeadersFootersMode']
       end
 
+
+
       if attributes.key?(:'ForcePageBreaks')
         self.force_page_breaks = attributes[:'ForcePageBreaks']
       end
+
+
 
       if attributes.key?(:'ParagraphBreak')
         self.paragraph_break = attributes[:'ParagraphBreak']
       end
 
+
+
       if attributes.key?(:'AddBidiMarks')
         self.add_bidi_marks = attributes[:'AddBidiMarks']
       end
+
+
 
       if attributes.key?(:'MaxCharactersPerLine')
         self.max_characters_per_line = attributes[:'MaxCharactersPerLine']
       end
 
+
+
       if attributes.key?(:'OfficeMathExportMode')
         self.office_math_export_mode = attributes[:'OfficeMathExportMode']
       end
+
+
 
       if attributes.key?(:'PreserveTableLayout')
         self.preserve_table_layout = attributes[:'PreserveTableLayout']
       end
 
+
+
       if attributes.key?(:'SimplifyListLabels')
         self.simplify_list_labels = attributes[:'SimplifyListLabels']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -324,16 +366,22 @@ module AsposeWordsCloud
     def valid?
       dml3_d_effects_rendering_mode_validator = EnumAttributeValidator.new('String', ["Basic", "Advanced"])
       return false unless dml3_d_effects_rendering_mode_validator.valid?(@dml3_d_effects_rendering_mode)
+
       dml_effects_rendering_mode_validator = EnumAttributeValidator.new('String', ["Simplified", "None", "Fine"])
       return false unless dml_effects_rendering_mode_validator.valid?(@dml_effects_rendering_mode)
+
       dml_rendering_mode_validator = EnumAttributeValidator.new('String', ["Fallback", "DrawingML"])
       return false unless dml_rendering_mode_validator.valid?(@dml_rendering_mode)
+
       iml_rendering_mode_validator = EnumAttributeValidator.new('String', ["Fallback", "InkML"])
       return false unless iml_rendering_mode_validator.valid?(@iml_rendering_mode)
+
       export_headers_footers_mode_validator = EnumAttributeValidator.new('String', ["None", "PrimaryOnly", "AllAtEnd"])
       return false unless export_headers_footers_mode_validator.valid?(@export_headers_footers_mode)
+
       office_math_export_mode_validator = EnumAttributeValidator.new('String', ["Text", "Latex"])
       return false unless office_math_export_mode_validator.valid?(@office_math_export_mode)
+
 
       return true
     end
@@ -346,6 +394,7 @@ module AsposeWordsCloud
         unless validator.valid?(dml3_d_effects_rendering_mode)
           raise ArgumentError, "invalid value for 'dml3_d_effects_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @dml3_d_effects_rendering_mode = dml3_d_effects_rendering_mode
       else
         @dml3_d_effects_rendering_mode = validator.allowable_values[dml3_d_effects_rendering_mode.to_i]
@@ -360,6 +409,7 @@ module AsposeWordsCloud
         unless validator.valid?(dml_effects_rendering_mode)
           raise ArgumentError, "invalid value for 'dml_effects_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @dml_effects_rendering_mode = dml_effects_rendering_mode
       else
         @dml_effects_rendering_mode = validator.allowable_values[dml_effects_rendering_mode.to_i]
@@ -374,6 +424,7 @@ module AsposeWordsCloud
         unless validator.valid?(dml_rendering_mode)
           raise ArgumentError, "invalid value for 'dml_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @dml_rendering_mode = dml_rendering_mode
       else
         @dml_rendering_mode = validator.allowable_values[dml_rendering_mode.to_i]
@@ -388,6 +439,7 @@ module AsposeWordsCloud
         unless validator.valid?(iml_rendering_mode)
           raise ArgumentError, "invalid value for 'iml_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @iml_rendering_mode = iml_rendering_mode
       else
         @iml_rendering_mode = validator.allowable_values[iml_rendering_mode.to_i]
@@ -402,6 +454,7 @@ module AsposeWordsCloud
         unless validator.valid?(export_headers_footers_mode)
           raise ArgumentError, "invalid value for 'export_headers_footers_mode', must be one of #{validator.allowable_values}."
         end
+
         @export_headers_footers_mode = export_headers_footers_mode
       else
         @export_headers_footers_mode = validator.allowable_values[export_headers_footers_mode.to_i]
@@ -416,17 +469,18 @@ module AsposeWordsCloud
         unless validator.valid?(office_math_export_mode)
           raise ArgumentError, "invalid value for 'office_math_export_mode', must be one of #{validator.allowable_values}."
         end
+
         @office_math_export_mode = office_math_export_mode
       else
         @office_math_export_mode = validator.allowable_values[office_math_export_mode.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           allow_embedding_post_script_fonts == other.allow_embedding_post_script_fonts &&
           custom_time_zone_info_data == other.custom_time_zone_info_data &&
@@ -470,6 +524,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -552,6 +607,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -575,15 +631,16 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property file_name in TextSaveOptionsData is required.' if self.file_name.nil?
+
       raise ArgumentError, 'Property max_characters_per_line in TextSaveOptionsData is required.' if self.max_characters_per_line.nil?
-      unless self.custom_time_zone_info_data.nil?
-          self.custom_time_zone_info_data.validate
-      end
+
+
+      self.custom_time_zone_info_data&.validate
 
     end
 

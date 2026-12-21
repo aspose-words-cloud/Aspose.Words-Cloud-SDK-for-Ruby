@@ -199,8 +199,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -326,165 +325,246 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'AllCaps')
         self.all_caps = attributes[:'AllCaps']
       end
+
+
 
       if attributes.key?(:'Bidi')
         self.bidi = attributes[:'Bidi']
       end
 
+
+
       if attributes.key?(:'Bold')
         self.bold = attributes[:'Bold']
       end
+
+
 
       if attributes.key?(:'BoldBi')
         self.bold_bi = attributes[:'BoldBi']
       end
 
+
+
       if attributes.key?(:'Border')
         self.border = attributes[:'Border']
       end
+
+
 
       if attributes.key?(:'Color')
         self.color = attributes[:'Color']
       end
 
+
+
       if attributes.key?(:'ComplexScript')
         self.complex_script = attributes[:'ComplexScript']
       end
+
+
 
       if attributes.key?(:'DoubleStrikeThrough')
         self.double_strike_through = attributes[:'DoubleStrikeThrough']
       end
 
+
+
       if attributes.key?(:'Emboss')
         self.emboss = attributes[:'Emboss']
       end
+
+
 
       if attributes.key?(:'Engrave')
         self.engrave = attributes[:'Engrave']
       end
 
+
+
       if attributes.key?(:'Hidden')
         self.hidden = attributes[:'Hidden']
       end
+
+
 
       if attributes.key?(:'HighlightColor')
         self.highlight_color = attributes[:'HighlightColor']
       end
 
+
+
       if attributes.key?(:'Italic')
         self.italic = attributes[:'Italic']
       end
+
+
 
       if attributes.key?(:'ItalicBi')
         self.italic_bi = attributes[:'ItalicBi']
       end
 
+
+
       if attributes.key?(:'Kerning')
         self.kerning = attributes[:'Kerning']
       end
+
+
 
       if attributes.key?(:'LocaleId')
         self.locale_id = attributes[:'LocaleId']
       end
 
+
+
       if attributes.key?(:'LocaleIdBi')
         self.locale_id_bi = attributes[:'LocaleIdBi']
       end
+
+
 
       if attributes.key?(:'LocaleIdFarEast')
         self.locale_id_far_east = attributes[:'LocaleIdFarEast']
       end
 
+
+
       if attributes.key?(:'Name')
         self.name = attributes[:'Name']
       end
+
+
 
       if attributes.key?(:'NameAscii')
         self.name_ascii = attributes[:'NameAscii']
       end
 
+
+
       if attributes.key?(:'NameBi')
         self.name_bi = attributes[:'NameBi']
       end
+
+
 
       if attributes.key?(:'NameFarEast')
         self.name_far_east = attributes[:'NameFarEast']
       end
 
+
+
       if attributes.key?(:'NameOther')
         self.name_other = attributes[:'NameOther']
       end
+
+
 
       if attributes.key?(:'NoProofing')
         self.no_proofing = attributes[:'NoProofing']
       end
 
+
+
       if attributes.key?(:'Outline')
         self.outline = attributes[:'Outline']
       end
+
+
 
       if attributes.key?(:'Position')
         self.position = attributes[:'Position']
       end
 
+
+
       if attributes.key?(:'Scaling')
         self.scaling = attributes[:'Scaling']
       end
+
+
 
       if attributes.key?(:'Shadow')
         self.shadow = attributes[:'Shadow']
       end
 
+
+
       if attributes.key?(:'Size')
         self.size = attributes[:'Size']
       end
+
+
 
       if attributes.key?(:'SizeBi')
         self.size_bi = attributes[:'SizeBi']
       end
 
+
+
       if attributes.key?(:'SmallCaps')
         self.small_caps = attributes[:'SmallCaps']
       end
+
+
 
       if attributes.key?(:'Spacing')
         self.spacing = attributes[:'Spacing']
       end
 
+
+
       if attributes.key?(:'StrikeThrough')
         self.strike_through = attributes[:'StrikeThrough']
       end
+
+
 
       if attributes.key?(:'StyleIdentifier')
         self.style_identifier = attributes[:'StyleIdentifier']
       end
 
+
+
       if attributes.key?(:'StyleName')
         self.style_name = attributes[:'StyleName']
       end
+
+
 
       if attributes.key?(:'Subscript')
         self.subscript = attributes[:'Subscript']
       end
 
+
+
       if attributes.key?(:'Superscript')
         self.superscript = attributes[:'Superscript']
       end
+
+
 
       if attributes.key?(:'TextEffect')
         self.text_effect = attributes[:'TextEffect']
       end
 
+
+
       if attributes.key?(:'Underline')
         self.underline = attributes[:'Underline']
       end
 
+
+
       if attributes.key?(:'UnderlineColor')
         self.underline_color = attributes[:'UnderlineColor']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -492,10 +572,13 @@ module AsposeWordsCloud
     def valid?
       style_identifier_validator = EnumAttributeValidator.new('String', ["Normal", "Heading1", "Heading2", "Heading3", "Heading4", "Heading5", "Heading6", "Heading7", "Heading8", "Heading9", "Index1", "Index2", "Index3", "Index4", "Index5", "Index6", "Index7", "Index8", "Index9", "Toc1", "Toc2", "Toc3", "Toc4", "Toc5", "Toc6", "Toc7", "Toc8", "Toc9", "NormalIndent", "FootnoteText", "CommentText", "Header", "Footer", "IndexHeading", "Caption", "TableOfFigures", "EnvelopeAddress", "EnvelopeReturn", "FootnoteReference", "CommentReference", "LineNumber", "PageNumber", "EndnoteReference", "EndnoteText", "TableOfAuthorities", "Macro", "ToaHeading", "List", "ListBullet", "ListNumber", "List2", "List3", "List4", "List5", "ListBullet2", "ListBullet3", "ListBullet4", "ListBullet5", "ListNumber2", "ListNumber3", "ListNumber4", "ListNumber5", "Title", "Closing", "Signature", "DefaultParagraphFont", "BodyText", "BodyTextInd", "ListContinue", "ListContinue2", "ListContinue3", "ListContinue4", "ListContinue5", "MessageHeader", "Subtitle", "Salutation", "Date", "BodyText1I", "BodyText1I2", "NoteHeading", "BodyText2", "BodyText3", "BodyTextInd2", "BodyTextInd3", "BlockText", "Hyperlink", "FollowedHyperlink", "Strong", "Emphasis", "DocumentMap", "PlainText", "EmailSignature", "HtmlTopOfForm", "HtmlBottomOfForm", "NormalWeb", "HtmlAcronym", "HtmlAddress", "HtmlCite", "HtmlCode", "HtmlDefinition", "HtmlKeyboard", "HtmlPreformatted", "HtmlSample", "HtmlTypewriter", "HtmlVariable", "TableNormal", "CommentSubject", "NoList", "OutlineList1", "OutlineList2", "OutlineList3", "TableSimple1", "TableSimple2", "TableSimple3", "TableClassic1", "TableClassic2", "TableClassic3", "TableClassic4", "TableColorful1", "TableColorful2", "TableColorful3", "TableColumns1", "TableColumns2", "TableColumns3", "TableColumns4", "TableColumns5", "TableGrid1", "TableGrid2", "TableGrid3", "TableGrid4", "TableGrid5", "TableGrid6", "TableGrid7", "TableGrid8", "TableList1", "TableList2", "TableList3", "TableList4", "TableList5", "TableList6", "TableList7", "TableList8", "Table3DEffects1", "Table3DEffects2", "Table3DEffects3", "TableContemporary", "TableElegant", "TableProfessional", "TableSubtle1", "TableSubtle2", "TableWeb1", "TableWeb2", "TableWeb3", "BalloonText", "TableGrid", "TableTheme", "PlaceholderText", "NoSpacing", "LightShading", "LightList", "LightGrid", "MediumShading1", "MediumShading2", "MediumList1", "MediumList2", "MediumGrid1", "MediumGrid2", "MediumGrid3", "DarkList", "ColorfulShading", "ColorfulList", "ColorfulGrid", "LightShadingAccent1", "LightListAccent1", "LightGridAccent1", "MediumShading1Accent1", "MediumShading2Accent1", "MediumList1Accent1", "Revision", "ListParagraph", "Quote", "IntenseQuote", "MediumList2Accent1", "MediumGrid1Accent1", "MediumGrid2Accent1", "MediumGrid3Accent1", "DarkListAccent1", "ColorfulShadingAccent1", "ColorfulListAccent1", "ColorfulGridAccent1", "LightShadingAccent2", "LightListAccent2", "LightGridAccent2", "MediumShading1Accent2", "MediumShading2Accent2", "MediumList1Accent2", "MediumList2Accent2", "MediumGrid1Accent2", "MediumGrid2Accent2", "MediumGrid3Accent2", "DarkListAccent2", "ColorfulShadingAccent2", "ColorfulListAccent2", "ColorfulGridAccent2", "LightShadingAccent3", "LightListAccent3", "LightGridAccent3", "MediumShading1Accent3", "MediumShading2Accent3", "MediumList1Accent3", "MediumList2Accent3", "MediumGrid1Accent3", "MediumGrid2Accent3", "MediumGrid3Accent3", "DarkListAccent3", "ColorfulShadingAccent3", "ColorfulListAccent3", "ColorfulGridAccent3", "LightShadingAccent4", "LightListAccent4", "LightGridAccent4", "MediumShading1Accent4", "MediumShading2Accent4", "MediumList1Accent4", "MediumList2Accent4", "MediumGrid1Accent4", "MediumGrid2Accent4", "MediumGrid3Accent4", "DarkListAccent4", "ColorfulShadingAccent4", "ColorfulListAccent4", "ColorfulGridAccent4", "LightShadingAccent5", "LightListAccent5", "LightGridAccent5", "MediumShading1Accent5", "MediumShading2Accent5", "MediumList1Accent5", "MediumList2Accent5", "MediumGrid1Accent5", "MediumGrid2Accent5", "MediumGrid3Accent5", "DarkListAccent5", "ColorfulShadingAccent5", "ColorfulListAccent5", "ColorfulGridAccent5", "LightShadingAccent6", "LightListAccent6", "LightGridAccent6", "MediumShading1Accent6", "MediumShading2Accent6", "MediumList1Accent6", "MediumList2Accent6", "MediumGrid1Accent6", "MediumGrid2Accent6", "MediumGrid3Accent6", "DarkListAccent6", "ColorfulShadingAccent6", "ColorfulListAccent6", "ColorfulGridAccent6", "SubtleEmphasis", "IntenseEmphasis", "SubtleReference", "IntenseReference", "BookTitle", "Bibliography", "TocHeading", "PlainTable1", "PlainTable2", "PlainTable3", "PlainTable4", "PlainTable5", "TableGridLight", "GridTable1Light", "GridTable2", "GridTable3", "GridTable4", "GridTable5Dark", "GridTable6Colorful", "GridTable7Colorful", "GridTable1LightAccent1", "GridTable2Accent1", "GridTable3Accent1", "GridTable4Accent1", "GridTable5DarkAccent1", "GridTable6ColorfulAccent1", "GridTable7ColorfulAccent1", "GridTable1LightAccent2", "GridTable2Accent2", "GridTable3Accent2", "GridTable4Accent2", "GridTable5DarkAccent2", "GridTable6ColorfulAccent2", "GridTable7ColorfulAccent2", "GridTable1LightAccent3", "GridTable2Accent3", "GridTable3Accent3", "GridTable4Accent3", "GridTable5DarkAccent3", "GridTable6ColorfulAccent3", "GridTable7ColorfulAccent3", "GridTable1LightAccent4", "GridTable2Accent4", "GridTable3Accent4", "GridTable4Accent4", "GridTable5DarkAccent4", "GridTable6ColorfulAccent4", "GridTable7ColorfulAccent4", "GridTable1LightAccent5", "GridTable2Accent5", "GridTable3Accent5", "GridTable4Accent5", "GridTable5DarkAccent5", "GridTable6ColorfulAccent5", "GridTable7ColorfulAccent5", "GridTable1LightAccent6", "GridTable2Accent6", "GridTable3Accent6", "GridTable4Accent6", "GridTable5DarkAccent6", "GridTable6ColorfulAccent6", "GridTable7ColorfulAccent6", "ListTable1Light", "ListTable2", "ListTable3", "ListTable4", "ListTable5Dark", "ListTable6Colorful", "ListTable7Colorful", "ListTable1LightAccent1", "ListTable2Accent1", "ListTable3Accent1", "ListTable4Accent1", "ListTable5DarkAccent1", "ListTable6ColorfulAccent1", "ListTable7ColorfulAccent1", "ListTable1LightAccent2", "ListTable2Accent2", "ListTable3Accent2", "ListTable4Accent2", "ListTable5DarkAccent2", "ListTable6ColorfulAccent2", "ListTable7ColorfulAccent2", "ListTable1LightAccent3", "ListTable2Accent3", "ListTable3Accent3", "ListTable4Accent3", "ListTable5DarkAccent3", "ListTable6ColorfulAccent3", "ListTable7ColorfulAccent3", "ListTable1LightAccent4", "ListTable2Accent4", "ListTable3Accent4", "ListTable4Accent4", "ListTable5DarkAccent4", "ListTable6ColorfulAccent4", "ListTable7ColorfulAccent4", "ListTable1LightAccent5", "ListTable2Accent5", "ListTable3Accent5", "ListTable4Accent5", "ListTable5DarkAccent5", "ListTable6ColorfulAccent5", "ListTable7ColorfulAccent5", "ListTable1LightAccent6", "ListTable2Accent6", "ListTable3Accent6", "ListTable4Accent6", "ListTable5DarkAccent6", "ListTable6ColorfulAccent6", "ListTable7ColorfulAccent6", "SmartLink", "Mention", "SmartHyperlink", "Hashtag", "UnresolvedMention", "User", "Nil"])
       return false unless style_identifier_validator.valid?(@style_identifier)
+
       text_effect_validator = EnumAttributeValidator.new('String', ["None", "LasVegasLights", "BlinkingBackground", "SparkleText", "MarchingBlackAnts", "MarchingRedAnts", "Shimmer"])
       return false unless text_effect_validator.valid?(@text_effect)
+
       underline_validator = EnumAttributeValidator.new('String', ["None", "Single", "Words", "Double", "Dotted", "Thick", "Dash", "DotDash", "DotDotDash", "Wavy", "DottedHeavy", "DashHeavy", "DotDashHeavy", "DotDotDashHeavy", "WavyHeavy", "DashLong", "WavyDouble", "DashLongHeavy"])
       return false unless underline_validator.valid?(@underline)
+
 
       return true
     end
@@ -508,6 +591,7 @@ module AsposeWordsCloud
         unless validator.valid?(style_identifier)
           raise ArgumentError, "invalid value for 'style_identifier', must be one of #{validator.allowable_values}."
         end
+
         @style_identifier = style_identifier
       else
         @style_identifier = validator.allowable_values[style_identifier.to_i]
@@ -522,6 +606,7 @@ module AsposeWordsCloud
         unless validator.valid?(text_effect)
           raise ArgumentError, "invalid value for 'text_effect', must be one of #{validator.allowable_values}."
         end
+
         @text_effect = text_effect
       else
         @text_effect = validator.allowable_values[text_effect.to_i]
@@ -536,17 +621,18 @@ module AsposeWordsCloud
         unless validator.valid?(underline)
           raise ArgumentError, "invalid value for 'underline', must be one of #{validator.allowable_values}."
         end
+
         @underline = underline
       else
         @underline = validator.allowable_values[underline.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           all_caps == other.all_caps &&
@@ -608,6 +694,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -690,6 +777,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -713,25 +801,15 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
-      end
-      unless self.border.nil?
-          self.border.validate
-      end
-      unless self.color.nil?
-          self.color.validate
-      end
-      unless self.highlight_color.nil?
-          self.highlight_color.validate
-      end
-      unless self.underline_color.nil?
-          self.underline_color.validate
-      end
+    def validate
+      self.link&.validate
+      self.border&.validate
+      self.color&.validate
+      self.highlight_color&.validate
+      self.underline_color&.validate
 
     end
 

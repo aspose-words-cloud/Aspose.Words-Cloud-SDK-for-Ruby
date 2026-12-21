@@ -60,93 +60,95 @@ module AsposeWordsCloud
     end
 
     # Creating batch part from request
-    def to_batch_part(api_client, requestId, parentRequestId = nil)
+    def to_batch_part(api_client, request_id, parent_request_id = nil)
       # verify the required parameter 'template' is set
       raise ArgumentError, 'Missing the required parameter template when calling WordsApi.build_report_online' if api_client.config.client_side_validation && self.template.nil?
+
       # verify the required parameter 'data' is set
       raise ArgumentError, 'Missing the required parameter data when calling WordsApi.build_report_online' if api_client.config.client_side_validation && self.data.nil?
+
       # verify the required parameter 'report_engine_settings' is set
       raise ArgumentError, 'Missing the required parameter report_engine_settings when calling WordsApi.build_report_online' if api_client.config.client_side_validation && self.report_engine_settings.nil?
+
       self.report_engine_settings.validate
+
+
       # resource path
-      local_var_path = '/words/buildReport'[7..-1]
+      local_var_path = '/words/buildReport'[7..]
       local_var_path = local_var_path.sub('//', '/')
 
       # query parameters
       query_params = {}
       query_params[downcase_first_letter('DocumentFileName')] = self.document_file_name unless self.document_file_name.nil?
 
-      if query_params
-        query_params.each { |key, value| local_var_path = api_client.add_param_to_query(local_var_path, key, value) }
-      end
+      query_params.each { |key, value| local_var_path = api_client.add_param_to_query(local_var_path, key, value) }
 
       header_params = {}
       # header parameters
       # HTTP header 'Content-Type'
       header_params['Content-Type'] = api_client.select_header_content_type(['multipart/form-data'])
-      header_params['RequestId'] = requestId
-
-      if parentRequestId != nil
-        header_params['DependsOn'] = parentRequestId
-      end
+      header_params['RequestId'] = request_id
+      header_params['DependsOn'] = parent_request_id unless parent_request_id.nil?
 
       # form parameters
       form_params = []
       files_content = []
-      if self.template.nil?
-        raise "Parameter Template is required."
-      end
+      raise "Parameter Template is required." if self.template.nil?
+
       unless self.template.nil?
-        form_params.push({:'Name' => 'template', :'Data' => self.template, :'MimeType' =>'application/octet-stream'})
+        form_params.push({ :'Name' => 'template', :'Data' => self.template, :'MimeType' => 'application/octet-stream' })
       end
 
-      if self.data.nil?
-        raise "Parameter Data is required."
-      end
+      raise "Parameter Data is required." if self.data.nil?
+
       unless self.data.nil?
-        form_params.push({:'Name' => 'data', :'Data' => self.data, :'MimeType' =>'text/plain'})
+        form_params.push({ :'Name' => 'data', :'Data' => self.data, :'MimeType' => 'text/plain' })
       end
 
-      if self.report_engine_settings.nil?
-        raise "Parameter ReportEngineSettings is required."
-      end
+      raise "Parameter ReportEngineSettings is required." if self.report_engine_settings.nil?
+
       unless self.report_engine_settings.nil?
-        form_params.push({:'Name' => 'reportEngineSettings', :'Data' => self.report_engine_settings.to_body.to_json, :'MimeType' =>'application/json'})
+        form_params.push({ :'Name' => 'reportEngineSettings', :'Data' => self.report_engine_settings.to_body.to_json, :'MimeType' => 'application/json' })
       end
 
 
       # http body (model)
       body = api_client.build_request_body_batch(header_params, form_params, files_content)
-      part = ""
-      part.concat("PUT".force_encoding('UTF-8'))
-      part.concat(" ".force_encoding('UTF-8'))
+      part = +''
+      part.concat('PUT')
+      part.concat(' ')
       part.concat(local_var_path.force_encoding('UTF-8'))
-      part.concat(" \r\n".force_encoding('UTF-8'))
+      part.concat(" \r\n")
 
-      header_params.each_pair {|key, value| part.concat(key.dup.force_encoding('UTF-8') , ": ".force_encoding('UTF-8'), value.dup.force_encoding('UTF-8'), "\r\n".force_encoding('UTF-8')) }
-      part.concat("\r\n".force_encoding('UTF-8'))
+      header_params.each_pair { |key, value| part.concat(key.dup.force_encoding('UTF-8'), ': ', value.dup.force_encoding('UTF-8'), "\r\n") }
+      part.concat("\r\n")
       if body
         if body.is_a?(Hash)
-          body.each do |key, value|
+          body.each_value do |value|
             part.concat(value, "\r\n")
           end
         else
           part.concat(body)
         end
       end
-     part
+      part
     end
 
     def create_http_request(api_client)
       # verify the required parameter 'template' is set
       raise ArgumentError, 'Missing the required parameter template when calling WordsApi.build_report_online' if api_client.config.client_side_validation && self.template.nil?
+
       # verify the required parameter 'data' is set
       raise ArgumentError, 'Missing the required parameter data when calling WordsApi.build_report_online' if api_client.config.client_side_validation && self.data.nil?
+
       # verify the required parameter 'report_engine_settings' is set
       raise ArgumentError, 'Missing the required parameter report_engine_settings when calling WordsApi.build_report_online' if api_client.config.client_side_validation && self.report_engine_settings.nil?
+
       self.report_engine_settings.validate
+
+
       # resource path
-      local_var_path = '/words/buildReport'[1..-1]
+      local_var_path = '/words/buildReport'[1..]
       local_var_path = local_var_path.sub('//', '/')
 
       # query parameters
@@ -161,25 +163,22 @@ module AsposeWordsCloud
       # form parameters
       form_params = []
       files_content = []
-      if self.template.nil?
-        raise "Parameter Template is required."
-      end
+      raise "Parameter Template is required." if self.template.nil?
+
       unless self.template.nil?
-        form_params.push({:'Name' => 'template', :'Data' => self.template, :'MimeType' =>'application/octet-stream'})
+        form_params.push({ :'Name' => 'template', :'Data' => self.template, :'MimeType' => 'application/octet-stream' })
       end
 
-      if self.data.nil?
-        raise "Parameter Data is required."
-      end
+      raise "Parameter Data is required." if self.data.nil?
+
       unless self.data.nil?
-        form_params.push({:'Name' => 'data', :'Data' => self.data, :'MimeType' =>'text/plain'})
+        form_params.push({ :'Name' => 'data', :'Data' => self.data, :'MimeType' => 'text/plain' })
       end
 
-      if self.report_engine_settings.nil?
-        raise "Parameter ReportEngineSettings is required."
-      end
+      raise "Parameter ReportEngineSettings is required." if self.report_engine_settings.nil?
+
       unless self.report_engine_settings.nil?
-        form_params.push({:'Name' => 'reportEngineSettings', :'Data' => self.report_engine_settings.to_body.to_json, :'MimeType' =>'application/json'})
+        form_params.push({ :'Name' => 'reportEngineSettings', :'Data' => self.report_engine_settings.to_body.to_json, :'MimeType' => 'application/json' })
       end
 
       body = api_client.build_request_body(header_params, form_params, files_content)
@@ -197,7 +196,7 @@ module AsposeWordsCloud
     # Helper method to convert first letter to downcase
     #
     def downcase_first_letter(str)
-      str[0].downcase + str[1..-1]
+      str[0].downcase + str[1..]
     end
 
     # Get response type

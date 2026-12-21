@@ -42,8 +42,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -93,13 +92,18 @@ module AsposeWordsCloud
         self.alignment = attributes[:'Alignment']
       end
 
+
+
       if attributes.key?(:'Leader')
         self.leader = attributes[:'Leader']
       end
 
+
+
       if attributes.key?(:'Position')
         self.position = attributes[:'Position']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -107,8 +111,10 @@ module AsposeWordsCloud
     def valid?
       alignment_validator = EnumAttributeValidator.new('String', ["Left", "Center", "Right", "Decimal", "Bar", "List", "Clear"])
       return false unless alignment_validator.valid?(@alignment)
+
       leader_validator = EnumAttributeValidator.new('String', ["None", "Dots", "Dashes", "Line", "Heavy", "MiddleDot"])
       return false unless leader_validator.valid?(@leader)
+
 
       return true
     end
@@ -121,6 +127,7 @@ module AsposeWordsCloud
         unless validator.valid?(alignment)
           raise ArgumentError, "invalid value for 'alignment', must be one of #{validator.allowable_values}."
         end
+
         @alignment = alignment
       else
         @alignment = validator.allowable_values[alignment.to_i]
@@ -135,17 +142,18 @@ module AsposeWordsCloud
         unless validator.valid?(leader)
           raise ArgumentError, "invalid value for 'leader', must be one of #{validator.allowable_values}."
         end
+
         @leader = leader
       else
         @leader = validator.allowable_values[leader.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           alignment == other.alignment &&
           leader == other.leader &&
@@ -169,6 +177,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -251,6 +260,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -274,13 +284,17 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property alignment in TabStopInsert is required.' if self.alignment.nil?
+
       raise ArgumentError, 'Property leader in TabStopInsert is required.' if self.leader.nil?
+
       raise ArgumentError, 'Property position in TabStopInsert is required.' if self.position.nil?
+
+
     end
 
   end

@@ -82,23 +82,30 @@ module AsposeWordsCloud
         self.footnotes_stat_data = attributes[:'FootnotesStatData']
       end
 
+
+
       if attributes.key?(:'PageCount')
         self.page_count = attributes[:'PageCount']
       end
+
+
 
       if attributes.key?(:'ParagraphCount')
         self.paragraph_count = attributes[:'ParagraphCount']
       end
 
+
+
       if attributes.key?(:'WordCount')
         self.word_count = attributes[:'WordCount']
       end
 
-      if attributes.key?(:'PageStatData')
-        if (value = attributes[:'PageStatData']).is_a?(Array)
-          self.page_stat_data = value
-        end
+
+
+      if attributes.key?(:'PageStatData') && (value = attributes[:'PageStatData']).is_a?(Array)
+        self.page_stat_data = value
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -111,6 +118,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           footnotes_stat_data == other.footnotes_stat_data &&
           page_count == other.page_count &&
@@ -136,6 +144,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -218,6 +227,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -241,22 +251,20 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property page_count in DocumentStatData is required.' if self.page_count.nil?
+
       raise ArgumentError, 'Property paragraph_count in DocumentStatData is required.' if self.paragraph_count.nil?
+
       raise ArgumentError, 'Property word_count in DocumentStatData is required.' if self.word_count.nil?
-      unless self.footnotes_stat_data.nil?
-          self.footnotes_stat_data.validate
-      end
-      unless self.page_stat_data.nil?
-          for elementPageStatData in self.page_stat_data
-              unless elementPageStatData.nil?
-                  elementPageStatData.validate
-              end
-          end
+
+
+      self.footnotes_stat_data&.validate
+      self.page_stat_data&.each do |element|
+          element&.validate
       end
 
     end

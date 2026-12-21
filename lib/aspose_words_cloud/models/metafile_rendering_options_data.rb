@@ -58,8 +58,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -115,25 +114,36 @@ module AsposeWordsCloud
         self.emf_plus_dual_rendering_mode = attributes[:'EmfPlusDualRenderingMode']
       end
 
+
+
       if attributes.key?(:'EmulateRasterOperations')
         self.emulate_raster_operations = attributes[:'EmulateRasterOperations']
       end
+
+
 
       if attributes.key?(:'EmulateRenderingToSizeOnPage')
         self.emulate_rendering_to_size_on_page = attributes[:'EmulateRenderingToSizeOnPage']
       end
 
+
+
       if attributes.key?(:'EmulateRenderingToSizeOnPageResolution')
         self.emulate_rendering_to_size_on_page_resolution = attributes[:'EmulateRenderingToSizeOnPageResolution']
       end
+
+
 
       if attributes.key?(:'RenderingMode')
         self.rendering_mode = attributes[:'RenderingMode']
       end
 
+
+
       if attributes.key?(:'UseEmfEmbeddedToWmf')
         self.use_emf_embedded_to_wmf = attributes[:'UseEmfEmbeddedToWmf']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -141,8 +151,10 @@ module AsposeWordsCloud
     def valid?
       emf_plus_dual_rendering_mode_validator = EnumAttributeValidator.new('String', ["EmfPlusWithFallback", "EmfPlus", "Emf"])
       return false unless emf_plus_dual_rendering_mode_validator.valid?(@emf_plus_dual_rendering_mode)
+
       rendering_mode_validator = EnumAttributeValidator.new('String', ["VectorWithFallback", "Vector", "Bitmap"])
       return false unless rendering_mode_validator.valid?(@rendering_mode)
+
 
       return true
     end
@@ -155,6 +167,7 @@ module AsposeWordsCloud
         unless validator.valid?(emf_plus_dual_rendering_mode)
           raise ArgumentError, "invalid value for 'emf_plus_dual_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @emf_plus_dual_rendering_mode = emf_plus_dual_rendering_mode
       else
         @emf_plus_dual_rendering_mode = validator.allowable_values[emf_plus_dual_rendering_mode.to_i]
@@ -169,17 +182,18 @@ module AsposeWordsCloud
         unless validator.valid?(rendering_mode)
           raise ArgumentError, "invalid value for 'rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @rendering_mode = rendering_mode
       else
         @rendering_mode = validator.allowable_values[rendering_mode.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           emf_plus_dual_rendering_mode == other.emf_plus_dual_rendering_mode &&
           emulate_raster_operations == other.emulate_raster_operations &&
@@ -206,6 +220,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -288,6 +303,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -311,10 +327,10 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
     end
 
   end

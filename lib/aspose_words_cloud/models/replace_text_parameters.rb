@@ -88,25 +88,36 @@ module AsposeWordsCloud
         self.apply_superscript = attributes[:'ApplySuperscript']
       end
 
+
+
       if attributes.key?(:'IsMatchCase')
         self.is_match_case = attributes[:'IsMatchCase']
       end
+
+
 
       if attributes.key?(:'IsMatchWholeWord')
         self.is_match_whole_word = attributes[:'IsMatchWholeWord']
       end
 
+
+
       if attributes.key?(:'IsOldValueRegex')
         self.is_old_value_regex = attributes[:'IsOldValueRegex']
       end
+
+
 
       if attributes.key?(:'NewValue')
         self.new_value = attributes[:'NewValue']
       end
 
+
+
       if attributes.key?(:'OldValue')
         self.old_value = attributes[:'OldValue']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -119,6 +130,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           apply_superscript == other.apply_superscript &&
           is_match_case == other.is_match_case &&
@@ -145,6 +157,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -227,6 +240,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -250,15 +264,21 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property is_match_case in ReplaceTextParameters is required.' if self.is_match_case.nil?
+
       raise ArgumentError, 'Property is_match_whole_word in ReplaceTextParameters is required.' if self.is_match_whole_word.nil?
+
       raise ArgumentError, 'Property is_old_value_regex in ReplaceTextParameters is required.' if self.is_old_value_regex.nil?
+
       raise ArgumentError, 'Property new_value in ReplaceTextParameters is required.' if self.new_value.nil?
+
       raise ArgumentError, 'Property old_value in ReplaceTextParameters is required.' if self.old_value.nil?
+
+
     end
 
   end

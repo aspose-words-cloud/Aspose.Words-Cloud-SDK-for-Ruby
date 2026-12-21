@@ -82,17 +82,24 @@ module AsposeWordsCloud
         self.comment_char = attributes[:'CommentChar']
       end
 
+
+
       if attributes.key?(:'Delimiter')
         self.delimiter = attributes[:'Delimiter']
       end
+
+
 
       if attributes.key?(:'HasHeaders')
         self.has_headers = attributes[:'HasHeaders']
       end
 
+
+
       if attributes.key?(:'QuoteChar')
         self.quote_char = attributes[:'QuoteChar']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -105,6 +112,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           comment_char == other.comment_char &&
           delimiter == other.delimiter &&
@@ -129,6 +137,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -211,6 +220,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -234,14 +244,19 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property comment_char in CsvDataLoadOptions is required.' if self.comment_char.nil?
+
       raise ArgumentError, 'Property delimiter in CsvDataLoadOptions is required.' if self.delimiter.nil?
+
       raise ArgumentError, 'Property has_headers in CsvDataLoadOptions is required.' if self.has_headers.nil?
+
       raise ArgumentError, 'Property quote_char in CsvDataLoadOptions is required.' if self.quote_char.nil?
+
+
     end
 
   end

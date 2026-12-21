@@ -286,8 +286,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -443,217 +442,324 @@ module AsposeWordsCloud
         self.allow_embedding_post_script_fonts = attributes[:'AllowEmbeddingPostScriptFonts']
       end
 
+
+
       if attributes.key?(:'CustomTimeZoneInfoData')
         self.custom_time_zone_info_data = attributes[:'CustomTimeZoneInfoData']
       end
+
+
 
       if attributes.key?(:'Dml3DEffectsRenderingMode')
         self.dml3_d_effects_rendering_mode = attributes[:'Dml3DEffectsRenderingMode']
       end
 
+
+
       if attributes.key?(:'DmlEffectsRenderingMode')
         self.dml_effects_rendering_mode = attributes[:'DmlEffectsRenderingMode']
       end
+
+
 
       if attributes.key?(:'DmlRenderingMode')
         self.dml_rendering_mode = attributes[:'DmlRenderingMode']
       end
 
+
+
       if attributes.key?(:'FileName')
         self.file_name = attributes[:'FileName']
       end
+
+
 
       if attributes.key?(:'ImlRenderingMode')
         self.iml_rendering_mode = attributes[:'ImlRenderingMode']
       end
 
+
+
       if attributes.key?(:'UpdateAmbiguousTextFont')
         self.update_ambiguous_text_font = attributes[:'UpdateAmbiguousTextFont']
       end
+
+
 
       if attributes.key?(:'UpdateCreatedTimeProperty')
         self.update_created_time_property = attributes[:'UpdateCreatedTimeProperty']
       end
 
+
+
       if attributes.key?(:'UpdateFields')
         self.update_fields = attributes[:'UpdateFields']
       end
+
+
 
       if attributes.key?(:'UpdateLastPrintedProperty')
         self.update_last_printed_property = attributes[:'UpdateLastPrintedProperty']
       end
 
+
+
       if attributes.key?(:'UpdateLastSavedTimeProperty')
         self.update_last_saved_time_property = attributes[:'UpdateLastSavedTimeProperty']
       end
+
+
 
       if attributes.key?(:'ZipOutput')
         self.zip_output = attributes[:'ZipOutput']
       end
 
+
+
       if attributes.key?(:'AllowNegativeIndent')
         self.allow_negative_indent = attributes[:'AllowNegativeIndent']
       end
+
+
 
       if attributes.key?(:'CssClassNamePrefix')
         self.css_class_name_prefix = attributes[:'CssClassNamePrefix']
       end
 
+
+
       if attributes.key?(:'CssStyleSheetFileName')
         self.css_style_sheet_file_name = attributes[:'CssStyleSheetFileName']
       end
+
+
 
       if attributes.key?(:'CssStyleSheetType')
         self.css_style_sheet_type = attributes[:'CssStyleSheetType']
       end
 
+
+
       if attributes.key?(:'DocumentSplitCriteria')
         self.document_split_criteria = attributes[:'DocumentSplitCriteria']
       end
+
+
 
       if attributes.key?(:'DocumentSplitHeadingLevel')
         self.document_split_heading_level = attributes[:'DocumentSplitHeadingLevel']
       end
 
+
+
       if attributes.key?(:'Encoding')
         self.encoding = attributes[:'Encoding']
       end
+
+
 
       if attributes.key?(:'ExportDocumentProperties')
         self.export_document_properties = attributes[:'ExportDocumentProperties']
       end
 
+
+
       if attributes.key?(:'ExportDropDownFormFieldAsText')
         self.export_drop_down_form_field_as_text = attributes[:'ExportDropDownFormFieldAsText']
       end
+
+
 
       if attributes.key?(:'ExportFontResources')
         self.export_font_resources = attributes[:'ExportFontResources']
       end
 
+
+
       if attributes.key?(:'ExportFontsAsBase64')
         self.export_fonts_as_base64 = attributes[:'ExportFontsAsBase64']
       end
+
+
 
       if attributes.key?(:'ExportHeadersFootersMode')
         self.export_headers_footers_mode = attributes[:'ExportHeadersFootersMode']
       end
 
+
+
       if attributes.key?(:'ExportImagesAsBase64')
         self.export_images_as_base64 = attributes[:'ExportImagesAsBase64']
       end
+
+
 
       if attributes.key?(:'ExportLanguageInformation')
         self.export_language_information = attributes[:'ExportLanguageInformation']
       end
 
+
+
       if attributes.key?(:'ExportListLabels')
         self.export_list_labels = attributes[:'ExportListLabels']
       end
+
+
 
       if attributes.key?(:'ExportOriginalUrlForLinkedImages')
         self.export_original_url_for_linked_images = attributes[:'ExportOriginalUrlForLinkedImages']
       end
 
+
+
       if attributes.key?(:'ExportPageMargins')
         self.export_page_margins = attributes[:'ExportPageMargins']
       end
+
+
 
       if attributes.key?(:'ExportPageSetup')
         self.export_page_setup = attributes[:'ExportPageSetup']
       end
 
+
+
       if attributes.key?(:'ExportRelativeFontSize')
         self.export_relative_font_size = attributes[:'ExportRelativeFontSize']
       end
+
+
 
       if attributes.key?(:'ExportRoundtripInformation')
         self.export_roundtrip_information = attributes[:'ExportRoundtripInformation']
       end
 
+
+
       if attributes.key?(:'ExportTextInputFormFieldAsText')
         self.export_text_input_form_field_as_text = attributes[:'ExportTextInputFormFieldAsText']
       end
+
+
 
       if attributes.key?(:'ExportTocPageNumbers')
         self.export_toc_page_numbers = attributes[:'ExportTocPageNumbers']
       end
 
+
+
       if attributes.key?(:'ExportXhtmlTransitional')
         self.export_xhtml_transitional = attributes[:'ExportXhtmlTransitional']
       end
+
+
 
       if attributes.key?(:'FontResourcesSubsettingSizeThreshold')
         self.font_resources_subsetting_size_threshold = attributes[:'FontResourcesSubsettingSizeThreshold']
       end
 
+
+
       if attributes.key?(:'FontsFolder')
         self.fonts_folder = attributes[:'FontsFolder']
       end
+
+
 
       if attributes.key?(:'FontsFolderAlias')
         self.fonts_folder_alias = attributes[:'FontsFolderAlias']
       end
 
+
+
       if attributes.key?(:'HtmlVersion')
         self.html_version = attributes[:'HtmlVersion']
       end
+
+
 
       if attributes.key?(:'ImageResolution')
         self.image_resolution = attributes[:'ImageResolution']
       end
 
+
+
       if attributes.key?(:'ImagesFolder')
         self.images_folder = attributes[:'ImagesFolder']
       end
+
+
 
       if attributes.key?(:'ImagesFolderAlias')
         self.images_folder_alias = attributes[:'ImagesFolderAlias']
       end
 
+
+
       if attributes.key?(:'MetafileFormat')
         self.metafile_format = attributes[:'MetafileFormat']
       end
+
+
 
       if attributes.key?(:'OfficeMathOutputMode')
         self.office_math_output_mode = attributes[:'OfficeMathOutputMode']
       end
 
+
+
       if attributes.key?(:'PrettyFormat')
         self.pretty_format = attributes[:'PrettyFormat']
       end
+
+
 
       if attributes.key?(:'RemoveJavaScriptFromLinks')
         self.remove_java_script_from_links = attributes[:'RemoveJavaScriptFromLinks']
       end
 
+
+
       if attributes.key?(:'ReplaceBackslashWithYenSign')
         self.replace_backslash_with_yen_sign = attributes[:'ReplaceBackslashWithYenSign']
       end
+
+
 
       if attributes.key?(:'ResolveFontNames')
         self.resolve_font_names = attributes[:'ResolveFontNames']
       end
 
+
+
       if attributes.key?(:'ResourceFolder')
         self.resource_folder = attributes[:'ResourceFolder']
       end
+
+
 
       if attributes.key?(:'ResourceFolderAlias')
         self.resource_folder_alias = attributes[:'ResourceFolderAlias']
       end
 
+
+
       if attributes.key?(:'ScaleImageToShapeSize')
         self.scale_image_to_shape_size = attributes[:'ScaleImageToShapeSize']
       end
+
+
 
       if attributes.key?(:'TableWidthOutputMode')
         self.table_width_output_mode = attributes[:'TableWidthOutputMode']
       end
 
+
+
       if attributes.key?(:'NavigationMapLevel')
         self.navigation_map_level = attributes[:'NavigationMapLevel']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -661,28 +767,40 @@ module AsposeWordsCloud
     def valid?
       dml3_d_effects_rendering_mode_validator = EnumAttributeValidator.new('String', ["Basic", "Advanced"])
       return false unless dml3_d_effects_rendering_mode_validator.valid?(@dml3_d_effects_rendering_mode)
+
       dml_effects_rendering_mode_validator = EnumAttributeValidator.new('String', ["Simplified", "None", "Fine"])
       return false unless dml_effects_rendering_mode_validator.valid?(@dml_effects_rendering_mode)
+
       dml_rendering_mode_validator = EnumAttributeValidator.new('String', ["Fallback", "DrawingML"])
       return false unless dml_rendering_mode_validator.valid?(@dml_rendering_mode)
+
       iml_rendering_mode_validator = EnumAttributeValidator.new('String', ["Fallback", "InkML"])
       return false unless iml_rendering_mode_validator.valid?(@iml_rendering_mode)
+
       css_style_sheet_type_validator = EnumAttributeValidator.new('String', ["Inline", "Embedded", "External"])
       return false unless css_style_sheet_type_validator.valid?(@css_style_sheet_type)
+
       document_split_criteria_validator = EnumAttributeValidator.new('String', ["None", "PageBreak", "ColumnBreak", "SectionBreak", "HeadingParagraph"])
       return false unless document_split_criteria_validator.valid?(@document_split_criteria)
+
       export_headers_footers_mode_validator = EnumAttributeValidator.new('String', ["None", "PerSection", "FirstSectionHeaderLastSectionFooter", "FirstPageHeaderFooterPerSection"])
       return false unless export_headers_footers_mode_validator.valid?(@export_headers_footers_mode)
+
       export_list_labels_validator = EnumAttributeValidator.new('String', ["Auto", "AsInlineText", "ByHtmlTags"])
       return false unless export_list_labels_validator.valid?(@export_list_labels)
+
       html_version_validator = EnumAttributeValidator.new('String', ["Xhtml", "Html5"])
       return false unless html_version_validator.valid?(@html_version)
+
       metafile_format_validator = EnumAttributeValidator.new('String', ["Png", "Svg", "EmfOrWmf"])
       return false unless metafile_format_validator.valid?(@metafile_format)
+
       office_math_output_mode_validator = EnumAttributeValidator.new('String', ["Image", "MathML", "Text"])
       return false unless office_math_output_mode_validator.valid?(@office_math_output_mode)
+
       table_width_output_mode_validator = EnumAttributeValidator.new('String', ["All", "RelativeOnly", "None"])
       return false unless table_width_output_mode_validator.valid?(@table_width_output_mode)
+
 
       return true
     end
@@ -695,6 +813,7 @@ module AsposeWordsCloud
         unless validator.valid?(dml3_d_effects_rendering_mode)
           raise ArgumentError, "invalid value for 'dml3_d_effects_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @dml3_d_effects_rendering_mode = dml3_d_effects_rendering_mode
       else
         @dml3_d_effects_rendering_mode = validator.allowable_values[dml3_d_effects_rendering_mode.to_i]
@@ -709,6 +828,7 @@ module AsposeWordsCloud
         unless validator.valid?(dml_effects_rendering_mode)
           raise ArgumentError, "invalid value for 'dml_effects_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @dml_effects_rendering_mode = dml_effects_rendering_mode
       else
         @dml_effects_rendering_mode = validator.allowable_values[dml_effects_rendering_mode.to_i]
@@ -723,6 +843,7 @@ module AsposeWordsCloud
         unless validator.valid?(dml_rendering_mode)
           raise ArgumentError, "invalid value for 'dml_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @dml_rendering_mode = dml_rendering_mode
       else
         @dml_rendering_mode = validator.allowable_values[dml_rendering_mode.to_i]
@@ -737,6 +858,7 @@ module AsposeWordsCloud
         unless validator.valid?(iml_rendering_mode)
           raise ArgumentError, "invalid value for 'iml_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @iml_rendering_mode = iml_rendering_mode
       else
         @iml_rendering_mode = validator.allowable_values[iml_rendering_mode.to_i]
@@ -751,6 +873,7 @@ module AsposeWordsCloud
         unless validator.valid?(css_style_sheet_type)
           raise ArgumentError, "invalid value for 'css_style_sheet_type', must be one of #{validator.allowable_values}."
         end
+
         @css_style_sheet_type = css_style_sheet_type
       else
         @css_style_sheet_type = validator.allowable_values[css_style_sheet_type.to_i]
@@ -765,6 +888,7 @@ module AsposeWordsCloud
         unless validator.valid?(document_split_criteria)
           raise ArgumentError, "invalid value for 'document_split_criteria', must be one of #{validator.allowable_values}."
         end
+
         @document_split_criteria = document_split_criteria
       else
         @document_split_criteria = validator.allowable_values[document_split_criteria.to_i]
@@ -779,6 +903,7 @@ module AsposeWordsCloud
         unless validator.valid?(export_headers_footers_mode)
           raise ArgumentError, "invalid value for 'export_headers_footers_mode', must be one of #{validator.allowable_values}."
         end
+
         @export_headers_footers_mode = export_headers_footers_mode
       else
         @export_headers_footers_mode = validator.allowable_values[export_headers_footers_mode.to_i]
@@ -793,6 +918,7 @@ module AsposeWordsCloud
         unless validator.valid?(export_list_labels)
           raise ArgumentError, "invalid value for 'export_list_labels', must be one of #{validator.allowable_values}."
         end
+
         @export_list_labels = export_list_labels
       else
         @export_list_labels = validator.allowable_values[export_list_labels.to_i]
@@ -807,6 +933,7 @@ module AsposeWordsCloud
         unless validator.valid?(html_version)
           raise ArgumentError, "invalid value for 'html_version', must be one of #{validator.allowable_values}."
         end
+
         @html_version = html_version
       else
         @html_version = validator.allowable_values[html_version.to_i]
@@ -821,6 +948,7 @@ module AsposeWordsCloud
         unless validator.valid?(metafile_format)
           raise ArgumentError, "invalid value for 'metafile_format', must be one of #{validator.allowable_values}."
         end
+
         @metafile_format = metafile_format
       else
         @metafile_format = validator.allowable_values[metafile_format.to_i]
@@ -835,6 +963,7 @@ module AsposeWordsCloud
         unless validator.valid?(office_math_output_mode)
           raise ArgumentError, "invalid value for 'office_math_output_mode', must be one of #{validator.allowable_values}."
         end
+
         @office_math_output_mode = office_math_output_mode
       else
         @office_math_output_mode = validator.allowable_values[office_math_output_mode.to_i]
@@ -849,17 +978,18 @@ module AsposeWordsCloud
         unless validator.valid?(table_width_output_mode)
           raise ArgumentError, "invalid value for 'table_width_output_mode', must be one of #{validator.allowable_values}."
         end
+
         @table_width_output_mode = table_width_output_mode
       else
         @table_width_output_mode = validator.allowable_values[table_width_output_mode.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           allow_embedding_post_script_fonts == other.allow_embedding_post_script_fonts &&
           custom_time_zone_info_data == other.custom_time_zone_info_data &&
@@ -935,6 +1065,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -1017,6 +1148,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -1040,14 +1172,14 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property file_name in Azw3SaveOptionsData is required.' if self.file_name.nil?
-      unless self.custom_time_zone_info_data.nil?
-          self.custom_time_zone_info_data.validate
-      end
+
+
+      self.custom_time_zone_info_data&.validate
 
     end
 

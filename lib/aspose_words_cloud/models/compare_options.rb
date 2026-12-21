@@ -74,8 +74,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -141,45 +140,66 @@ module AsposeWordsCloud
         self.accept_all_revisions_before_comparison = attributes[:'AcceptAllRevisionsBeforeComparison']
       end
 
+
+
       if attributes.key?(:'Granularity')
         self.granularity = attributes[:'Granularity']
       end
+
+
 
       if attributes.key?(:'IgnoreCaseChanges')
         self.ignore_case_changes = attributes[:'IgnoreCaseChanges']
       end
 
+
+
       if attributes.key?(:'IgnoreComments')
         self.ignore_comments = attributes[:'IgnoreComments']
       end
+
+
 
       if attributes.key?(:'IgnoreFields')
         self.ignore_fields = attributes[:'IgnoreFields']
       end
 
+
+
       if attributes.key?(:'IgnoreFootnotes')
         self.ignore_footnotes = attributes[:'IgnoreFootnotes']
       end
+
+
 
       if attributes.key?(:'IgnoreFormatting')
         self.ignore_formatting = attributes[:'IgnoreFormatting']
       end
 
+
+
       if attributes.key?(:'IgnoreHeadersAndFooters')
         self.ignore_headers_and_footers = attributes[:'IgnoreHeadersAndFooters']
       end
+
+
 
       if attributes.key?(:'IgnoreTables')
         self.ignore_tables = attributes[:'IgnoreTables']
       end
 
+
+
       if attributes.key?(:'IgnoreTextboxes')
         self.ignore_textboxes = attributes[:'IgnoreTextboxes']
       end
 
+
+
       if attributes.key?(:'Target')
         self.target = attributes[:'Target']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -187,8 +207,10 @@ module AsposeWordsCloud
     def valid?
       granularity_validator = EnumAttributeValidator.new('String', ["CharLevel", "WordLevel"])
       return false unless granularity_validator.valid?(@granularity)
+
       target_validator = EnumAttributeValidator.new('String', ["Current", "New"])
       return false unless target_validator.valid?(@target)
+
 
       return true
     end
@@ -201,6 +223,7 @@ module AsposeWordsCloud
         unless validator.valid?(granularity)
           raise ArgumentError, "invalid value for 'granularity', must be one of #{validator.allowable_values}."
         end
+
         @granularity = granularity
       else
         @granularity = validator.allowable_values[granularity.to_i]
@@ -215,17 +238,18 @@ module AsposeWordsCloud
         unless validator.valid?(target)
           raise ArgumentError, "invalid value for 'target', must be one of #{validator.allowable_values}."
         end
+
         @target = target
       else
         @target = validator.allowable_values[target.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           accept_all_revisions_before_comparison == other.accept_all_revisions_before_comparison &&
           granularity == other.granularity &&
@@ -257,6 +281,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -339,6 +364,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -362,10 +388,10 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
     end
 
   end

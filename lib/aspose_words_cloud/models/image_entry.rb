@@ -57,6 +57,7 @@ module AsposeWordsCloud
       if attributes.key?(:'FileReference')
         self.file_reference = attributes[:'FileReference']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -69,6 +70,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           file_reference == other.file_reference
     end
@@ -90,6 +92,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -172,6 +175,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -195,18 +199,16 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
-      if self.file_reference
-          self.file_reference.collectFilesContent(resultFilesContent)
-      end
+    def collectFilesContent(result_files_content)
+      self.file_reference&.collectFilesContent(result_files_content)
 
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property file_reference in ImageEntry is required.' if self.file_reference.nil?
-      unless self.file_reference.nil?
-          self.file_reference.validate
-      end
+
+
+      self.file_reference&.validate
 
     end
 

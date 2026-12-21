@@ -100,6 +100,7 @@ module AsposeWordsCloud
       job_handler = @words_api.execute_mail_merge_job(request)
       assert_equal false, job_handler.nil?
       result = job_handler.wait_result
+      assert_equal false, result.nil?
     end
   end
 end

@@ -44,8 +44,9 @@ module AsposeWordsCloud
     # @param [String] The enum value in the form of the string
     # @return [String] The enum value
     def build_from_hash(value)
-      constantValues = PdfPermissions.constants.select{|c| PdfPermissions::const_get(c) == value}
-      raise "Invalid ENUM value #{value} for class #PdfPermissions" if constantValues.empty?
+      constant_values = PdfPermissions.constants.select { |c| PdfPermissions.const_get(c) == value }
+      raise "Invalid ENUM value #{value} for class #PdfPermissions" if constant_values.empty?
+
       value
     end
   end

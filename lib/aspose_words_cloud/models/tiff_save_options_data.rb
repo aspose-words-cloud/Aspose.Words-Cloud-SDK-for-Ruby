@@ -213,8 +213,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -336,149 +335,222 @@ module AsposeWordsCloud
         self.allow_embedding_post_script_fonts = attributes[:'AllowEmbeddingPostScriptFonts']
       end
 
+
+
       if attributes.key?(:'CustomTimeZoneInfoData')
         self.custom_time_zone_info_data = attributes[:'CustomTimeZoneInfoData']
       end
+
+
 
       if attributes.key?(:'Dml3DEffectsRenderingMode')
         self.dml3_d_effects_rendering_mode = attributes[:'Dml3DEffectsRenderingMode']
       end
 
+
+
       if attributes.key?(:'DmlEffectsRenderingMode')
         self.dml_effects_rendering_mode = attributes[:'DmlEffectsRenderingMode']
       end
+
+
 
       if attributes.key?(:'DmlRenderingMode')
         self.dml_rendering_mode = attributes[:'DmlRenderingMode']
       end
 
+
+
       if attributes.key?(:'FileName')
         self.file_name = attributes[:'FileName']
       end
+
+
 
       if attributes.key?(:'ImlRenderingMode')
         self.iml_rendering_mode = attributes[:'ImlRenderingMode']
       end
 
+
+
       if attributes.key?(:'UpdateAmbiguousTextFont')
         self.update_ambiguous_text_font = attributes[:'UpdateAmbiguousTextFont']
       end
+
+
 
       if attributes.key?(:'UpdateCreatedTimeProperty')
         self.update_created_time_property = attributes[:'UpdateCreatedTimeProperty']
       end
 
+
+
       if attributes.key?(:'UpdateFields')
         self.update_fields = attributes[:'UpdateFields']
       end
+
+
 
       if attributes.key?(:'UpdateLastPrintedProperty')
         self.update_last_printed_property = attributes[:'UpdateLastPrintedProperty']
       end
 
+
+
       if attributes.key?(:'UpdateLastSavedTimeProperty')
         self.update_last_saved_time_property = attributes[:'UpdateLastSavedTimeProperty']
       end
+
+
 
       if attributes.key?(:'ZipOutput')
         self.zip_output = attributes[:'ZipOutput']
       end
 
+
+
       if attributes.key?(:'ColorMode')
         self.color_mode = attributes[:'ColorMode']
       end
+
+
 
       if attributes.key?(:'JpegQuality')
         self.jpeg_quality = attributes[:'JpegQuality']
       end
 
+
+
       if attributes.key?(:'MetafileRenderingOptions')
         self.metafile_rendering_options = attributes[:'MetafileRenderingOptions']
       end
+
+
 
       if attributes.key?(:'NumeralFormat')
         self.numeral_format = attributes[:'NumeralFormat']
       end
 
+
+
       if attributes.key?(:'OptimizeOutput')
         self.optimize_output = attributes[:'OptimizeOutput']
       end
+
+
 
       if attributes.key?(:'PageCount')
         self.page_count = attributes[:'PageCount']
       end
 
+
+
       if attributes.key?(:'PageIndex')
         self.page_index = attributes[:'PageIndex']
       end
+
+
 
       if attributes.key?(:'HorizontalResolution')
         self.horizontal_resolution = attributes[:'HorizontalResolution']
       end
 
+
+
       if attributes.key?(:'ImageBrightness')
         self.image_brightness = attributes[:'ImageBrightness']
       end
+
+
 
       if attributes.key?(:'ImageColorMode')
         self.image_color_mode = attributes[:'ImageColorMode']
       end
 
+
+
       if attributes.key?(:'ImageContrast')
         self.image_contrast = attributes[:'ImageContrast']
       end
+
+
 
       if attributes.key?(:'PaperColor')
         self.paper_color = attributes[:'PaperColor']
       end
 
+
+
       if attributes.key?(:'PixelFormat')
         self.pixel_format = attributes[:'PixelFormat']
       end
+
+
 
       if attributes.key?(:'Resolution')
         self.resolution = attributes[:'Resolution']
       end
 
+
+
       if attributes.key?(:'Scale')
         self.scale = attributes[:'Scale']
       end
+
+
 
       if attributes.key?(:'UseAntiAliasing')
         self.use_anti_aliasing = attributes[:'UseAntiAliasing']
       end
 
+
+
       if attributes.key?(:'UseHighQualityRendering')
         self.use_high_quality_rendering = attributes[:'UseHighQualityRendering']
       end
+
+
 
       if attributes.key?(:'VerticalResolution')
         self.vertical_resolution = attributes[:'VerticalResolution']
       end
 
+
+
       if attributes.key?(:'ImageHeight')
         self.image_height = attributes[:'ImageHeight']
       end
+
+
 
       if attributes.key?(:'ImageWidth')
         self.image_width = attributes[:'ImageWidth']
       end
 
+
+
       if attributes.key?(:'UseGdiEmfRenderer')
         self.use_gdi_emf_renderer = attributes[:'UseGdiEmfRenderer']
       end
+
+
 
       if attributes.key?(:'ThresholdForFloydSteinbergDithering')
         self.threshold_for_floyd_steinberg_dithering = attributes[:'ThresholdForFloydSteinbergDithering']
       end
 
+
+
       if attributes.key?(:'TiffBinarizationMethod')
         self.tiff_binarization_method = attributes[:'TiffBinarizationMethod']
       end
 
+
+
       if attributes.key?(:'TiffCompression')
         self.tiff_compression = attributes[:'TiffCompression']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -486,24 +558,34 @@ module AsposeWordsCloud
     def valid?
       dml3_d_effects_rendering_mode_validator = EnumAttributeValidator.new('String', ["Basic", "Advanced"])
       return false unless dml3_d_effects_rendering_mode_validator.valid?(@dml3_d_effects_rendering_mode)
+
       dml_effects_rendering_mode_validator = EnumAttributeValidator.new('String', ["Simplified", "None", "Fine"])
       return false unless dml_effects_rendering_mode_validator.valid?(@dml_effects_rendering_mode)
+
       dml_rendering_mode_validator = EnumAttributeValidator.new('String', ["Fallback", "DrawingML"])
       return false unless dml_rendering_mode_validator.valid?(@dml_rendering_mode)
+
       iml_rendering_mode_validator = EnumAttributeValidator.new('String', ["Fallback", "InkML"])
       return false unless iml_rendering_mode_validator.valid?(@iml_rendering_mode)
+
       color_mode_validator = EnumAttributeValidator.new('String', ["Normal", "Grayscale"])
       return false unless color_mode_validator.valid?(@color_mode)
+
       numeral_format_validator = EnumAttributeValidator.new('String', ["European", "ArabicIndic", "EasternArabicIndic", "Context", "System"])
       return false unless numeral_format_validator.valid?(@numeral_format)
+
       image_color_mode_validator = EnumAttributeValidator.new('String', ["None", "Grayscale", "BlackAndWhite"])
       return false unless image_color_mode_validator.valid?(@image_color_mode)
+
       pixel_format_validator = EnumAttributeValidator.new('String', ["Format16BppRgb555", "Format16BppRgb565", "Format16BppArgb1555", "Format24BppRgb", "Format32BppRgb", "Format32BppArgb", "Format32BppPArgb", "Format48BppRgb", "Format64BppArgb", "Format64BppPArgb", "Format1bppIndexed"])
       return false unless pixel_format_validator.valid?(@pixel_format)
+
       tiff_binarization_method_validator = EnumAttributeValidator.new('String', ["Threshold", "FloydSteinbergDithering"])
       return false unless tiff_binarization_method_validator.valid?(@tiff_binarization_method)
+
       tiff_compression_validator = EnumAttributeValidator.new('String', ["None", "Rle", "Lzw", "Ccitt3", "Ccitt4"])
       return false unless tiff_compression_validator.valid?(@tiff_compression)
+
 
       return true
     end
@@ -516,6 +598,7 @@ module AsposeWordsCloud
         unless validator.valid?(dml3_d_effects_rendering_mode)
           raise ArgumentError, "invalid value for 'dml3_d_effects_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @dml3_d_effects_rendering_mode = dml3_d_effects_rendering_mode
       else
         @dml3_d_effects_rendering_mode = validator.allowable_values[dml3_d_effects_rendering_mode.to_i]
@@ -530,6 +613,7 @@ module AsposeWordsCloud
         unless validator.valid?(dml_effects_rendering_mode)
           raise ArgumentError, "invalid value for 'dml_effects_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @dml_effects_rendering_mode = dml_effects_rendering_mode
       else
         @dml_effects_rendering_mode = validator.allowable_values[dml_effects_rendering_mode.to_i]
@@ -544,6 +628,7 @@ module AsposeWordsCloud
         unless validator.valid?(dml_rendering_mode)
           raise ArgumentError, "invalid value for 'dml_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @dml_rendering_mode = dml_rendering_mode
       else
         @dml_rendering_mode = validator.allowable_values[dml_rendering_mode.to_i]
@@ -558,6 +643,7 @@ module AsposeWordsCloud
         unless validator.valid?(iml_rendering_mode)
           raise ArgumentError, "invalid value for 'iml_rendering_mode', must be one of #{validator.allowable_values}."
         end
+
         @iml_rendering_mode = iml_rendering_mode
       else
         @iml_rendering_mode = validator.allowable_values[iml_rendering_mode.to_i]
@@ -572,6 +658,7 @@ module AsposeWordsCloud
         unless validator.valid?(color_mode)
           raise ArgumentError, "invalid value for 'color_mode', must be one of #{validator.allowable_values}."
         end
+
         @color_mode = color_mode
       else
         @color_mode = validator.allowable_values[color_mode.to_i]
@@ -586,6 +673,7 @@ module AsposeWordsCloud
         unless validator.valid?(numeral_format)
           raise ArgumentError, "invalid value for 'numeral_format', must be one of #{validator.allowable_values}."
         end
+
         @numeral_format = numeral_format
       else
         @numeral_format = validator.allowable_values[numeral_format.to_i]
@@ -600,6 +688,7 @@ module AsposeWordsCloud
         unless validator.valid?(image_color_mode)
           raise ArgumentError, "invalid value for 'image_color_mode', must be one of #{validator.allowable_values}."
         end
+
         @image_color_mode = image_color_mode
       else
         @image_color_mode = validator.allowable_values[image_color_mode.to_i]
@@ -614,6 +703,7 @@ module AsposeWordsCloud
         unless validator.valid?(pixel_format)
           raise ArgumentError, "invalid value for 'pixel_format', must be one of #{validator.allowable_values}."
         end
+
         @pixel_format = pixel_format
       else
         @pixel_format = validator.allowable_values[pixel_format.to_i]
@@ -628,6 +718,7 @@ module AsposeWordsCloud
         unless validator.valid?(tiff_binarization_method)
           raise ArgumentError, "invalid value for 'tiff_binarization_method', must be one of #{validator.allowable_values}."
         end
+
         @tiff_binarization_method = tiff_binarization_method
       else
         @tiff_binarization_method = validator.allowable_values[tiff_binarization_method.to_i]
@@ -642,17 +733,18 @@ module AsposeWordsCloud
         unless validator.valid?(tiff_compression)
           raise ArgumentError, "invalid value for 'tiff_compression', must be one of #{validator.allowable_values}."
         end
+
         @tiff_compression = tiff_compression
       else
         @tiff_compression = validator.allowable_values[tiff_compression.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           allow_embedding_post_script_fonts == other.allow_embedding_post_script_fonts &&
           custom_time_zone_info_data == other.custom_time_zone_info_data &&
@@ -711,6 +803,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -793,6 +886,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -816,17 +910,15 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property file_name in TiffSaveOptionsData is required.' if self.file_name.nil?
-      unless self.custom_time_zone_info_data.nil?
-          self.custom_time_zone_info_data.validate
-      end
-      unless self.metafile_rendering_options.nil?
-          self.metafile_rendering_options.validate
-      end
+
+
+      self.custom_time_zone_info_data&.validate
+      self.metafile_rendering_options&.validate
 
     end
 

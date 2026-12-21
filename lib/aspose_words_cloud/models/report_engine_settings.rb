@@ -54,8 +54,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -111,27 +110,36 @@ module AsposeWordsCloud
         self.csv_data_load_options = attributes[:'CsvDataLoadOptions']
       end
 
+
+
       if attributes.key?(:'DataSourceName')
         self.data_source_name = attributes[:'DataSourceName']
       end
+
+
 
       if attributes.key?(:'DataSourceType')
         self.data_source_type = attributes[:'DataSourceType']
       end
 
+
+
       if attributes.key?(:'JsonDataLoadOptions')
         self.json_data_load_options = attributes[:'JsonDataLoadOptions']
       end
 
-      if attributes.key?(:'ReportBuildOptions')
-        if (value = attributes[:'ReportBuildOptions']).is_a?(Array)
-          self.report_build_options = value
-        end
+
+
+      if attributes.key?(:'ReportBuildOptions') && (value = attributes[:'ReportBuildOptions']).is_a?(Array)
+        self.report_build_options = value
       end
+
+
 
       if attributes.key?(:'XmlDataLoadOptions')
         self.xml_data_load_options = attributes[:'XmlDataLoadOptions']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -139,6 +147,7 @@ module AsposeWordsCloud
     def valid?
       data_source_type_validator = EnumAttributeValidator.new('String', ["Xml", "Json", "Csv"])
       return false unless data_source_type_validator.valid?(@data_source_type)
+
 
       return true
     end
@@ -151,17 +160,18 @@ module AsposeWordsCloud
         unless validator.valid?(data_source_type)
           raise ArgumentError, "invalid value for 'data_source_type', must be one of #{validator.allowable_values}."
         end
+
         @data_source_type = data_source_type
       else
         @data_source_type = validator.allowable_values[data_source_type.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           csv_data_load_options == other.csv_data_load_options &&
           data_source_name == other.data_source_name &&
@@ -188,6 +198,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -270,6 +281,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -293,20 +305,16 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property data_source_type in ReportEngineSettings is required.' if self.data_source_type.nil?
-      unless self.csv_data_load_options.nil?
-          self.csv_data_load_options.validate
-      end
-      unless self.json_data_load_options.nil?
-          self.json_data_load_options.validate
-      end
-      unless self.xml_data_load_options.nil?
-          self.xml_data_load_options.validate
-      end
+
+
+      self.csv_data_load_options&.validate
+      self.json_data_load_options&.validate
+      self.xml_data_load_options&.validate
 
     end
 

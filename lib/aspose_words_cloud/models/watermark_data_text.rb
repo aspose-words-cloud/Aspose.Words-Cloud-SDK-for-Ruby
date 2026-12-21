@@ -55,8 +55,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -112,25 +111,36 @@ module AsposeWordsCloud
         self.color = attributes[:'Color']
       end
 
+
+
       if attributes.key?(:'FontFamily')
         self.font_family = attributes[:'FontFamily']
       end
+
+
 
       if attributes.key?(:'FontSize')
         self.font_size = attributes[:'FontSize']
       end
 
+
+
       if attributes.key?(:'IsSemitrasparent')
         self.is_semitrasparent = attributes[:'IsSemitrasparent']
       end
+
+
 
       if attributes.key?(:'Layout')
         self.layout = attributes[:'Layout']
       end
 
+
+
       if attributes.key?(:'Text')
         self.text = attributes[:'Text']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -138,6 +148,7 @@ module AsposeWordsCloud
     def valid?
       layout_validator = EnumAttributeValidator.new('String', ["Horizontal", "Diagonal"])
       return false unless layout_validator.valid?(@layout)
+
 
       return true
     end
@@ -150,17 +161,18 @@ module AsposeWordsCloud
         unless validator.valid?(layout)
           raise ArgumentError, "invalid value for 'layout', must be one of #{validator.allowable_values}."
         end
+
         @layout = layout
       else
         @layout = validator.allowable_values[layout.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           color == other.color &&
           font_family == other.font_family &&
@@ -187,6 +199,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -269,6 +282,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -292,14 +306,14 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property text in WatermarkDataText is required.' if self.text.nil?
-      unless self.color.nil?
-          self.color.validate
-      end
+
+
+      self.color&.validate
 
     end
 

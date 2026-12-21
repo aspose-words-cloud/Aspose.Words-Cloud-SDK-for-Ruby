@@ -72,20 +72,20 @@ module AsposeWordsCloud
       self.encryptedPassword = nil
     end
 
-    def self.fromRemoteFilePath(remoteFilePath)
-      self.new('Storage', remoteFilePath, nil, nil)
+    def self.fromRemoteFilePath(remote_file_path)
+      self.new('Storage', remote_file_path, nil, nil)
     end
 
-    def self.fromRemoteFilePathWithPassword(remoteFilePath, password)
-      self.new('Storage', remoteFilePath, nil, password)
+    def self.fromRemoteFilePathWithPassword(remote_file_path, password)
+      self.new('Storage', remote_file_path, nil, password)
     end
 
-    def self.fromLocalFileContent(localFileContent)
-      self.new('Request', SecureRandom.uuid, localFileContent, nil)
+    def self.fromLocalFileContent(local_file_content)
+      self.new('Request', SecureRandom.uuid, local_file_content, nil)
     end
 
-    def self.fromLocalFileContentWithPassword(localFileContent, password)
-      self.new('Request', SecureRandom.uuid, localFileContent, password)
+    def self.fromLocalFileContentWithPassword(local_file_content, password)
+      self.new('Request', SecureRandom.uuid, local_file_content, password)
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -105,6 +105,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class && source == other.source && reference == other.reference && password == other.password && encryptedPassword == other.encryptedPassword
     end
 
@@ -125,6 +126,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -203,6 +205,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -226,11 +229,11 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
-      resultFilesContent.push(self)
+    def collectFilesContent(result_files_content)
+      result_files_content.push(self)
     end
 
-    def validate()
+    def validate
       # Do nothing
     end
   end

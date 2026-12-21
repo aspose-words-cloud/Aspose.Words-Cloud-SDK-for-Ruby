@@ -76,19 +76,24 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'NodeId')
         self.node_id = attributes[:'NodeId']
       end
 
-      if attributes.key?(:'TableCellList')
-        if (value = attributes[:'TableCellList']).is_a?(Array)
-          self.table_cell_list = value
-        end
+
+
+      if attributes.key?(:'TableCellList') && (value = attributes[:'TableCellList']).is_a?(Array)
+        self.table_cell_list = value
       end
+
+
 
       if attributes.key?(:'RowFormat')
         self.row_format = attributes[:'RowFormat']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -101,6 +106,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           node_id == other.node_id &&
@@ -125,6 +131,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -207,6 +214,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -230,23 +238,15 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
+    def validate
+      self.link&.validate
+      self.table_cell_list&.each do |element|
+          element&.validate
       end
-      unless self.table_cell_list.nil?
-          for elementTableCellList in self.table_cell_list
-              unless elementTableCellList.nil?
-                  elementTableCellList.validate
-              end
-          end
-      end
-      unless self.row_format.nil?
-          self.row_format.validate
-      end
+      self.row_format&.validate
 
     end
 

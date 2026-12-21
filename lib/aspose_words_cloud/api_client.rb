@@ -30,9 +30,9 @@ require 'tempfile'
 require 'timeout'
 require 'uri'
 require 'faraday'
+require 'faraday/multipart'
 require 'base64'
 require 'marcel'
-require 'multipart_parser/reader'
 require_relative 'version'
 require_relative 'api_error'
 
@@ -213,22 +213,17 @@ module AsposeWordsCloud
     def parse_files_collection(data, headers)
       result = {}
       if headers.key?("content-type") && headers['content-type'].start_with?('multipart/mixed')
-        content_type = headers['content-type']
-        reader = MultipartParser::Reader.new(MultipartParser::Reader::extract_boundary_value(content_type))
-        reader.on_part do |part|
+        parse_multipart(data, headers['content-type']).each do |part|
+          # Parts without content are skipped.
+          next if part.data.empty?
+
           pn = extract_filename_from_headers(part.headers)
-          part.on_data do |partial_data|
-            if result[pn].nil?
-              result[pn] = partial_data
-            else
-              result[pn] = [result[pn]] if result[pn].kind_of?(Array)
-              result[pn] << partial_data
-            end
+          if result[pn].nil?
+            result[pn] = part.data
+          else
+            result[pn] << part.data
           end
         end
-
-        reader.write data
-        reader.ended? or raise Exception, 'Truncated multipart message'
       else
         result[extract_filename_from_headers(headers)] = data
       end
@@ -269,45 +264,105 @@ module AsposeWordsCloud
     #
     # @param [Response] response HTTP response
     def deserialize_multipart(body, headers)
-      parts={}
-      content_type = headers['content-type']
-      reader = MultipartParser::Reader.new(MultipartParser::Reader::extract_boundary_value(content_type))
+      parts = {}
+      parse_multipart(body, headers['content-type']).each do |part|
+        # Parts without content are skipped.
+        next if part.data.empty?
 
-      reader.on_part do |part|
         pn = extract_partname_from_headers(part.headers)
-        part.on_data do |partial_data|
-          if parts[pn].nil?
-            parts[pn] = { data: partial_data, headers: part.headers }
-          else
-            parts[pn][:data] = [parts[pn][:data]] if parts[pn][:data].kind_of?(Array)
-            parts[pn][:data] << partial_data
-          end
+        if parts[pn].nil?
+          parts[pn] = { data: part.data, headers: part.headers }
+        else
+          parts[pn][:data] << part.data
         end
       end
-
-      reader.write body
-      reader.ended? or raise Exception, 'Truncated multipart message'
 
       parts
     end
 
     def deserialize_multipart_array(body, headers)
-      parts = []
-      content_type = headers['content-type']
-      reader = MultipartParser::Reader.new(MultipartParser::Reader::extract_boundary_value(content_type))
-
-      reader.on_part do |part|
-        part_data = { data: "", headers: part.headers }
-        parts << part_data
-        part.on_data do |partial_data|
-          part_data[:data] << partial_data
-        end
+      parse_multipart(body, headers['content-type']).map do |part|
+        { data: +"" << part.data, headers: part.headers }
       end
+    end
 
-      reader.write body
-      reader.ended? or raise Exception, 'Truncated multipart message'
+    # A part of a multipart body: header fields with lower-case names and the raw content.
+    MultipartPart = Struct.new(:headers, :data)
 
-      parts
+    # Extracts the boundary value from a multipart Content-Type header value.
+    def extract_multipart_boundary(content_type)
+      raise ArgumentError, 'Not a multipart content type!' unless content_type.to_s =~ /multipart/i
+
+      match = content_type.match(/boundary=(?:"([^"]+)"|([^;]+))/i)
+      raise ArgumentError, 'No multipart boundary' if match.nil?
+
+      match[1] || match[2]
+    end
+
+    # Parses a complete multipart body (RFC 2046) into an array of MultipartPart.
+    # Content is returned as binary strings; header values as UTF-8 strings.
+    # Raises an Exception when the closing delimiter is missing.
+    def parse_multipart(body, content_type)
+      data = body.to_s.b
+      delimiter = "--#{extract_multipart_boundary(content_type)}".b
+      parts = []
+
+      # The first delimiter starts the body or follows an optional preamble.
+      pos = data.start_with?(delimiter) ? 0 : find_multipart_delimiter(data, delimiter, 0)
+      loop do
+        pos += delimiter.bytesize
+        return parts if data.byteslice(pos, 2) == '--'
+
+        # Skip transport padding up to the end of the delimiter line.
+        line_end = data.index("\r\n", pos)
+        raise Exception, 'Truncated multipart message' if line_end.nil?
+
+        headers_start = line_end + 2
+        if data.byteslice(headers_start, 2) == "\r\n"
+          header_block = ''
+          content_start = headers_start + 2
+        else
+          headers_end = data.index("\r\n\r\n", headers_start)
+          raise Exception, 'Truncated multipart message' if headers_end.nil?
+
+          header_block = data.byteslice(headers_start, headers_end - headers_start)
+          content_start = headers_end + 4
+        end
+
+        content_end = find_multipart_delimiter(data, delimiter, content_start)
+        parts << MultipartPart.new(parse_multipart_headers(header_block), data.byteslice(content_start, content_end - content_start))
+        pos = content_end + 2
+      end
+    end
+
+    # Finds the next CRLF-prefixed delimiter line at or after the given position and returns the index of its CRLF.
+    # The delimiter must be followed by "--", or by optional whitespace and CRLF; other matches are content.
+    def find_multipart_delimiter(data, delimiter, from)
+      marker = "\r\n".b + delimiter
+      loop do
+        index = data.index(marker, from)
+        raise Exception, 'Truncated multipart message' if index.nil?
+
+        tail = data.byteslice(index + marker.bytesize, data.bytesize)
+        return index if tail.start_with?('--') || tail.match?(/\A[ \t]*\r\n/n)
+
+        from = index + 1
+      end
+    end
+
+    # Parses part header lines into a hash with lower-case field names.
+    def parse_multipart_headers(header_block)
+      headers = {}
+      header_block.split("\r\n").each do |line|
+        name, value = line.split(':', 2)
+        next if value.nil?
+
+        value = value.lstrip
+        value = value.dup.force_encoding(Encoding::UTF_8)
+        value.force_encoding(Encoding::BINARY) unless value.valid_encoding?
+        headers[name.strip.downcase.force_encoding(Encoding::UTF_8)] = value
+      end
+      headers
     end
 
     def deserialize_job_info_part(part)
@@ -350,32 +405,14 @@ module AsposeWordsCloud
 
     # Deserialize batch
     def deserialize_batch(response, request_map)
-      result = { errors: [], parts: [] }
-      def result.part(name)
-        hash = self[:parts].detect { |h| h[:part].name == name }
-        [hash[:part], hash[:body].join]
-      end
+      result = { parts: [] }
       responses_data = []
-      content_type = response.headers['content-type']
-      reader = MultipartParser::Reader.new(MultipartParser::Reader::extract_boundary_value(content_type))
-      reader.on_part do |part|
-        result[:parts] << thispart = {
-          part: part,
-          body: []
-        }
-        part.on_data do |chunk|
-          thispart[:body] << chunk
-        end
+      parse_multipart(response.body, response.headers['content-type']).each do |part|
+        result[:parts] << { part: part, body: part.data }
       end
-      reader.on_error do |msg|
-        result[:errors] << msg
-      end
-      reader.write response.body
-      reader.ended? or raise Exception, 'Truncated multipart message'
 
       separator = "\r\n\r\n"
       result[:parts].each do |part|
-        part[:body] = part[:body].join("")
         part_body = part[:body]
         data_index = part_body.index(separator)
         if data_index != nil
@@ -482,7 +519,7 @@ module AsposeWordsCloud
         case value
         when ::File, ::Tempfile
           data = File.open(value.path, 'rb') { |f| f.read }
-        when ::Array, nil, Faraday::ParamPart
+        when ::Array, nil, Faraday::Multipart::ParamPart
           data = value
         else
           data = value.to_s
@@ -496,11 +533,11 @@ module AsposeWordsCloud
           mimeType = form_param[:'MimeType']
           case value
           when ::File, ::Tempfile
-            data[key] = Faraday::FilePart.new(value.path, mimeType)
-          when ::Array, nil, Faraday::ParamPart
+            data[key] = Faraday::Multipart::FilePart.new(value.path, mimeType)
+          when ::Array, nil, Faraday::Multipart::ParamPart
             data[key] = value
           else
-            data[key] = Faraday::ParamPart.new(value.to_s, mimeType)
+            data[key] = Faraday::Multipart::ParamPart.new(value.to_s, mimeType)
           end
         end
       end
@@ -534,7 +571,7 @@ module AsposeWordsCloud
         case value
         when ::File, ::Tempfile
           data = File.open(value.path, 'rb') { |f| f.read }
-        when ::Array, nil, Faraday::ParamPart
+        when ::Array, nil, Faraday::Multipart::ParamPart
           data = value
         else
           data = value.to_s
@@ -542,7 +579,7 @@ module AsposeWordsCloud
         header_params['Content-Type'] = form_param[:'MimeType']
       else
         boundary = SecureRandom.uuid
-        data = ""
+        data = +""
         form_params.each do |form_param|
           key = form_param[:'Name']
           value = form_param[:'Data']
@@ -553,12 +590,12 @@ module AsposeWordsCloud
           case value
           when ::File, ::Tempfile
             data.concat(File.open(value.path, 'rb') { |f| f.read })
-          when ::Array, nil, Faraday::ParamPart
+          when ::Array, nil, Faraday::Multipart::ParamPart
             data.concat(value)
           else
             data.concat(value.to_s)
           end
-          data.concat(("\r\n").force_encoding('UTF-8'))
+          data.concat("\r\n")
         end
         data.concat(("--" + boundary + "--").force_encoding('UTF-8'))
         header_params['Content-Type'] = 'multipart/form-data; boundary="' + boundary + '"';

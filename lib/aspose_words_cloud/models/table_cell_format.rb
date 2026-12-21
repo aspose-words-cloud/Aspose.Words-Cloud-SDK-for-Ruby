@@ -85,8 +85,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -156,53 +155,78 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'BottomPadding')
         self.bottom_padding = attributes[:'BottomPadding']
       end
+
+
 
       if attributes.key?(:'FitText')
         self.fit_text = attributes[:'FitText']
       end
 
+
+
       if attributes.key?(:'HorizontalMerge')
         self.horizontal_merge = attributes[:'HorizontalMerge']
       end
+
+
 
       if attributes.key?(:'LeftPadding')
         self.left_padding = attributes[:'LeftPadding']
       end
 
+
+
       if attributes.key?(:'Orientation')
         self.orientation = attributes[:'Orientation']
       end
+
+
 
       if attributes.key?(:'PreferredWidth')
         self.preferred_width = attributes[:'PreferredWidth']
       end
 
+
+
       if attributes.key?(:'RightPadding')
         self.right_padding = attributes[:'RightPadding']
       end
+
+
 
       if attributes.key?(:'TopPadding')
         self.top_padding = attributes[:'TopPadding']
       end
 
+
+
       if attributes.key?(:'VerticalAlignment')
         self.vertical_alignment = attributes[:'VerticalAlignment']
       end
+
+
 
       if attributes.key?(:'VerticalMerge')
         self.vertical_merge = attributes[:'VerticalMerge']
       end
 
+
+
       if attributes.key?(:'Width')
         self.width = attributes[:'Width']
       end
 
+
+
       if attributes.key?(:'WrapText')
         self.wrap_text = attributes[:'WrapText']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -210,12 +234,16 @@ module AsposeWordsCloud
     def valid?
       horizontal_merge_validator = EnumAttributeValidator.new('String', ["None", "First", "Previous"])
       return false unless horizontal_merge_validator.valid?(@horizontal_merge)
+
       orientation_validator = EnumAttributeValidator.new('String', ["Horizontal", "Downward", "Upward", "HorizontalRotatedFarEast", "VerticalFarEast", "VerticalRotatedFarEast"])
       return false unless orientation_validator.valid?(@orientation)
+
       vertical_alignment_validator = EnumAttributeValidator.new('String', ["Top", "Center", "Bottom"])
       return false unless vertical_alignment_validator.valid?(@vertical_alignment)
+
       vertical_merge_validator = EnumAttributeValidator.new('String', ["None", "First", "Previous"])
       return false unless vertical_merge_validator.valid?(@vertical_merge)
+
 
       return true
     end
@@ -228,6 +256,7 @@ module AsposeWordsCloud
         unless validator.valid?(horizontal_merge)
           raise ArgumentError, "invalid value for 'horizontal_merge', must be one of #{validator.allowable_values}."
         end
+
         @horizontal_merge = horizontal_merge
       else
         @horizontal_merge = validator.allowable_values[horizontal_merge.to_i]
@@ -242,6 +271,7 @@ module AsposeWordsCloud
         unless validator.valid?(orientation)
           raise ArgumentError, "invalid value for 'orientation', must be one of #{validator.allowable_values}."
         end
+
         @orientation = orientation
       else
         @orientation = validator.allowable_values[orientation.to_i]
@@ -256,6 +286,7 @@ module AsposeWordsCloud
         unless validator.valid?(vertical_alignment)
           raise ArgumentError, "invalid value for 'vertical_alignment', must be one of #{validator.allowable_values}."
         end
+
         @vertical_alignment = vertical_alignment
       else
         @vertical_alignment = validator.allowable_values[vertical_alignment.to_i]
@@ -270,17 +301,18 @@ module AsposeWordsCloud
         unless validator.valid?(vertical_merge)
           raise ArgumentError, "invalid value for 'vertical_merge', must be one of #{validator.allowable_values}."
         end
+
         @vertical_merge = vertical_merge
       else
         @vertical_merge = validator.allowable_values[vertical_merge.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           bottom_padding == other.bottom_padding &&
@@ -314,6 +346,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -396,6 +429,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -419,16 +453,12 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
-      end
-      unless self.preferred_width.nil?
-          self.preferred_width.validate
-      end
+    def validate
+      self.link&.validate
+      self.preferred_width&.validate
 
     end
 

@@ -39,7 +39,7 @@ module AsposeWordsCloud
     #
     # Initializes a new instance.
     #
-    def initialize()
+    def initialize
       self.model = nil
       self.document = nil
     end

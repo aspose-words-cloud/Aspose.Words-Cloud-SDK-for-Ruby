@@ -76,19 +76,24 @@ module AsposeWordsCloud
         self.request_id = attributes[:'RequestId']
       end
 
-      if attributes.key?(:'AdditionalInfo')
-        if (value = attributes[:'AdditionalInfo']).is_a?(Array)
-          self.additional_info = value
-        end
+
+
+      if attributes.key?(:'AdditionalInfo') && (value = attributes[:'AdditionalInfo']).is_a?(Array)
+        self.additional_info = value
       end
+
+
 
       if attributes.key?(:'Name')
         self.name = attributes[:'Name']
       end
 
+
+
       if attributes.key?(:'Version')
         self.version = attributes[:'Version']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -101,6 +106,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           request_id == other.request_id &&
           additional_info == other.additional_info &&
@@ -125,6 +131,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -207,6 +214,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -230,16 +238,12 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.additional_info.nil?
-          for elementAdditionalInfo in self.additional_info
-              unless elementAdditionalInfo.nil?
-                  elementAdditionalInfo.validate
-              end
-          end
+    def validate
+      self.additional_info&.each do |element|
+          element&.validate
       end
 
     end

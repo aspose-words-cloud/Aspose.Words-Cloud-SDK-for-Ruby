@@ -93,8 +93,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -164,53 +163,78 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'StartAt')
         self.start_at = attributes[:'StartAt']
       end
+
+
 
       if attributes.key?(:'NumberStyle')
         self.number_style = attributes[:'NumberStyle']
       end
 
+
+
       if attributes.key?(:'NumberFormat')
         self.number_format = attributes[:'NumberFormat']
       end
+
+
 
       if attributes.key?(:'Alignment')
         self.alignment = attributes[:'Alignment']
       end
 
+
+
       if attributes.key?(:'IsLegal')
         self.is_legal = attributes[:'IsLegal']
       end
+
+
 
       if attributes.key?(:'RestartAfterLevel')
         self.restart_after_level = attributes[:'RestartAfterLevel']
       end
 
+
+
       if attributes.key?(:'TrailingCharacter')
         self.trailing_character = attributes[:'TrailingCharacter']
       end
+
+
 
       if attributes.key?(:'Font')
         self.font = attributes[:'Font']
       end
 
+
+
       if attributes.key?(:'TabPosition')
         self.tab_position = attributes[:'TabPosition']
       end
+
+
 
       if attributes.key?(:'NumberPosition')
         self.number_position = attributes[:'NumberPosition']
       end
 
+
+
       if attributes.key?(:'TextPosition')
         self.text_position = attributes[:'TextPosition']
       end
 
+
+
       if attributes.key?(:'LinkedStyle')
         self.linked_style = attributes[:'LinkedStyle']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -218,10 +242,13 @@ module AsposeWordsCloud
     def valid?
       number_style_validator = EnumAttributeValidator.new('String', ["Arabic", "UppercaseRoman", "LowercaseRoman", "UppercaseLetter", "LowercaseLetter", "Ordinal", "Number", "OrdinalText", "Hex", "ChicagoManual", "Kanji", "KanjiDigit", "AiueoHalfWidth", "IrohaHalfWidth", "ArabicFullWidth", "ArabicHalfWidth", "KanjiTraditional", "KanjiTraditional2", "NumberInCircle", "DecimalFullWidth", "Aiueo", "Iroha", "LeadingZero", "Bullet", "Ganada", "Chosung", "GB1", "GB2", "GB3", "GB4", "Zodiac1", "Zodiac2", "Zodiac3", "TradChinNum1", "TradChinNum2", "TradChinNum3", "TradChinNum4", "SimpChinNum1", "SimpChinNum2", "SimpChinNum3", "SimpChinNum4", "HanjaRead", "HanjaReadDigit", "Hangul", "Hanja", "Hebrew1", "Arabic1", "Hebrew2", "Arabic2", "HindiLetter1", "HindiLetter2", "HindiArabic", "HindiCardinalText", "ThaiLetter", "ThaiArabic", "ThaiCardinalText", "VietCardinalText", "NumberInDash", "LowercaseRussian", "UppercaseRussian", "None", "Custom"])
       return false unless number_style_validator.valid?(@number_style)
+
       alignment_validator = EnumAttributeValidator.new('String', ["Left", "Center", "Right"])
       return false unless alignment_validator.valid?(@alignment)
+
       trailing_character_validator = EnumAttributeValidator.new('String', ["Tab", "Space", "Nothing"])
       return false unless trailing_character_validator.valid?(@trailing_character)
+
 
       return true
     end
@@ -234,6 +261,7 @@ module AsposeWordsCloud
         unless validator.valid?(number_style)
           raise ArgumentError, "invalid value for 'number_style', must be one of #{validator.allowable_values}."
         end
+
         @number_style = number_style
       else
         @number_style = validator.allowable_values[number_style.to_i]
@@ -248,6 +276,7 @@ module AsposeWordsCloud
         unless validator.valid?(alignment)
           raise ArgumentError, "invalid value for 'alignment', must be one of #{validator.allowable_values}."
         end
+
         @alignment = alignment
       else
         @alignment = validator.allowable_values[alignment.to_i]
@@ -262,17 +291,18 @@ module AsposeWordsCloud
         unless validator.valid?(trailing_character)
           raise ArgumentError, "invalid value for 'trailing_character', must be one of #{validator.allowable_values}."
         end
+
         @trailing_character = trailing_character
       else
         @trailing_character = validator.allowable_values[trailing_character.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           start_at == other.start_at &&
@@ -306,6 +336,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -388,6 +419,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -411,28 +443,32 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property start_at in ListLevel is required.' if self.start_at.nil?
+
       raise ArgumentError, 'Property number_style in ListLevel is required.' if self.number_style.nil?
+
       raise ArgumentError, 'Property alignment in ListLevel is required.' if self.alignment.nil?
+
       raise ArgumentError, 'Property is_legal in ListLevel is required.' if self.is_legal.nil?
+
       raise ArgumentError, 'Property restart_after_level in ListLevel is required.' if self.restart_after_level.nil?
+
       raise ArgumentError, 'Property trailing_character in ListLevel is required.' if self.trailing_character.nil?
+
       raise ArgumentError, 'Property tab_position in ListLevel is required.' if self.tab_position.nil?
+
       raise ArgumentError, 'Property number_position in ListLevel is required.' if self.number_position.nil?
+
       raise ArgumentError, 'Property text_position in ListLevel is required.' if self.text_position.nil?
-      unless self.link.nil?
-          self.link.validate
-      end
-      unless self.font.nil?
-          self.font.validate
-      end
-      unless self.linked_style.nil?
-          self.linked_style.validate
-      end
+
+
+      self.link&.validate
+      self.font&.validate
+      self.linked_style&.validate
 
     end
 

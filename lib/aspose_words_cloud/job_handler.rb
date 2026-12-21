@@ -76,17 +76,15 @@ module AsposeWordsCloud
       @result
     end
 
-    private
-
-    def queued?
+    private def queued?
       status.casecmp('Queued').zero?
     end
 
-    def processing?
+    private def processing?
       status.casecmp('Processing').zero?
     end
 
-    def succeeded?
+    private def succeeded?
       status.casecmp('Succeded').zero? || status.casecmp('Succeeded').zero?
     end
   end

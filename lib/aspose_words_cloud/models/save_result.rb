@@ -70,15 +70,18 @@ module AsposeWordsCloud
         self.dest_document = attributes[:'DestDocument']
       end
 
+
+
       if attributes.key?(:'SourceDocument')
         self.source_document = attributes[:'SourceDocument']
       end
 
-      if attributes.key?(:'AdditionalItems')
-        if (value = attributes[:'AdditionalItems']).is_a?(Array)
-          self.additional_items = value
-        end
+
+
+      if attributes.key?(:'AdditionalItems') && (value = attributes[:'AdditionalItems']).is_a?(Array)
+        self.additional_items = value
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -91,6 +94,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           dest_document == other.dest_document &&
           source_document == other.source_document &&
@@ -114,6 +118,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -196,6 +201,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -219,22 +225,14 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.dest_document.nil?
-          self.dest_document.validate
-      end
-      unless self.source_document.nil?
-          self.source_document.validate
-      end
-      unless self.additional_items.nil?
-          for elementAdditionalItems in self.additional_items
-              unless elementAdditionalItems.nil?
-                  elementAdditionalItems.validate
-              end
-          end
+    def validate
+      self.dest_document&.validate
+      self.source_document&.validate
+      self.additional_items&.each do |element|
+          element&.validate
       end
 
     end

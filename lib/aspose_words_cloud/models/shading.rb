@@ -42,8 +42,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -93,13 +92,18 @@ module AsposeWordsCloud
         self.background_pattern_color = attributes[:'BackgroundPatternColor']
       end
 
+
+
       if attributes.key?(:'ForegroundPatternColor')
         self.foreground_pattern_color = attributes[:'ForegroundPatternColor']
       end
 
+
+
       if attributes.key?(:'Texture')
         self.texture = attributes[:'Texture']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -107,6 +111,7 @@ module AsposeWordsCloud
     def valid?
       texture_validator = EnumAttributeValidator.new('String', ["TextureNone", "TextureSolid", "Texture5Percent", "Texture10Percent", "Texture20Percent", "Texture25Percent", "Texture30Percent", "Texture40Percent", "Texture50Percent", "Texture60Percent", "Texture70Percent", "Texture75Percent", "Texture80Percent", "Texture90Percent", "TextureDarkHorizontal", "TextureDarkVertical", "TextureDarkDiagonalDown", "TextureDarkDiagonalUp", "TextureDarkCross", "TextureDarkDiagonalCross", "TextureHorizontal", "TextureVertical", "TextureDiagonalDown", "TextureDiagonalUp", "TextureCross", "TextureDiagonalCross", "Texture2Pt5Percent", "Texture7Pt5Percent", "Texture12Pt5Percent", "Texture15Percent", "Texture17Pt5Percent", "Texture22Pt5Percent", "Texture27Pt5Percent", "Texture32Pt5Percent", "Texture35Percent", "Texture37Pt5Percent", "Texture42Pt5Percent", "Texture45Percent", "Texture47Pt5Percent", "Texture52Pt5Percent", "Texture55Percent", "Texture57Pt5Percent", "Texture62Pt5Percent", "Texture65Percent", "Texture67Pt5Percent", "Texture72Pt5Percent", "Texture77Pt5Percent", "Texture82Pt5Percent", "Texture85Percent", "Texture87Pt5Percent", "Texture92Pt5Percent", "Texture95Percent", "Texture97Pt5Percent", "TextureNil"])
       return false unless texture_validator.valid?(@texture)
+
 
       return true
     end
@@ -119,17 +124,18 @@ module AsposeWordsCloud
         unless validator.valid?(texture)
           raise ArgumentError, "invalid value for 'texture', must be one of #{validator.allowable_values}."
         end
+
         @texture = texture
       else
         @texture = validator.allowable_values[texture.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           background_pattern_color == other.background_pattern_color &&
           foreground_pattern_color == other.foreground_pattern_color &&
@@ -153,6 +159,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -235,6 +242,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -258,16 +266,12 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.background_pattern_color.nil?
-          self.background_pattern_color.validate
-      end
-      unless self.foreground_pattern_color.nil?
-          self.foreground_pattern_color.validate
-      end
+    def validate
+      self.background_pattern_color&.validate
+      self.foreground_pattern_color&.validate
 
     end
 

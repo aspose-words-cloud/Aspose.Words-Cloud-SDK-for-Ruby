@@ -62,8 +62,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -113,15 +112,18 @@ module AsposeWordsCloud
         self.always_generate_root_object = attributes[:'AlwaysGenerateRootObject']
       end
 
-      if attributes.key?(:'ExactDateTimeParseFormats')
-        if (value = attributes[:'ExactDateTimeParseFormats']).is_a?(Array)
-          self.exact_date_time_parse_formats = value
-        end
+
+
+      if attributes.key?(:'ExactDateTimeParseFormats') && (value = attributes[:'ExactDateTimeParseFormats']).is_a?(Array)
+        self.exact_date_time_parse_formats = value
       end
+
+
 
       if attributes.key?(:'SimpleValueParseMode')
         self.simple_value_parse_mode = attributes[:'SimpleValueParseMode']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -129,6 +131,7 @@ module AsposeWordsCloud
     def valid?
       simple_value_parse_mode_validator = EnumAttributeValidator.new('String', ["Loose", "Strict"])
       return false unless simple_value_parse_mode_validator.valid?(@simple_value_parse_mode)
+
 
       return true
     end
@@ -141,17 +144,18 @@ module AsposeWordsCloud
         unless validator.valid?(simple_value_parse_mode)
           raise ArgumentError, "invalid value for 'simple_value_parse_mode', must be one of #{validator.allowable_values}."
         end
+
         @simple_value_parse_mode = simple_value_parse_mode
       else
         @simple_value_parse_mode = validator.allowable_values[simple_value_parse_mode.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           always_generate_root_object == other.always_generate_root_object &&
           exact_date_time_parse_formats == other.exact_date_time_parse_formats &&
@@ -175,6 +179,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -257,6 +262,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -280,12 +286,15 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property always_generate_root_object in JsonDataLoadOptions is required.' if self.always_generate_root_object.nil?
+
       raise ArgumentError, 'Property simple_value_parse_mode in JsonDataLoadOptions is required.' if self.simple_value_parse_mode.nil?
+
+
     end
 
   end

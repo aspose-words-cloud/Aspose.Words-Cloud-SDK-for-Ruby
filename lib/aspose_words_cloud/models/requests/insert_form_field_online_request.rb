@@ -95,15 +95,19 @@ module AsposeWordsCloud
     end
 
     # Creating batch part from request
-    def to_batch_part(api_client, requestId, parentRequestId = nil)
+    def to_batch_part(api_client, request_id, parent_request_id = nil)
       # verify the required parameter 'document' is set
       raise ArgumentError, 'Missing the required parameter document when calling WordsApi.insert_form_field_online' if api_client.config.client_side_validation && self.document.nil?
+
       # verify the required parameter 'form_field' is set
       raise ArgumentError, 'Missing the required parameter form_field when calling WordsApi.insert_form_field_online' if api_client.config.client_side_validation && self.form_field.nil?
+
       self.form_field.validate
+
+
       # resource path
-      local_var_path = '/words/online/post/{nodePath}/formfields'[7..-1]
-      local_var_path = local_var_path.sub('{' + downcase_first_letter('NodePath') + '}', self.node_path.nil? ? '' : self.node_path.to_s)
+      local_var_path = '/words/online/post/{nodePath}/formfields'[7..]
+      local_var_path = local_var_path.sub("{#{downcase_first_letter('NodePath')}}", self.node_path.nil? ? '' : self.node_path.to_s)
       local_var_path = local_var_path.sub('//', '/')
 
       # query parameters
@@ -117,69 +121,66 @@ module AsposeWordsCloud
       query_params[downcase_first_letter('RevisionDateTime')] = self.revision_date_time unless self.revision_date_time.nil?
       query_params[downcase_first_letter('InsertBeforeNode')] = self.insert_before_node unless self.insert_before_node.nil?
 
-      if query_params
-        query_params.each { |key, value| local_var_path = api_client.add_param_to_query(local_var_path, key, value) }
-      end
+      query_params.each { |key, value| local_var_path = api_client.add_param_to_query(local_var_path, key, value) }
 
       header_params = {}
       # header parameters
       # HTTP header 'Content-Type'
       header_params['Content-Type'] = api_client.select_header_content_type(['multipart/form-data'])
-      header_params['RequestId'] = requestId
-
-      if parentRequestId != nil
-        header_params['DependsOn'] = parentRequestId
-      end
+      header_params['RequestId'] = request_id
+      header_params['DependsOn'] = parent_request_id unless parent_request_id.nil?
 
       # form parameters
       form_params = []
       files_content = []
-      if self.document.nil?
-        raise "Parameter Document is required."
-      end
+      raise "Parameter Document is required." if self.document.nil?
+
       unless self.document.nil?
-        form_params.push({:'Name' => 'document', :'Data' => self.document, :'MimeType' =>'application/octet-stream'})
+        form_params.push({ :'Name' => 'document', :'Data' => self.document, :'MimeType' => 'application/octet-stream' })
       end
 
-      if self.form_field.nil?
-        raise "Parameter FormField is required."
-      end
+      raise "Parameter FormField is required." if self.form_field.nil?
+
       unless self.form_field.nil?
-        form_params.push({:'Name' => 'formField', :'Data' => self.form_field.to_body.to_json, :'MimeType' =>'application/json'})
+        form_params.push({ :'Name' => 'formField', :'Data' => self.form_field.to_body.to_json, :'MimeType' => 'application/json' })
       end
 
 
       # http body (model)
       body = api_client.build_request_body_batch(header_params, form_params, files_content)
-      part = ""
-      part.concat("PUT".force_encoding('UTF-8'))
-      part.concat(" ".force_encoding('UTF-8'))
+      part = +''
+      part.concat('PUT')
+      part.concat(' ')
       part.concat(local_var_path.force_encoding('UTF-8'))
-      part.concat(" \r\n".force_encoding('UTF-8'))
+      part.concat(" \r\n")
 
-      header_params.each_pair {|key, value| part.concat(key.dup.force_encoding('UTF-8') , ": ".force_encoding('UTF-8'), value.dup.force_encoding('UTF-8'), "\r\n".force_encoding('UTF-8')) }
-      part.concat("\r\n".force_encoding('UTF-8'))
+      header_params.each_pair { |key, value| part.concat(key.dup.force_encoding('UTF-8'), ': ', value.dup.force_encoding('UTF-8'), "\r\n") }
+      part.concat("\r\n")
       if body
         if body.is_a?(Hash)
-          body.each do |key, value|
+          body.each_value do |value|
             part.concat(value, "\r\n")
           end
         else
           part.concat(body)
         end
       end
-     part
+      part
     end
 
     def create_http_request(api_client)
       # verify the required parameter 'document' is set
       raise ArgumentError, 'Missing the required parameter document when calling WordsApi.insert_form_field_online' if api_client.config.client_side_validation && self.document.nil?
+
       # verify the required parameter 'form_field' is set
       raise ArgumentError, 'Missing the required parameter form_field when calling WordsApi.insert_form_field_online' if api_client.config.client_side_validation && self.form_field.nil?
+
       self.form_field.validate
+
+
       # resource path
-      local_var_path = '/words/online/post/{nodePath}/formfields'[1..-1]
-      local_var_path = local_var_path.sub('{' + downcase_first_letter('NodePath') + '}', self.node_path.nil? ? '' : self.node_path.to_s)
+      local_var_path = '/words/online/post/{nodePath}/formfields'[1..]
+      local_var_path = local_var_path.sub("{#{downcase_first_letter('NodePath')}}", self.node_path.nil? ? '' : self.node_path.to_s)
       local_var_path = local_var_path.sub('//', '/')
 
       # query parameters
@@ -201,18 +202,16 @@ module AsposeWordsCloud
       # form parameters
       form_params = []
       files_content = []
-      if self.document.nil?
-        raise "Parameter Document is required."
-      end
+      raise "Parameter Document is required." if self.document.nil?
+
       unless self.document.nil?
-        form_params.push({:'Name' => 'document', :'Data' => self.document, :'MimeType' =>'application/octet-stream'})
+        form_params.push({ :'Name' => 'document', :'Data' => self.document, :'MimeType' => 'application/octet-stream' })
       end
 
-      if self.form_field.nil?
-        raise "Parameter FormField is required."
-      end
+      raise "Parameter FormField is required." if self.form_field.nil?
+
       unless self.form_field.nil?
-        form_params.push({:'Name' => 'formField', :'Data' => self.form_field.to_body.to_json, :'MimeType' =>'application/json'})
+        form_params.push({ :'Name' => 'formField', :'Data' => self.form_field.to_body.to_json, :'MimeType' => 'application/json' })
       end
 
       body = api_client.build_request_body(header_params, form_params, files_content)
@@ -230,7 +229,7 @@ module AsposeWordsCloud
     # Helper method to convert first letter to downcase
     #
     def downcase_first_letter(str)
-      str[0].downcase + str[1..-1]
+      str[0].downcase + str[1..]
     end
 
     # Get response type
@@ -239,11 +238,11 @@ module AsposeWordsCloud
     end
 
     def deserialize_response(api_client, body, headers)
-      mp_data = InsertFormFieldOnlineResponse.new()
+      mp_data = InsertFormFieldOnlineResponse.new
       multipart_data = api_client.deserialize_multipart(body, headers)
       mp_data.model = multipart_data['Model'].nil? ? nil : api_client.deserialize(multipart_data['Model'][:data], multipart_data['Model'][:headers], 'FormFieldResponse')
       mp_data.document = multipart_data['Document'].nil? ? nil : api_client.parse_files_collection(multipart_data['Document'][:data], multipart_data['Document'][:headers])
-            mp_data
+      mp_data
     end
   end
 end

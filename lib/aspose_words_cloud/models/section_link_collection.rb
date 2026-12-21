@@ -64,11 +64,12 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
-      if attributes.key?(:'SectionLinkList')
-        if (value = attributes[:'SectionLinkList']).is_a?(Array)
-          self.section_link_list = value
-        end
+
+
+      if attributes.key?(:'SectionLinkList') && (value = attributes[:'SectionLinkList']).is_a?(Array)
+        self.section_link_list = value
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -81,6 +82,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           section_link_list == other.section_link_list
@@ -103,6 +105,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -185,6 +188,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -208,19 +212,13 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
-      end
-      unless self.section_link_list.nil?
-          for elementSectionLinkList in self.section_link_list
-              unless elementSectionLinkList.nil?
-                  elementSectionLinkList.validate
-              end
-          end
+    def validate
+      self.link&.validate
+      self.section_link_list&.each do |element|
+          element&.validate
       end
 
     end

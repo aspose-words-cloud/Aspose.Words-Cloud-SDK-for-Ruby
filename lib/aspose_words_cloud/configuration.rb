@@ -107,7 +107,7 @@ module AsposeWordsCloud
       @client_data_prefix = {}
       @client_side_validation = true
       @debugging = false
-      @logger = defined?(Rails) ? Rails.logger : Logger.new(STDOUT)
+      @logger = defined?(Rails) ? Rails.logger : Logger.new($stdout)
       @timeout = 300
 
       yield(self) if block_given?
@@ -124,12 +124,13 @@ module AsposeWordsCloud
     end
 
     # returns base url
-    def getFullUrl(path, withoutVersion)
-      if withoutVersion
+    def getFullUrl(path, without_version)
+      if without_version
         return URI.join(baseUrl, path).to_s
       end
 
-      p = URI::Parser.new
+      # Ruby 3.4+ switched URI::Parser to RFC 3986, whose escape is obsolete; keep the RFC 2396 escaping.
+      p = defined?(URI::RFC2396_PARSER) ? URI::RFC2396_PARSER : URI::Parser.new
       URI.join(baseUrl, "/v4.0/", p.escape(path)).to_s
     end
 
@@ -145,7 +146,7 @@ module AsposeWordsCloud
 
     # Gets Basic Auth token string
     def basic_auth_token
-      'Basic ' + ["#{username}:#{password}"].pack('m').delete("\r\n")
+      "Basic #{["#{username}:#{password}"].pack('m').delete("\r\n")}"
     end
 
     # Returns Auth Settings hash for api client.

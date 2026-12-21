@@ -100,8 +100,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -175,61 +174,90 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'NodeId')
         self.node_id = attributes[:'NodeId']
       end
+
+
 
       if attributes.key?(:'Name')
         self.name = attributes[:'Name']
       end
 
+
+
       if attributes.key?(:'Enabled')
         self.enabled = attributes[:'Enabled']
       end
+
+
 
       if attributes.key?(:'StatusText')
         self.status_text = attributes[:'StatusText']
       end
 
+
+
       if attributes.key?(:'OwnStatus')
         self.own_status = attributes[:'OwnStatus']
       end
+
+
 
       if attributes.key?(:'HelpText')
         self.help_text = attributes[:'HelpText']
       end
 
+
+
       if attributes.key?(:'OwnHelp')
         self.own_help = attributes[:'OwnHelp']
       end
+
+
 
       if attributes.key?(:'CalculateOnExit')
         self.calculate_on_exit = attributes[:'CalculateOnExit']
       end
 
+
+
       if attributes.key?(:'EntryMacro')
         self.entry_macro = attributes[:'EntryMacro']
       end
+
+
 
       if attributes.key?(:'ExitMacro')
         self.exit_macro = attributes[:'ExitMacro']
       end
 
+
+
       if attributes.key?(:'TextInputFormat')
         self.text_input_format = attributes[:'TextInputFormat']
       end
+
+
 
       if attributes.key?(:'TextInputType')
         self.text_input_type = attributes[:'TextInputType']
       end
 
+
+
       if attributes.key?(:'TextInputDefault')
         self.text_input_default = attributes[:'TextInputDefault']
       end
 
+
+
       if attributes.key?(:'MaxLength')
         self.max_length = attributes[:'MaxLength']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -237,6 +265,7 @@ module AsposeWordsCloud
     def valid?
       text_input_type_validator = EnumAttributeValidator.new('String', ["Regular", "Number", "Date", "CurrentDate", "CurrentTime", "Calculated"])
       return false unless text_input_type_validator.valid?(@text_input_type)
+
 
       return true
     end
@@ -249,17 +278,18 @@ module AsposeWordsCloud
         unless validator.valid?(text_input_type)
           raise ArgumentError, "invalid value for 'text_input_type', must be one of #{validator.allowable_values}."
         end
+
         @text_input_type = text_input_type
       else
         @text_input_type = validator.allowable_values[text_input_type.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           node_id == other.node_id &&
@@ -295,6 +325,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -377,6 +408,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -400,16 +432,18 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property name in FormFieldTextInput is required.' if self.name.nil?
+
       raise ArgumentError, 'Property text_input_format in FormFieldTextInput is required.' if self.text_input_format.nil?
+
       raise ArgumentError, 'Property text_input_default in FormFieldTextInput is required.' if self.text_input_default.nil?
-      unless self.link.nil?
-          self.link.validate
-      end
+
+
+      self.link&.validate
 
     end
 

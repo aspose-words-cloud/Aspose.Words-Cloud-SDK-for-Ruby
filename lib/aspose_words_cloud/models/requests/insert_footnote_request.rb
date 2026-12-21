@@ -100,16 +100,20 @@ module AsposeWordsCloud
     end
 
     # Creating batch part from request
-    def to_batch_part(api_client, requestId, parentRequestId = nil)
+    def to_batch_part(api_client, request_id, parent_request_id = nil)
       # verify the required parameter 'name' is set
       raise ArgumentError, 'Missing the required parameter name when calling WordsApi.insert_footnote' if api_client.config.client_side_validation && self.name.nil?
+
       # verify the required parameter 'footnote_dto' is set
       raise ArgumentError, 'Missing the required parameter footnote_dto when calling WordsApi.insert_footnote' if api_client.config.client_side_validation && self.footnote_dto.nil?
+
       self.footnote_dto.validate
+
+
       # resource path
-      local_var_path = '/words/{name}/{nodePath}/footnotes'[7..-1]
-      local_var_path = local_var_path.sub('{' + downcase_first_letter('Name') + '}', self.name.nil? ? '' : self.name.to_s)
-      local_var_path = local_var_path.sub('{' + downcase_first_letter('NodePath') + '}', self.node_path.nil? ? '' : self.node_path.to_s)
+      local_var_path = '/words/{name}/{nodePath}/footnotes'[7..]
+      local_var_path = local_var_path.sub("{#{downcase_first_letter('Name')}}", self.name.nil? ? '' : self.name.to_s)
+      local_var_path = local_var_path.sub("{#{downcase_first_letter('NodePath')}}", self.node_path.nil? ? '' : self.node_path.to_s)
       local_var_path = local_var_path.sub('//', '/')
 
       # query parameters
@@ -124,63 +128,61 @@ module AsposeWordsCloud
       query_params[downcase_first_letter('RevisionAuthor')] = self.revision_author unless self.revision_author.nil?
       query_params[downcase_first_letter('RevisionDateTime')] = self.revision_date_time unless self.revision_date_time.nil?
 
-      if query_params
-        query_params.each { |key, value| local_var_path = api_client.add_param_to_query(local_var_path, key, value) }
-      end
+      query_params.each { |key, value| local_var_path = api_client.add_param_to_query(local_var_path, key, value) }
 
       header_params = {}
       # header parameters
       # HTTP header 'Content-Type'
       header_params['Content-Type'] = api_client.select_header_content_type(['application/xml', 'application/json'])
-      header_params['RequestId'] = requestId
-
-      if parentRequestId != nil
-        header_params['DependsOn'] = parentRequestId
-      end
+      header_params['RequestId'] = request_id
+      header_params['DependsOn'] = parent_request_id unless parent_request_id.nil?
 
       # form parameters
       form_params = []
       files_content = []
-      if self.footnote_dto.nil?
-        raise "Parameter FootnoteDto is required."
-      end
+      raise "Parameter FootnoteDto is required." if self.footnote_dto.nil?
+
       unless self.footnote_dto.nil?
-        form_params.push({:'Name' => 'footnoteDto', :'Data' => self.footnote_dto.to_body.to_json, :'MimeType' =>'application/json'})
+        form_params.push({ :'Name' => 'footnoteDto', :'Data' => self.footnote_dto.to_body.to_json, :'MimeType' => 'application/json' })
       end
 
 
       # http body (model)
       body = api_client.build_request_body_batch(header_params, form_params, files_content)
-      part = ""
-      part.concat("POST".force_encoding('UTF-8'))
-      part.concat(" ".force_encoding('UTF-8'))
+      part = +''
+      part.concat('POST')
+      part.concat(' ')
       part.concat(local_var_path.force_encoding('UTF-8'))
-      part.concat(" \r\n".force_encoding('UTF-8'))
+      part.concat(" \r\n")
 
-      header_params.each_pair {|key, value| part.concat(key.dup.force_encoding('UTF-8') , ": ".force_encoding('UTF-8'), value.dup.force_encoding('UTF-8'), "\r\n".force_encoding('UTF-8')) }
-      part.concat("\r\n".force_encoding('UTF-8'))
+      header_params.each_pair { |key, value| part.concat(key.dup.force_encoding('UTF-8'), ': ', value.dup.force_encoding('UTF-8'), "\r\n") }
+      part.concat("\r\n")
       if body
         if body.is_a?(Hash)
-          body.each do |key, value|
+          body.each_value do |value|
             part.concat(value, "\r\n")
           end
         else
           part.concat(body)
         end
       end
-     part
+      part
     end
 
     def create_http_request(api_client)
       # verify the required parameter 'name' is set
       raise ArgumentError, 'Missing the required parameter name when calling WordsApi.insert_footnote' if api_client.config.client_side_validation && self.name.nil?
+
       # verify the required parameter 'footnote_dto' is set
       raise ArgumentError, 'Missing the required parameter footnote_dto when calling WordsApi.insert_footnote' if api_client.config.client_side_validation && self.footnote_dto.nil?
+
       self.footnote_dto.validate
+
+
       # resource path
-      local_var_path = '/words/{name}/{nodePath}/footnotes'[1..-1]
-      local_var_path = local_var_path.sub('{' + downcase_first_letter('Name') + '}', self.name.nil? ? '' : self.name.to_s)
-      local_var_path = local_var_path.sub('{' + downcase_first_letter('NodePath') + '}', self.node_path.nil? ? '' : self.node_path.to_s)
+      local_var_path = '/words/{name}/{nodePath}/footnotes'[1..]
+      local_var_path = local_var_path.sub("{#{downcase_first_letter('Name')}}", self.name.nil? ? '' : self.name.to_s)
+      local_var_path = local_var_path.sub("{#{downcase_first_letter('NodePath')}}", self.node_path.nil? ? '' : self.node_path.to_s)
       local_var_path = local_var_path.sub('//', '/')
 
       # query parameters
@@ -203,11 +205,10 @@ module AsposeWordsCloud
       # form parameters
       form_params = []
       files_content = []
-      if self.footnote_dto.nil?
-        raise "Parameter FootnoteDto is required."
-      end
+      raise "Parameter FootnoteDto is required." if self.footnote_dto.nil?
+
       unless self.footnote_dto.nil?
-        form_params.push({:'Name' => 'footnoteDto', :'Data' => self.footnote_dto.to_body.to_json, :'MimeType' =>'application/json'})
+        form_params.push({ :'Name' => 'footnoteDto', :'Data' => self.footnote_dto.to_body.to_json, :'MimeType' => 'application/json' })
       end
 
       body = api_client.build_request_body(header_params, form_params, files_content)
@@ -225,7 +226,7 @@ module AsposeWordsCloud
     # Helper method to convert first letter to downcase
     #
     def downcase_first_letter(str)
-      str[0].downcase + str[1..-1]
+      str[0].downcase + str[1..]
     end
 
     # Get response type

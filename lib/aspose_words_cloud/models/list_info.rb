@@ -107,33 +107,48 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'ListId')
         self.list_id = attributes[:'ListId']
       end
+
+
 
       if attributes.key?(:'IsMultiLevel')
         self.is_multi_level = attributes[:'IsMultiLevel']
       end
 
+
+
       if attributes.key?(:'IsRestartAtEachSection')
         self.is_restart_at_each_section = attributes[:'IsRestartAtEachSection']
       end
+
+
 
       if attributes.key?(:'IsListStyleDefinition')
         self.is_list_style_definition = attributes[:'IsListStyleDefinition']
       end
 
+
+
       if attributes.key?(:'IsListStyleReference')
         self.is_list_style_reference = attributes[:'IsListStyleReference']
       end
+
+
 
       if attributes.key?(:'Style')
         self.style = attributes[:'Style']
       end
 
+
+
       if attributes.key?(:'ListLevels')
         self.list_levels = attributes[:'ListLevels']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -146,6 +161,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           list_id == other.list_id &&
@@ -174,6 +190,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -256,6 +273,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -279,24 +297,24 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property list_id in ListInfo is required.' if self.list_id.nil?
+
       raise ArgumentError, 'Property is_multi_level in ListInfo is required.' if self.is_multi_level.nil?
+
       raise ArgumentError, 'Property is_restart_at_each_section in ListInfo is required.' if self.is_restart_at_each_section.nil?
+
       raise ArgumentError, 'Property is_list_style_definition in ListInfo is required.' if self.is_list_style_definition.nil?
+
       raise ArgumentError, 'Property is_list_style_reference in ListInfo is required.' if self.is_list_style_reference.nil?
-      unless self.link.nil?
-          self.link.validate
-      end
-      unless self.style.nil?
-          self.style.validate
-      end
-      unless self.list_levels.nil?
-          self.list_levels.validate
-      end
+
+
+      self.link&.validate
+      self.style&.validate
+      self.list_levels&.validate
 
     end
 

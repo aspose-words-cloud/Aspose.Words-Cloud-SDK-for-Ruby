@@ -26,6 +26,7 @@
 require 'uri'
 require 'json'
 require 'faraday'
+require 'faraday/multipart'
 
 module AsposeWordsCloud
   #
@@ -44,15 +45,16 @@ module AsposeWordsCloud
     end
 
     def batch(batch_requests, display_intermediate_result = true)
-      raise ArgumentError, 'Requests array is nil' unless batch_requests != nil
-      raise ArgumentError, 'There must be at least one request' unless batch_requests.length != 0
+      raise ArgumentError, 'Requests array is nil' if batch_requests.nil?
+      raise ArgumentError, 'There must be at least one request' if batch_requests.empty?
+
       form_params = {}
       id_request_to_map = {}
       request_token
-      header_params = {'Content-Type' => 'multipart/form-data'}
+      header_params = { 'Content-Type' => 'multipart/form-data' }
       @api_client.update_params_for_auth! header_params, {}, "JWT"
       batch_requests.each_with_index do |batch_request, index|
-        form_params["request-#{index}"] = Faraday::ParamPart.new(batch_request.request.to_batch_part(@api_client, batch_request.request_id, batch_request.parent_request_id), "application/http; msgtype=request")
+        form_params["request-#{index}"] = Faraday::Multipart::ParamPart.new(batch_request.request.to_batch_part(@api_client, batch_request.request_id, batch_request.parent_request_id), "application/http; msgtype=request")
         id_request_to_map[batch_request.request_id] = batch_request
       end
       url = display_intermediate_result ? "/v4.0/words/batch" : "/v4.0/words/batch?displayIntermediateResults=false"
@@ -85,14 +87,15 @@ module AsposeWordsCloud
         @api_client.config.logger.debug 'Calling API: WordsApi.call_job_result ...' if @api_client.config.debugging
         header_params = {}
         query_params = { 'id' => job_id }
-            data, status_code, headers = @api_client.call_api(
-                                                            :GET,
-                                                            'words/job',
-                                                            header_params: header_params,
-                                                            query_params: query_params,
-                                                            body: nil,
-                                                            return_raw: true)
-            [@api_client.deserialize_multipart_array(data, headers), status_code, headers]
+        data, status_code, headers = @api_client.call_api(
+          :GET,
+          'words/job',
+          header_params: header_params,
+          query_params: query_params,
+          body: nil,
+          return_raw: true
+        )
+        [@api_client.deserialize_multipart_array(data, headers), status_code, headers]
     end
 
     # Accepts all the revisions in the document.
@@ -123,12 +126,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RevisionsModificationResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RevisionsModificationResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#accept_all_revisions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -165,19 +169,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'AcceptAllRevisionsOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'AcceptAllRevisionsOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#accept_all_revisions_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = AcceptAllRevisionsOnlineResponse.new()
+        mp_data = AcceptAllRevisionsOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'RevisionsModificationResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -211,12 +216,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#append_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -253,12 +259,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'JobInfo')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'JobInfo'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#append_document_job\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -295,19 +302,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'AppendDocumentOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'AppendDocumentOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#append_document_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = AppendDocumentOnlineResponse.new()
+        mp_data = AppendDocumentOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -341,12 +349,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'JobInfo')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'JobInfo'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#append_document_online_job\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -383,12 +392,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'WordsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'WordsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#apply_style_to_document_element\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -425,19 +435,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'ApplyStyleToDocumentElementOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'ApplyStyleToDocumentElementOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#apply_style_to_document_element_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = ApplyStyleToDocumentElementOnlineResponse.new()
+        mp_data = ApplyStyleToDocumentElementOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'WordsResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -471,12 +482,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#build_report\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -513,12 +525,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#build_report_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -555,12 +568,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CompareDocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CompareDocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#compare_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -597,19 +611,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'CompareDocumentOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'CompareDocumentOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#compare_document_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = CompareDocumentOnlineResponse.new()
+        mp_data = CompareDocumentOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'CompareDocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -645,12 +660,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CompressResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CompressResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#compress_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -689,19 +705,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'CompressDocumentOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'CompressDocumentOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#compress_document_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = CompressDocumentOnlineResponse.new()
+        mp_data = CompressDocumentOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'CompressResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -735,12 +752,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#convert_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -777,12 +795,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'JobInfo')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'JobInfo'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#convert_document_job\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -796,11 +815,11 @@ module AsposeWordsCloud
     # @return [nil]
     def copy_file(request)
         begin
-        data, _status_code, _headers = copy_file_with_http_info(request)
+        _data, _status_code, _headers = copy_file_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = copy_file_with_http_info(request)
+            _data, _status_code, _headers = copy_file_with_http_info(request)
             else
             raise
             end
@@ -819,11 +838,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#copy_file\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -837,11 +857,11 @@ module AsposeWordsCloud
     # @return [nil]
     def copy_folder(request)
         begin
-        data, _status_code, _headers = copy_folder_with_http_info(request)
+        _data, _status_code, _headers = copy_folder_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = copy_folder_with_http_info(request)
+            _data, _status_code, _headers = copy_folder_with_http_info(request)
             else
             raise
             end
@@ -860,11 +880,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#copy_folder\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -901,12 +922,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StyleResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StyleResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#copy_style\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -943,19 +965,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'CopyStyleOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'CopyStyleOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#copy_style_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = CopyStyleOnlineResponse.new()
+        mp_data = CopyStyleOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'StyleResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -989,12 +1012,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'WordsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'WordsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#copy_styles_from_template\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1033,12 +1057,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#create_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1052,11 +1077,11 @@ module AsposeWordsCloud
     # @return [nil]
     def create_folder(request)
         begin
-        data, _status_code, _headers = create_folder_with_http_info(request)
+        _data, _status_code, _headers = create_folder_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = create_folder_with_http_info(request)
+            _data, _status_code, _headers = create_folder_with_http_info(request)
             else
             raise
             end
@@ -1075,11 +1100,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#create_folder\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1116,12 +1142,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentPropertyResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentPropertyResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#create_or_update_document_property\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1158,19 +1185,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'CreateOrUpdateDocumentPropertyOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'CreateOrUpdateDocumentPropertyOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#create_or_update_document_property_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = CreateOrUpdateDocumentPropertyOnlineResponse.new()
+        mp_data = CreateOrUpdateDocumentPropertyOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentPropertyResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -1204,12 +1232,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TabStopsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TabStopsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_all_paragraph_tab_stops\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1246,19 +1275,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'DeleteAllParagraphTabStopsOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'DeleteAllParagraphTabStopsOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_all_paragraph_tab_stops_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = DeleteAllParagraphTabStopsOnlineResponse.new()
+        mp_data = DeleteAllParagraphTabStopsOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'TabStopsResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -1269,11 +1299,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_bookmark(request)
         begin
-        data, _status_code, _headers = delete_bookmark_with_http_info(request)
+        _data, _status_code, _headers = delete_bookmark_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_bookmark_with_http_info(request)
+            _data, _status_code, _headers = delete_bookmark_with_http_info(request)
             else
             raise
             end
@@ -1292,11 +1322,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_bookmark\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1333,12 +1364,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_bookmark_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1353,11 +1385,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_bookmarks(request)
         begin
-        data, _status_code, _headers = delete_bookmarks_with_http_info(request)
+        _data, _status_code, _headers = delete_bookmarks_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_bookmarks_with_http_info(request)
+            _data, _status_code, _headers = delete_bookmarks_with_http_info(request)
             else
             raise
             end
@@ -1376,11 +1408,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_bookmarks\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1417,12 +1450,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_bookmarks_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1462,12 +1496,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BorderResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BorderResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_border\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1506,19 +1541,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'DeleteBorderOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'DeleteBorderOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_border_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = DeleteBorderOnlineResponse.new()
+        mp_data = DeleteBorderOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'BorderResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -1554,12 +1590,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BordersResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BordersResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_borders\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1598,19 +1635,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'DeleteBordersOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'DeleteBordersOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_borders_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = DeleteBordersOnlineResponse.new()
+        mp_data = DeleteBordersOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'BordersResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -1621,11 +1659,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_comment(request)
         begin
-        data, _status_code, _headers = delete_comment_with_http_info(request)
+        _data, _status_code, _headers = delete_comment_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_comment_with_http_info(request)
+            _data, _status_code, _headers = delete_comment_with_http_info(request)
             else
             raise
             end
@@ -1644,11 +1682,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_comment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1685,12 +1724,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_comment_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1705,11 +1745,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_comments(request)
         begin
-        data, _status_code, _headers = delete_comments_with_http_info(request)
+        _data, _status_code, _headers = delete_comments_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_comments_with_http_info(request)
+            _data, _status_code, _headers = delete_comments_with_http_info(request)
             else
             raise
             end
@@ -1728,11 +1768,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_comments\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1769,12 +1810,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_comments_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1789,11 +1831,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_custom_xml_part(request)
         begin
-        data, _status_code, _headers = delete_custom_xml_part_with_http_info(request)
+        _data, _status_code, _headers = delete_custom_xml_part_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_custom_xml_part_with_http_info(request)
+            _data, _status_code, _headers = delete_custom_xml_part_with_http_info(request)
             else
             raise
             end
@@ -1812,11 +1854,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_custom_xml_part\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1853,12 +1896,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_custom_xml_part_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1873,11 +1917,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_custom_xml_parts(request)
         begin
-        data, _status_code, _headers = delete_custom_xml_parts_with_http_info(request)
+        _data, _status_code, _headers = delete_custom_xml_parts_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_custom_xml_parts_with_http_info(request)
+            _data, _status_code, _headers = delete_custom_xml_parts_with_http_info(request)
             else
             raise
             end
@@ -1896,11 +1940,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_custom_xml_parts\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1937,12 +1982,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_custom_xml_parts_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -1957,11 +2003,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_document_property(request)
         begin
-        data, _status_code, _headers = delete_document_property_with_http_info(request)
+        _data, _status_code, _headers = delete_document_property_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_document_property_with_http_info(request)
+            _data, _status_code, _headers = delete_document_property_with_http_info(request)
             else
             raise
             end
@@ -1980,11 +2026,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_document_property\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2021,12 +2068,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_document_property_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2041,11 +2089,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_drawing_object(request)
         begin
-        data, _status_code, _headers = delete_drawing_object_with_http_info(request)
+        _data, _status_code, _headers = delete_drawing_object_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_drawing_object_with_http_info(request)
+            _data, _status_code, _headers = delete_drawing_object_with_http_info(request)
             else
             raise
             end
@@ -2064,11 +2112,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_drawing_object\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2105,12 +2154,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_drawing_object_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2125,11 +2175,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_field(request)
         begin
-        data, _status_code, _headers = delete_field_with_http_info(request)
+        _data, _status_code, _headers = delete_field_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_field_with_http_info(request)
+            _data, _status_code, _headers = delete_field_with_http_info(request)
             else
             raise
             end
@@ -2148,11 +2198,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_field\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2189,12 +2240,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_field_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2209,11 +2261,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_fields(request)
         begin
-        data, _status_code, _headers = delete_fields_with_http_info(request)
+        _data, _status_code, _headers = delete_fields_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_fields_with_http_info(request)
+            _data, _status_code, _headers = delete_fields_with_http_info(request)
             else
             raise
             end
@@ -2232,11 +2284,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_fields\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2273,12 +2326,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_fields_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2293,11 +2347,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_file(request)
         begin
-        data, _status_code, _headers = delete_file_with_http_info(request)
+        _data, _status_code, _headers = delete_file_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_file_with_http_info(request)
+            _data, _status_code, _headers = delete_file_with_http_info(request)
             else
             raise
             end
@@ -2316,11 +2370,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_file\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2334,11 +2389,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_folder(request)
         begin
-        data, _status_code, _headers = delete_folder_with_http_info(request)
+        _data, _status_code, _headers = delete_folder_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_folder_with_http_info(request)
+            _data, _status_code, _headers = delete_folder_with_http_info(request)
             else
             raise
             end
@@ -2357,11 +2412,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_folder\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2375,11 +2431,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_footnote(request)
         begin
-        data, _status_code, _headers = delete_footnote_with_http_info(request)
+        _data, _status_code, _headers = delete_footnote_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_footnote_with_http_info(request)
+            _data, _status_code, _headers = delete_footnote_with_http_info(request)
             else
             raise
             end
@@ -2398,11 +2454,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_footnote\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2439,12 +2496,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_footnote_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2459,11 +2517,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_form_field(request)
         begin
-        data, _status_code, _headers = delete_form_field_with_http_info(request)
+        _data, _status_code, _headers = delete_form_field_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_form_field_with_http_info(request)
+            _data, _status_code, _headers = delete_form_field_with_http_info(request)
             else
             raise
             end
@@ -2482,11 +2540,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_form_field\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2523,12 +2582,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_form_field_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2543,11 +2603,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_header_footer(request)
         begin
-        data, _status_code, _headers = delete_header_footer_with_http_info(request)
+        _data, _status_code, _headers = delete_header_footer_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_header_footer_with_http_info(request)
+            _data, _status_code, _headers = delete_header_footer_with_http_info(request)
             else
             raise
             end
@@ -2566,11 +2626,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_header_footer\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2607,12 +2668,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_header_footer_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2627,11 +2689,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_headers_footers(request)
         begin
-        data, _status_code, _headers = delete_headers_footers_with_http_info(request)
+        _data, _status_code, _headers = delete_headers_footers_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_headers_footers_with_http_info(request)
+            _data, _status_code, _headers = delete_headers_footers_with_http_info(request)
             else
             raise
             end
@@ -2650,11 +2712,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_headers_footers\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2691,12 +2754,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_headers_footers_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2711,11 +2775,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_macros(request)
         begin
-        data, _status_code, _headers = delete_macros_with_http_info(request)
+        _data, _status_code, _headers = delete_macros_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_macros_with_http_info(request)
+            _data, _status_code, _headers = delete_macros_with_http_info(request)
             else
             raise
             end
@@ -2734,11 +2798,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_macros\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2775,12 +2840,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_macros_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2795,11 +2861,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_office_math_object(request)
         begin
-        data, _status_code, _headers = delete_office_math_object_with_http_info(request)
+        _data, _status_code, _headers = delete_office_math_object_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_office_math_object_with_http_info(request)
+            _data, _status_code, _headers = delete_office_math_object_with_http_info(request)
             else
             raise
             end
@@ -2818,11 +2884,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_office_math_object\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2859,12 +2926,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_office_math_object_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2879,11 +2947,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_office_math_objects(request)
         begin
-        data, _status_code, _headers = delete_office_math_objects_with_http_info(request)
+        _data, _status_code, _headers = delete_office_math_objects_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_office_math_objects_with_http_info(request)
+            _data, _status_code, _headers = delete_office_math_objects_with_http_info(request)
             else
             raise
             end
@@ -2902,11 +2970,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_office_math_objects\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2943,12 +3012,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_office_math_objects_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -2963,11 +3033,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_paragraph(request)
         begin
-        data, _status_code, _headers = delete_paragraph_with_http_info(request)
+        _data, _status_code, _headers = delete_paragraph_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_paragraph_with_http_info(request)
+            _data, _status_code, _headers = delete_paragraph_with_http_info(request)
             else
             raise
             end
@@ -2986,11 +3056,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_paragraph\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3027,12 +3098,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphListFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphListFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_paragraph_list_format\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3069,19 +3141,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'DeleteParagraphListFormatOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'DeleteParagraphListFormatOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_paragraph_list_format_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = DeleteParagraphListFormatOnlineResponse.new()
+        mp_data = DeleteParagraphListFormatOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'ParagraphListFormatResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -3115,12 +3188,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_paragraph_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3158,12 +3232,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TabStopsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TabStopsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_paragraph_tab_stop\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3200,19 +3275,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'DeleteParagraphTabStopOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'DeleteParagraphTabStopOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_paragraph_tab_stop_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = DeleteParagraphTabStopOnlineResponse.new()
+        mp_data = DeleteParagraphTabStopOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'TabStopsResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -3223,11 +3299,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_run(request)
         begin
-        data, _status_code, _headers = delete_run_with_http_info(request)
+        _data, _status_code, _headers = delete_run_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_run_with_http_info(request)
+            _data, _status_code, _headers = delete_run_with_http_info(request)
             else
             raise
             end
@@ -3246,11 +3322,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_run\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3287,12 +3364,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_run_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3307,11 +3385,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_section(request)
         begin
-        data, _status_code, _headers = delete_section_with_http_info(request)
+        _data, _status_code, _headers = delete_section_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_section_with_http_info(request)
+            _data, _status_code, _headers = delete_section_with_http_info(request)
             else
             raise
             end
@@ -3330,11 +3408,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_section\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3371,12 +3450,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_section_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3391,11 +3471,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_structured_document_tag(request)
         begin
-        data, _status_code, _headers = delete_structured_document_tag_with_http_info(request)
+        _data, _status_code, _headers = delete_structured_document_tag_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_structured_document_tag_with_http_info(request)
+            _data, _status_code, _headers = delete_structured_document_tag_with_http_info(request)
             else
             raise
             end
@@ -3414,11 +3494,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_structured_document_tag\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3455,12 +3536,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_structured_document_tag_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3475,11 +3557,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_table(request)
         begin
-        data, _status_code, _headers = delete_table_with_http_info(request)
+        _data, _status_code, _headers = delete_table_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_table_with_http_info(request)
+            _data, _status_code, _headers = delete_table_with_http_info(request)
             else
             raise
             end
@@ -3498,11 +3580,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_table\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3516,11 +3599,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_table_cell(request)
         begin
-        data, _status_code, _headers = delete_table_cell_with_http_info(request)
+        _data, _status_code, _headers = delete_table_cell_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_table_cell_with_http_info(request)
+            _data, _status_code, _headers = delete_table_cell_with_http_info(request)
             else
             raise
             end
@@ -3539,11 +3622,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_table_cell\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3580,12 +3664,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_table_cell_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3623,12 +3708,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_table_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3643,11 +3729,11 @@ module AsposeWordsCloud
     # @return [nil]
     def delete_table_row(request)
         begin
-        data, _status_code, _headers = delete_table_row_with_http_info(request)
+        _data, _status_code, _headers = delete_table_row_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = delete_table_row_with_http_info(request)
+            _data, _status_code, _headers = delete_table_row_with_http_info(request)
             else
             raise
             end
@@ -3666,11 +3752,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_table_row\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3707,12 +3794,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_table_row_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3750,12 +3838,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_watermark\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3792,19 +3881,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'DeleteWatermarkOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'DeleteWatermarkOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#delete_watermark_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = DeleteWatermarkOnlineResponse.new()
+        mp_data = DeleteWatermarkOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -3838,12 +3928,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#download_file\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3880,12 +3971,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#execute_mail_merge\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3922,12 +4014,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'JobInfo')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'JobInfo'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#execute_mail_merge_job\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -3964,12 +4057,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#execute_mail_merge_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4006,12 +4100,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'JobInfo')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'JobInfo'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#execute_mail_merge_online_job\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4048,12 +4143,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RevisionsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RevisionsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_all_revisions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4090,12 +4186,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RevisionsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RevisionsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_all_revisions_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4132,12 +4229,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'AvailableFontsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'AvailableFontsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_available_fonts\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4174,12 +4272,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BookmarkResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BookmarkResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_bookmark_by_name\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4216,12 +4315,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BookmarkResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BookmarkResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_bookmark_by_name_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4258,12 +4358,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BookmarksResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BookmarksResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_bookmarks\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4300,12 +4401,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BookmarksResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BookmarksResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_bookmarks_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4344,12 +4446,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BorderResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BorderResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_border\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4388,12 +4491,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BorderResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BorderResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_border_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4430,12 +4534,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BordersResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BordersResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_borders\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4472,12 +4577,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BordersResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BordersResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_borders_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4514,12 +4620,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CommentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CommentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_comment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4556,12 +4663,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CommentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CommentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_comment_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4598,12 +4706,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CommentsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CommentsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_comments\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4640,12 +4749,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CommentsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CommentsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_comments_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4682,12 +4792,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CustomXmlPartResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CustomXmlPartResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_custom_xml_part\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4724,12 +4835,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CustomXmlPartResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CustomXmlPartResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_custom_xml_part_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4766,12 +4878,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CustomXmlPartsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CustomXmlPartsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_custom_xml_parts\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4808,12 +4921,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CustomXmlPartsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CustomXmlPartsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_custom_xml_parts_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4850,12 +4964,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4892,12 +5007,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DrawingObjectResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DrawingObjectResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_drawing_object_by_index\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4934,12 +5050,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DrawingObjectResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DrawingObjectResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_drawing_object_by_index_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -4976,12 +5093,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_drawing_object_image_data\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5018,12 +5136,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_drawing_object_image_data_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5060,12 +5179,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_drawing_object_ole_data\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5102,12 +5222,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_drawing_object_ole_data_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5144,12 +5265,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DrawingObjectsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DrawingObjectsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_drawing_objects\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5186,12 +5308,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DrawingObjectsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DrawingObjectsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_drawing_objects_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5228,12 +5351,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FieldNamesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FieldNamesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_field_names\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5270,12 +5394,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FieldNamesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FieldNamesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_field_names_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5312,12 +5437,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HyperlinkResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HyperlinkResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_hyperlink_by_index\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5354,12 +5480,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HyperlinkResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HyperlinkResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_hyperlink_by_index_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5396,12 +5523,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HyperlinksResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HyperlinksResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_hyperlinks\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5438,12 +5566,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HyperlinksResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HyperlinksResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_hyperlinks_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5480,12 +5609,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentPropertiesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentPropertiesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_properties\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5522,12 +5652,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentPropertiesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentPropertiesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_properties_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5564,12 +5695,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentPropertyResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentPropertyResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_property\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5606,12 +5738,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentPropertyResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentPropertyResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_property_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5648,12 +5781,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ProtectionDataResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ProtectionDataResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_protection\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5690,12 +5824,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ProtectionDataResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ProtectionDataResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_protection_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5732,12 +5867,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StatDataResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StatDataResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_statistics\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5774,12 +5910,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StatDataResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StatDataResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_statistics_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5816,12 +5953,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_document_with_format\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5858,12 +5996,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FieldResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FieldResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_field\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5900,12 +6039,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FieldResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FieldResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_field_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5942,12 +6082,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FieldsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FieldsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_fields\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -5984,12 +6125,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FieldsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FieldsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_fields_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6026,12 +6168,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FilesList')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FilesList'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_files_list\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6068,12 +6211,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FootnoteResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FootnoteResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_footnote\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6110,12 +6254,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FootnoteResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FootnoteResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_footnote_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6152,12 +6297,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FootnotesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FootnotesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_footnotes\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6194,12 +6340,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FootnotesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FootnotesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_footnotes_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6236,12 +6383,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FormFieldResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FormFieldResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_form_field\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6278,12 +6426,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FormFieldResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FormFieldResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_form_field_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6320,12 +6469,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FormFieldsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FormFieldsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_form_fields\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6362,12 +6512,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FormFieldsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FormFieldsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_form_fields_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6404,12 +6555,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HeaderFooterResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HeaderFooterResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_header_footer\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6446,12 +6598,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HeaderFooterResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HeaderFooterResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_header_footer_of_section\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6488,12 +6641,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HeaderFooterResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HeaderFooterResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_header_footer_of_section_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6530,12 +6684,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HeaderFooterResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HeaderFooterResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_header_footer_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6572,12 +6727,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HeaderFootersResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HeaderFootersResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_header_footers\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6614,12 +6770,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HeaderFootersResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HeaderFootersResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_header_footers_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6656,12 +6813,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'InfoResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'InfoResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_info\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6698,12 +6856,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ListResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ListResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_list\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6740,12 +6899,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ListResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ListResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_list_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6782,12 +6942,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ListsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ListsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_lists\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6824,12 +6985,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ListsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ListsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_lists_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6866,12 +7028,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'OfficeMathObjectResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'OfficeMathObjectResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_office_math_object\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6908,12 +7071,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'OfficeMathObjectResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'OfficeMathObjectResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_office_math_object_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6950,12 +7114,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'OfficeMathObjectsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'OfficeMathObjectsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_office_math_objects\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -6992,12 +7157,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'OfficeMathObjectsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'OfficeMathObjectsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_office_math_objects_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7034,12 +7200,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_paragraph\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7076,12 +7243,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_paragraph_format\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7118,12 +7286,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_paragraph_format_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7160,12 +7329,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphListFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphListFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_paragraph_list_format\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7202,12 +7372,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphListFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphListFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_paragraph_list_format_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7244,12 +7415,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_paragraph_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7286,12 +7458,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphLinkCollectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphLinkCollectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_paragraphs\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7328,12 +7501,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphLinkCollectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphLinkCollectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_paragraphs_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7370,12 +7544,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TabStopsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TabStopsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_paragraph_tab_stops\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7412,12 +7587,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TabStopsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TabStopsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_paragraph_tab_stops_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7454,12 +7630,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'PublicKeyResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'PublicKeyResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_public_key\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7496,12 +7673,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RangeTextResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RangeTextResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_range_text\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7538,12 +7716,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RangeTextResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RangeTextResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_range_text_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7580,12 +7759,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RunResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RunResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_run\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7622,12 +7802,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FontResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FontResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_run_font\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7664,12 +7845,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FontResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FontResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_run_font_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7706,12 +7888,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RunResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RunResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_run_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7748,12 +7931,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RunsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RunsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_runs\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7790,12 +7974,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RunsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RunsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_runs_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7832,12 +8017,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_section\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7874,12 +8060,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_section_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7916,12 +8103,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SectionPageSetupResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SectionPageSetupResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_section_page_setup\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -7958,12 +8146,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SectionPageSetupResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SectionPageSetupResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_section_page_setup_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8000,12 +8189,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SectionLinkCollectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SectionLinkCollectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_sections\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8042,12 +8232,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SectionLinkCollectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SectionLinkCollectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_sections_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8084,12 +8275,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SignatureCollectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SignatureCollectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_signatures\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8126,12 +8318,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SignatureCollectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SignatureCollectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_signatures_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8168,12 +8361,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StructuredDocumentTagResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StructuredDocumentTagResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_structured_document_tag\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8210,12 +8404,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StructuredDocumentTagResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StructuredDocumentTagResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_structured_document_tag_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8252,12 +8447,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StructuredDocumentTagsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StructuredDocumentTagsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_structured_document_tags\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8294,12 +8490,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StructuredDocumentTagsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StructuredDocumentTagsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_structured_document_tags_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8336,12 +8533,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StyleResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StyleResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_style\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8378,12 +8576,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StyleResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StyleResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_style_from_document_element\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8420,12 +8619,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StyleResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StyleResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_style_from_document_element_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8462,12 +8662,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StyleResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StyleResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_style_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8504,12 +8705,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StylesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StylesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_styles\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8546,12 +8748,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StylesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StylesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_styles_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8588,12 +8791,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8630,12 +8834,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableCellResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableCellResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_cell\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8672,12 +8877,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableCellFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableCellFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_cell_format\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8714,12 +8920,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableCellFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableCellFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_cell_format_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8756,12 +8963,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableCellResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableCellResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_cell_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8798,12 +9006,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8840,12 +9049,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TablePropertiesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TablePropertiesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_properties\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8882,12 +9092,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TablePropertiesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TablePropertiesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_properties_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8924,12 +9135,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableRowResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableRowResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_row\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -8966,12 +9178,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableRowFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableRowFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_row_format\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9008,12 +9221,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableRowFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableRowFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_row_format_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9050,12 +9264,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableRowResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableRowResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_table_row_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9092,12 +9307,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableLinkCollectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableLinkCollectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_tables\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9134,12 +9350,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableLinkCollectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableLinkCollectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#get_tables_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9176,12 +9393,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BookmarkResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BookmarkResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_bookmark\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9218,19 +9436,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertBookmarkOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertBookmarkOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_bookmark_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertBookmarkOnlineResponse.new()
+        mp_data = InsertBookmarkOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'BookmarkResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -9264,12 +9483,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CommentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CommentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_comment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9306,19 +9526,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertCommentOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertCommentOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_comment_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertCommentOnlineResponse.new()
+        mp_data = InsertCommentOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'CommentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -9352,12 +9573,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CustomXmlPartResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CustomXmlPartResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_custom_xml_part\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9394,19 +9616,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertCustomXmlPartOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertCustomXmlPartOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_custom_xml_part_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertCustomXmlPartOnlineResponse.new()
+        mp_data = InsertCustomXmlPartOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'CustomXmlPartResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -9440,12 +9663,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DrawingObjectResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DrawingObjectResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_drawing_object\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9484,12 +9708,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DrawingObjectResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DrawingObjectResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_drawing_object_by_reference\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9528,19 +9753,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertDrawingObjectByReferenceOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertDrawingObjectByReferenceOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_drawing_object_by_reference_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertDrawingObjectByReferenceOnlineResponse.new()
+        mp_data = InsertDrawingObjectByReferenceOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DrawingObjectResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -9574,19 +9800,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertDrawingObjectOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertDrawingObjectOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_drawing_object_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertDrawingObjectOnlineResponse.new()
+        mp_data = InsertDrawingObjectOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DrawingObjectResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -9620,12 +9847,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FieldResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FieldResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_field\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9662,19 +9890,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertFieldOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertFieldOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_field_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertFieldOnlineResponse.new()
+        mp_data = InsertFieldOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'FieldResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -9708,12 +9937,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FootnoteResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FootnoteResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_footnote\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9750,19 +9980,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertFootnoteOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertFootnoteOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_footnote_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertFootnoteOnlineResponse.new()
+        mp_data = InsertFootnoteOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'FootnoteResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -9796,12 +10027,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FormFieldResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FormFieldResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_form_field\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9838,19 +10070,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertFormFieldOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertFormFieldOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_form_field_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertFormFieldOnlineResponse.new()
+        mp_data = InsertFormFieldOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'FormFieldResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -9884,12 +10117,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'HeaderFooterResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'HeaderFooterResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_header_footer\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -9926,19 +10160,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertHeaderFooterOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertHeaderFooterOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_header_footer_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertHeaderFooterOnlineResponse.new()
+        mp_data = InsertHeaderFooterOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'HeaderFooterResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -9972,12 +10207,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ListResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ListResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_list\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10014,19 +10250,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertListOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertListOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_list_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertListOnlineResponse.new()
+        mp_data = InsertListOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'ListResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -10060,12 +10297,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TabStopsResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TabStopsResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_or_update_paragraph_tab_stop\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10102,19 +10340,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertOrUpdateParagraphTabStopOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertOrUpdateParagraphTabStopOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_or_update_paragraph_tab_stop_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertOrUpdateParagraphTabStopOnlineResponse.new()
+        mp_data = InsertOrUpdateParagraphTabStopOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'TabStopsResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -10148,12 +10387,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_page_numbers\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10190,19 +10430,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertPageNumbersOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertPageNumbersOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_page_numbers_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertPageNumbersOnlineResponse.new()
+        mp_data = InsertPageNumbersOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -10236,12 +10477,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_paragraph\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10278,19 +10520,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertParagraphOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertParagraphOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_paragraph_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertParagraphOnlineResponse.new()
+        mp_data = InsertParagraphOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'ParagraphResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -10324,12 +10567,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RunResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RunResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_run\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10366,19 +10610,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertRunOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertRunOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_run_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertRunOnlineResponse.new()
+        mp_data = InsertRunOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'RunResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -10389,11 +10634,11 @@ module AsposeWordsCloud
     # @return [nil]
     def insert_section(request)
         begin
-        data, _status_code, _headers = insert_section_with_http_info(request)
+        _data, _status_code, _headers = insert_section_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = insert_section_with_http_info(request)
+            _data, _status_code, _headers = insert_section_with_http_info(request)
             else
             raise
             end
@@ -10412,11 +10657,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_section\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10453,12 +10699,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_section_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10496,12 +10743,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StructuredDocumentTagResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StructuredDocumentTagResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_structured_document_tag\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10538,19 +10786,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertStructuredDocumentTagOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertStructuredDocumentTagOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_structured_document_tag_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertStructuredDocumentTagOnlineResponse.new()
+        mp_data = InsertStructuredDocumentTagOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'StructuredDocumentTagResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -10584,12 +10833,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StyleResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StyleResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_style\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10626,19 +10876,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertStyleOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertStyleOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_style_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertStyleOnlineResponse.new()
+        mp_data = InsertStyleOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'StyleResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -10672,12 +10923,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_table\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10714,12 +10966,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableCellResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableCellResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_table_cell\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10756,19 +11009,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertTableCellOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertTableCellOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_table_cell_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertTableCellOnlineResponse.new()
+        mp_data = InsertTableCellOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'TableCellResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -10802,19 +11056,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertTableOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertTableOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_table_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertTableOnlineResponse.new()
+        mp_data = InsertTableOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'TableResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -10848,12 +11103,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableRowResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableRowResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_table_row\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10890,19 +11146,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertTableRowOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertTableRowOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_table_row_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertTableRowOnlineResponse.new()
+        mp_data = InsertTableRowOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'TableRowResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -10936,12 +11193,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_watermark\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -10979,12 +11237,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_watermark_image\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11022,19 +11281,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertWatermarkImageOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertWatermarkImageOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_watermark_image_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertWatermarkImageOnlineResponse.new()
+        mp_data = InsertWatermarkImageOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -11068,19 +11328,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertWatermarkOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertWatermarkOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_watermark_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertWatermarkOnlineResponse.new()
+        mp_data = InsertWatermarkOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -11115,12 +11376,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_watermark_text\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11158,19 +11420,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'InsertWatermarkTextOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'InsertWatermarkTextOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#insert_watermark_text_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = InsertWatermarkTextOnlineResponse.new()
+        mp_data = InsertWatermarkTextOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -11181,11 +11444,11 @@ module AsposeWordsCloud
     # @return [nil]
     def link_header_footers_to_previous(request)
         begin
-        data, _status_code, _headers = link_header_footers_to_previous_with_http_info(request)
+        _data, _status_code, _headers = link_header_footers_to_previous_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = link_header_footers_to_previous_with_http_info(request)
+            _data, _status_code, _headers = link_header_footers_to_previous_with_http_info(request)
             else
             raise
             end
@@ -11204,11 +11467,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#link_header_footers_to_previous\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11245,12 +11509,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SaveResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SaveResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#load_web_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11287,19 +11552,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'LoadWebDocumentOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'LoadWebDocumentOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#load_web_document_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = LoadWebDocumentOnlineResponse.new()
+        mp_data = LoadWebDocumentOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'SaveResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -11310,11 +11576,11 @@ module AsposeWordsCloud
     # @return [nil]
     def merge_with_next(request)
         begin
-        data, _status_code, _headers = merge_with_next_with_http_info(request)
+        _data, _status_code, _headers = merge_with_next_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = merge_with_next_with_http_info(request)
+            _data, _status_code, _headers = merge_with_next_with_http_info(request)
             else
             raise
             end
@@ -11333,11 +11599,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#merge_with_next\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11374,12 +11641,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#merge_with_next_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11394,11 +11662,11 @@ module AsposeWordsCloud
     # @return [nil]
     def move_file(request)
         begin
-        data, _status_code, _headers = move_file_with_http_info(request)
+        _data, _status_code, _headers = move_file_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = move_file_with_http_info(request)
+            _data, _status_code, _headers = move_file_with_http_info(request)
             else
             raise
             end
@@ -11417,11 +11685,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#move_file\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11435,11 +11704,11 @@ module AsposeWordsCloud
     # @return [nil]
     def move_folder(request)
         begin
-        data, _status_code, _headers = move_folder_with_http_info(request)
+        _data, _status_code, _headers = move_folder_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = move_folder_with_http_info(request)
+            _data, _status_code, _headers = move_folder_with_http_info(request)
             else
             raise
             end
@@ -11458,11 +11727,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#move_folder\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11476,11 +11746,11 @@ module AsposeWordsCloud
     # @return [nil]
     def optimize_document(request)
         begin
-        data, _status_code, _headers = optimize_document_with_http_info(request)
+        _data, _status_code, _headers = optimize_document_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = optimize_document_with_http_info(request)
+            _data, _status_code, _headers = optimize_document_with_http_info(request)
             else
             raise
             end
@@ -11499,11 +11769,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#optimize_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11540,12 +11811,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FILES_COLLECTION')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FILES_COLLECTION'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#optimize_document_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11583,12 +11855,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ProtectionDataResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ProtectionDataResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#protect_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11625,19 +11898,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'ProtectDocumentOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'ProtectDocumentOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#protect_document_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = ProtectDocumentOnlineResponse.new()
+        mp_data = ProtectDocumentOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'ProtectionDataResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -11671,12 +11945,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RevisionsModificationResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RevisionsModificationResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#reject_all_revisions\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11713,19 +11988,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'RejectAllRevisionsOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'RejectAllRevisionsOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#reject_all_revisions_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = RejectAllRevisionsOnlineResponse.new()
+        mp_data = RejectAllRevisionsOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'RevisionsModificationResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -11759,12 +12035,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SignatureCollectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SignatureCollectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#remove_all_signatures\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11801,19 +12078,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'RemoveAllSignaturesOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'RemoveAllSignaturesOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#remove_all_signatures_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = RemoveAllSignaturesOnlineResponse.new()
+        mp_data = RemoveAllSignaturesOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'SignatureCollectionResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -11847,12 +12125,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#remove_range\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11889,19 +12168,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'RemoveRangeOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'RemoveRangeOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#remove_range_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = RemoveRangeOnlineResponse.new()
+        mp_data = RemoveRangeOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -11935,12 +12215,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#render_drawing_object\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -11977,12 +12258,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#render_drawing_object_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12019,12 +12301,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#render_math_object\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12061,12 +12344,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#render_math_object_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12103,12 +12387,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#render_page\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12145,12 +12430,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#render_page_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12187,12 +12473,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#render_paragraph\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12229,12 +12516,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#render_paragraph_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12271,12 +12559,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#render_table\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12313,12 +12602,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'File')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'File'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#render_table_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12355,12 +12645,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ReplaceTextResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ReplaceTextResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#replace_text\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12397,19 +12688,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'ReplaceTextOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'ReplaceTextOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#replace_text_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = ReplaceTextOnlineResponse.new()
+        mp_data = ReplaceTextOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'ReplaceTextResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -12443,12 +12735,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#replace_with_text\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12485,19 +12778,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'ReplaceWithTextOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'ReplaceWithTextOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#replace_with_text_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = ReplaceWithTextOnlineResponse.new()
+        mp_data = ReplaceWithTextOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -12508,11 +12802,11 @@ module AsposeWordsCloud
     # @return [nil]
     def reset_cache(request)
         begin
-        data, _status_code, _headers = reset_cache_with_http_info(request)
+        _data, _status_code, _headers = reset_cache_with_http_info(request)
         rescue ApiError => e
             if e.code == 401
             request_token
-            data, _status_code, _headers = reset_cache_with_http_info(request)
+            _data, _status_code, _headers = reset_cache_with_http_info(request)
             else
             raise
             end
@@ -12531,11 +12825,12 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'])
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body']
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#reset_cache\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12572,12 +12867,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SaveResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SaveResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#save_as\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12614,19 +12910,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'SaveAsOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'SaveAsOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#save_as_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = SaveAsOnlineResponse.new()
+        mp_data = SaveAsOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'SaveResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -12660,12 +12957,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#save_as_range\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12702,19 +13000,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'SaveAsRangeOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'SaveAsRangeOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#save_as_range_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = SaveAsRangeOnlineResponse.new()
+        mp_data = SaveAsRangeOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -12749,12 +13048,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SaveResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SaveResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#save_as_tiff\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12792,19 +13092,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'SaveAsTiffOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'SaveAsTiffOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#save_as_tiff_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = SaveAsTiffOnlineResponse.new()
+        mp_data = SaveAsTiffOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'SaveResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -12838,12 +13139,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SearchResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SearchResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#search\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12880,12 +13182,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SearchResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SearchResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#search_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12922,12 +13225,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SignatureCollectionResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SignatureCollectionResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#sign_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -12964,19 +13268,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'SignDocumentOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'SignDocumentOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#sign_document_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = SignDocumentOnlineResponse.new()
+        mp_data = SignDocumentOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'SignatureCollectionResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -13010,12 +13315,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SplitDocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SplitDocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#split_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13052,12 +13358,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'JobInfo')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'JobInfo'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#split_document_job\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13094,19 +13401,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'SplitDocumentOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'SplitDocumentOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#split_document_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = SplitDocumentOnlineResponse.new()
+        mp_data = SplitDocumentOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'SplitDocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -13140,12 +13448,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'JobInfo')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'JobInfo'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#split_document_online_job\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13182,12 +13491,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TranslateNodeIdResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TranslateNodeIdResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#translate_node_id\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13224,12 +13534,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TranslateNodeIdResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TranslateNodeIdResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#translate_node_id_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13266,12 +13577,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ProtectionDataResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ProtectionDataResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#unprotect_document\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13308,19 +13620,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UnprotectDocumentOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UnprotectDocumentOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#unprotect_document_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UnprotectDocumentOnlineResponse.new()
+        mp_data = UnprotectDocumentOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'ProtectionDataResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -13354,12 +13667,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BookmarkResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BookmarkResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_bookmark\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13396,19 +13710,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateBookmarkOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateBookmarkOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_bookmark_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateBookmarkOnlineResponse.new()
+        mp_data = UpdateBookmarkOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'BookmarkResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -13444,12 +13759,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'BorderResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'BorderResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_border\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13488,19 +13804,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateBorderOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateBorderOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_border_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateBorderOnlineResponse.new()
+        mp_data = UpdateBorderOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'BorderResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -13534,12 +13851,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CommentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CommentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_comment\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13576,19 +13894,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateCommentOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateCommentOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_comment_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateCommentOnlineResponse.new()
+        mp_data = UpdateCommentOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'CommentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -13622,12 +13941,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'CustomXmlPartResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'CustomXmlPartResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_custom_xml_part\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13664,19 +13984,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateCustomXmlPartOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateCustomXmlPartOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_custom_xml_part_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateCustomXmlPartOnlineResponse.new()
+        mp_data = UpdateCustomXmlPartOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'CustomXmlPartResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -13710,12 +14031,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DrawingObjectResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DrawingObjectResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_drawing_object\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13752,19 +14074,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateDrawingObjectOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateDrawingObjectOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_drawing_object_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateDrawingObjectOnlineResponse.new()
+        mp_data = UpdateDrawingObjectOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DrawingObjectResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -13798,12 +14121,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FieldResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FieldResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_field\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13840,19 +14164,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateFieldOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateFieldOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_field_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateFieldOnlineResponse.new()
+        mp_data = UpdateFieldOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'FieldResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -13886,12 +14211,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'DocumentResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'DocumentResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_fields\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -13928,19 +14254,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateFieldsOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateFieldsOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_fields_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateFieldsOnlineResponse.new()
+        mp_data = UpdateFieldsOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'DocumentResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -13974,12 +14301,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FootnoteResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FootnoteResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_footnote\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14016,19 +14344,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateFootnoteOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateFootnoteOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_footnote_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateFootnoteOnlineResponse.new()
+        mp_data = UpdateFootnoteOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'FootnoteResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14062,12 +14391,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FormFieldResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FormFieldResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_form_field\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14104,19 +14434,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateFormFieldOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateFormFieldOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_form_field_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateFormFieldOnlineResponse.new()
+        mp_data = UpdateFormFieldOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'FormFieldResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14150,12 +14481,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ListResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ListResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_list\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14192,12 +14524,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ListResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ListResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_list_level\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14234,19 +14567,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateListLevelOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateListLevelOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_list_level_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateListLevelOnlineResponse.new()
+        mp_data = UpdateListLevelOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'ListResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14280,19 +14614,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateListOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateListOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_list_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateListOnlineResponse.new()
+        mp_data = UpdateListOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'ListResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14326,12 +14661,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_paragraph_format\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14368,19 +14704,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateParagraphFormatOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateParagraphFormatOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_paragraph_format_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateParagraphFormatOnlineResponse.new()
+        mp_data = UpdateParagraphFormatOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'ParagraphFormatResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14414,12 +14751,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'ParagraphListFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'ParagraphListFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_paragraph_list_format\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14456,19 +14794,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateParagraphListFormatOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateParagraphListFormatOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_paragraph_list_format_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateParagraphListFormatOnlineResponse.new()
+        mp_data = UpdateParagraphListFormatOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'ParagraphListFormatResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14502,12 +14841,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'RunResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'RunResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_run\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14544,12 +14884,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FontResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FontResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_run_font\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14586,19 +14927,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateRunFontOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateRunFontOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_run_font_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateRunFontOnlineResponse.new()
+        mp_data = UpdateRunFontOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'FontResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14632,19 +14974,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateRunOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateRunOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_run_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateRunOnlineResponse.new()
+        mp_data = UpdateRunOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'RunResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14678,12 +15021,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'SectionPageSetupResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'SectionPageSetupResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_section_page_setup\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14720,19 +15064,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateSectionPageSetupOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateSectionPageSetupOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_section_page_setup_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateSectionPageSetupOnlineResponse.new()
+        mp_data = UpdateSectionPageSetupOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'SectionPageSetupResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14766,12 +15111,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StructuredDocumentTagResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StructuredDocumentTagResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_structured_document_tag\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14808,19 +15154,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateStructuredDocumentTagOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateStructuredDocumentTagOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_structured_document_tag_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateStructuredDocumentTagOnlineResponse.new()
+        mp_data = UpdateStructuredDocumentTagOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'StructuredDocumentTagResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14854,12 +15201,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'StyleResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'StyleResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_style\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14896,19 +15244,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateStyleOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateStyleOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_style_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateStyleOnlineResponse.new()
+        mp_data = UpdateStyleOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'StyleResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -14942,12 +15291,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableCellFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableCellFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_table_cell_format\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -14984,19 +15334,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateTableCellFormatOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateTableCellFormatOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_table_cell_format_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateTableCellFormatOnlineResponse.new()
+        mp_data = UpdateTableCellFormatOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'TableCellFormatResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -15030,12 +15381,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TablePropertiesResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TablePropertiesResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_table_properties\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -15072,19 +15424,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateTablePropertiesOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateTablePropertiesOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_table_properties_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateTablePropertiesOnlineResponse.new()
+        mp_data = UpdateTablePropertiesOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'TablePropertiesResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -15118,12 +15471,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'TableRowFormatResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'TableRowFormatResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_table_row_format\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -15160,19 +15514,20 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        multipart_response: true,
-                                                        return_type: 'UpdateTableRowFormatOnlineResponse')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          multipart_response: true,
+          return_type: 'UpdateTableRowFormatOnlineResponse'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#update_table_row_format_online\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
         end
 
-        mp_data = UpdateTableRowFormatOnlineResponse.new()
+        mp_data = UpdateTableRowFormatOnlineResponse.new
         mp_data.model = @api_client.deserialize(data['Model'][:data], data['Model'][:headers], 'TableRowFormatResponse')
         mp_data.document = @api_client.parse_files_collection(data['Document'][:data], data['Document'][:headers])
         [mp_data, status_code, headers]
@@ -15206,12 +15561,13 @@ module AsposeWordsCloud
         request_data = request.create_http_request(@api_client)
 
         data, status_code, headers = @api_client.call_api(
-                                                        request_data[:'method'],
-                                                        request_data[:'path'],
-                                                        header_params: request_data[:'header_params'],
-                                                        query_params: request_data[:'query_params'],
-                                                        body: request_data[:'body'],
-                                                        return_type: 'FilesUploadResult')
+          request_data[:'method'],
+          request_data[:'path'],
+          header_params: request_data[:'header_params'],
+          query_params: request_data[:'query_params'],
+          body: request_data[:'body'],
+          return_type: 'FilesUploadResult'
+        )
         if @api_client.config.debugging
         @api_client.config.logger.debug "API called:
         WordsApi#upload_file\nData: #{data.inspect}\nStatus code: #{status_code}\nHeaders: #{headers}"
@@ -15228,11 +15584,11 @@ module AsposeWordsCloud
             return data
         end
 
-        if @rsa_key == nil
+        if @rsa_key.nil?
             modulus = @api_client.config.modulus
             exponent = @api_client.config.exponent
 
-            if (modulus == nil || modulus.to_s.empty?) || (exponent == nil || exponent.to_s.empty?)
+            if (modulus.nil? || modulus.to_s.empty?) || (exponent.nil? || exponent.to_s.empty?)
                 response = self.get_public_key GetPublicKeyRequest.new
                 modulus = response.modulus
                 exponent = response.exponent
@@ -15241,15 +15597,14 @@ module AsposeWordsCloud
             @rsa_key = rsa = create_rsa_key(modulus, exponent)
         end
 
-        Base64.encode64(@rsa_key.public_encrypt(data.to_s.force_encoding("utf-8")))
+        Base64.encode64(@rsa_key.public_encrypt(data.to_s.dup.force_encoding("utf-8")))
     end
 
      #
      # Helper method to convert first letter to downcase
      #
     private def downcase_first_letter(str)
-      value = str[0].downcase + str[1..-1]
-      value
+      str[0].downcase + str[1..]
     end
 
      #
@@ -15258,15 +15613,15 @@ module AsposeWordsCloud
     private def request_token
       config = @api_client.config
       request_url = "/v4.0/words/connect/token"
-      post_data = "grant_type=client_credentials" + "&client_id=" + config.client_data['ClientId'] + "&client_secret=" + config.client_data['ClientSecret']
-      data, status_code, header = @api_client.call_api(:POST, request_url, :body => post_data, :return_type => 'Object',  :header_params => {'Content-Type': 'application/x-www-form-urlencoded'})
+      post_data = "grant_type=client_credentials&client_id=#{config.client_data['ClientId']}&client_secret=#{config.client_data['ClientSecret']}"
+      data, _status_code, _header = @api_client.call_api(:POST, request_url, :body => post_data, :return_type => 'Object', :header_params => { 'Content-Type': 'application/x-www-form-urlencoded' })
       @api_client.config.access_token = data[:access_token]
     end
 
     # requires all files inside a directory from current dir
     # @param _dir can be relative path like '/lib' or "../lib"
     private def require_all(_dir)
-      Dir[File.expand_path(File.join(File.dirname(File.absolute_path(__FILE__)), _dir)) + "/*.rb"].each do |file|
+      Dir["#{File.expand_path(File.join(File.dirname(File.absolute_path(__FILE__)), _dir))}/*.rb"].each do |file|
         require file
       end
     end
@@ -15288,7 +15643,7 @@ module AsposeWordsCloud
     end
 
     private def byte_to_hex(int)
-      int < 16 ? "0" + int.to_s(16) : int.to_s(16)
+      int < 16 ? "0#{int.to_s(16)}" : int.to_s(16)
     end
   end
 end

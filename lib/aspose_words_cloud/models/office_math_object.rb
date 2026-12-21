@@ -56,8 +56,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -113,25 +112,36 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'NodeId')
         self.node_id = attributes[:'NodeId']
       end
+
+
 
       if attributes.key?(:'Content')
         self.content = attributes[:'Content']
       end
 
+
+
       if attributes.key?(:'DisplayType')
         self.display_type = attributes[:'DisplayType']
       end
+
+
 
       if attributes.key?(:'Justification')
         self.justification = attributes[:'Justification']
       end
 
+
+
       if attributes.key?(:'MathObjectType')
         self.math_object_type = attributes[:'MathObjectType']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -139,10 +149,13 @@ module AsposeWordsCloud
     def valid?
       display_type_validator = EnumAttributeValidator.new('String', ["Display", "Inline"])
       return false unless display_type_validator.valid?(@display_type)
+
       justification_validator = EnumAttributeValidator.new('String', ["CenterGroup", "Default", "Center", "Left", "Right", "Inline"])
       return false unless justification_validator.valid?(@justification)
+
       math_object_type_validator = EnumAttributeValidator.new('String', ["OMath", "OMathPara", "Accent", "Bar", "BorderBox", "Box", "Delimiter", "Degree", "Argument", "Array", "Fraction", "Denominator", "Numerator", "Function", "FunctionName", "GroupCharacter", "Limit", "LowerLimit", "UpperLimit", "Matrix", "MatrixRow", "NAry", "Phantom", "Radical", "SubscriptPart", "SuperscriptPart", "PreSubSuperscript", "Subscript", "SubSuperscript", "Superscript", "None"])
       return false unless math_object_type_validator.valid?(@math_object_type)
+
 
       return true
     end
@@ -155,6 +168,7 @@ module AsposeWordsCloud
         unless validator.valid?(display_type)
           raise ArgumentError, "invalid value for 'display_type', must be one of #{validator.allowable_values}."
         end
+
         @display_type = display_type
       else
         @display_type = validator.allowable_values[display_type.to_i]
@@ -169,6 +183,7 @@ module AsposeWordsCloud
         unless validator.valid?(justification)
           raise ArgumentError, "invalid value for 'justification', must be one of #{validator.allowable_values}."
         end
+
         @justification = justification
       else
         @justification = validator.allowable_values[justification.to_i]
@@ -183,17 +198,18 @@ module AsposeWordsCloud
         unless validator.valid?(math_object_type)
           raise ArgumentError, "invalid value for 'math_object_type', must be one of #{validator.allowable_values}."
         end
+
         @math_object_type = math_object_type
       else
         @math_object_type = validator.allowable_values[math_object_type.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           node_id == other.node_id &&
@@ -220,6 +236,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -302,6 +319,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -325,16 +343,12 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
-      end
-      unless self.content.nil?
-          self.content.validate
-      end
+    def validate
+      self.link&.validate
+      self.content&.validate
 
     end
 

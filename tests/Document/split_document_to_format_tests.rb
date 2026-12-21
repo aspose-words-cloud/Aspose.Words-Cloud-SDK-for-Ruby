@@ -65,6 +65,7 @@ module AsposeWordsCloud
       job_handler = @words_api.split_document_job(request)
       assert_equal false, job_handler.nil?
       result = job_handler.wait_result
+      assert_equal false, result.nil?
     end
 
     #

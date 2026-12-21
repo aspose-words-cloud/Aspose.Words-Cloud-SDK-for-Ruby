@@ -88,27 +88,36 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
-      if attributes.key?(:'ChildNodes')
-        if (value = attributes[:'ChildNodes']).is_a?(Array)
-          self.child_nodes = value
-        end
+
+
+      if attributes.key?(:'ChildNodes') && (value = attributes[:'ChildNodes']).is_a?(Array)
+        self.child_nodes = value
       end
+
+
 
       if attributes.key?(:'Paragraphs')
         self.paragraphs = attributes[:'Paragraphs']
       end
 
+
+
       if attributes.key?(:'PageSetup')
         self.page_setup = attributes[:'PageSetup']
       end
+
+
 
       if attributes.key?(:'HeaderFooters')
         self.header_footers = attributes[:'HeaderFooters']
       end
 
+
+
       if attributes.key?(:'Tables')
         self.tables = attributes[:'Tables']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -121,6 +130,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           child_nodes == other.child_nodes &&
@@ -147,6 +157,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -229,6 +240,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -252,32 +264,18 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
+    def validate
+      self.link&.validate
+      self.child_nodes&.each do |element|
+          element&.validate
       end
-      unless self.child_nodes.nil?
-          for elementChildNodes in self.child_nodes
-              unless elementChildNodes.nil?
-                  elementChildNodes.validate
-              end
-          end
-      end
-      unless self.paragraphs.nil?
-          self.paragraphs.validate
-      end
-      unless self.page_setup.nil?
-          self.page_setup.validate
-      end
-      unless self.header_footers.nil?
-          self.header_footers.validate
-      end
-      unless self.tables.nil?
-          self.tables.validate
-      end
+      self.paragraphs&.validate
+      self.page_setup&.validate
+      self.header_footers&.validate
+      self.tables&.validate
 
     end
 

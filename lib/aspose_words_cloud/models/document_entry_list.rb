@@ -70,15 +70,18 @@ module AsposeWordsCloud
         self.append_all_entries_to_one_section = attributes[:'AppendAllEntriesToOneSection']
       end
 
+
+
       if attributes.key?(:'ApplyBaseDocumentHeadersAndFootersToAppendingDocuments')
         self.apply_base_document_headers_and_footers_to_appending_documents = attributes[:'ApplyBaseDocumentHeadersAndFootersToAppendingDocuments']
       end
 
-      if attributes.key?(:'DocumentEntries')
-        if (value = attributes[:'DocumentEntries']).is_a?(Array)
-          self.document_entries = value
-        end
+
+
+      if attributes.key?(:'DocumentEntries') && (value = attributes[:'DocumentEntries']).is_a?(Array)
+        self.document_entries = value
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -91,6 +94,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           append_all_entries_to_one_section == other.append_all_entries_to_one_section &&
           apply_base_document_headers_and_footers_to_appending_documents == other.apply_base_document_headers_and_footers_to_appending_documents &&
@@ -114,6 +118,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -196,6 +201,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -219,23 +225,19 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
-      if self.document_entries
-          for element in self.document_entries do
-              element.collectFilesContent(resultFilesContent);
-          end
+    def collectFilesContent(result_files_content)
+      self.document_entries&.each do |element|
+          element.collectFilesContent(result_files_content)
       end
 
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property document_entries in DocumentEntryList is required.' if self.document_entries.nil?
-      unless self.document_entries.nil?
-          for elementDocumentEntries in self.document_entries
-              unless elementDocumentEntries.nil?
-                  elementDocumentEntries.validate
-              end
-          end
+
+
+      self.document_entries&.each do |element|
+          element&.validate
       end
 
     end

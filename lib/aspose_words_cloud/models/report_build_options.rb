@@ -41,8 +41,9 @@ module AsposeWordsCloud
     # @param [String] The enum value in the form of the string
     # @return [String] The enum value
     def build_from_hash(value)
-      constantValues = ReportBuildOptions.constants.select{|c| ReportBuildOptions::const_get(c) == value}
-      raise "Invalid ENUM value #{value} for class #ReportBuildOptions" if constantValues.empty?
+      constant_values = ReportBuildOptions.constants.select { |c| ReportBuildOptions.const_get(c) == value }
+      raise "Invalid ENUM value #{value} for class #ReportBuildOptions" if constant_values.empty?
+
       value
     end
   end

@@ -159,8 +159,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -264,121 +263,180 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'Bidi')
         self.bidi = attributes[:'Bidi']
       end
+
+
 
       if attributes.key?(:'BorderAlwaysInFront')
         self.border_always_in_front = attributes[:'BorderAlwaysInFront']
       end
 
+
+
       if attributes.key?(:'BorderAppliesTo')
         self.border_applies_to = attributes[:'BorderAppliesTo']
       end
+
+
 
       if attributes.key?(:'BorderDistanceFrom')
         self.border_distance_from = attributes[:'BorderDistanceFrom']
       end
 
+
+
       if attributes.key?(:'BottomMargin')
         self.bottom_margin = attributes[:'BottomMargin']
       end
+
+
 
       if attributes.key?(:'DifferentFirstPageHeaderFooter')
         self.different_first_page_header_footer = attributes[:'DifferentFirstPageHeaderFooter']
       end
 
+
+
       if attributes.key?(:'FirstPageTray')
         self.first_page_tray = attributes[:'FirstPageTray']
       end
+
+
 
       if attributes.key?(:'FooterDistance')
         self.footer_distance = attributes[:'FooterDistance']
       end
 
+
+
       if attributes.key?(:'Gutter')
         self.gutter = attributes[:'Gutter']
       end
+
+
 
       if attributes.key?(:'HeaderDistance')
         self.header_distance = attributes[:'HeaderDistance']
       end
 
+
+
       if attributes.key?(:'LeftMargin')
         self.left_margin = attributes[:'LeftMargin']
       end
+
+
 
       if attributes.key?(:'LineNumberCountBy')
         self.line_number_count_by = attributes[:'LineNumberCountBy']
       end
 
+
+
       if attributes.key?(:'LineNumberDistanceFromText')
         self.line_number_distance_from_text = attributes[:'LineNumberDistanceFromText']
       end
+
+
 
       if attributes.key?(:'LineNumberRestartMode')
         self.line_number_restart_mode = attributes[:'LineNumberRestartMode']
       end
 
+
+
       if attributes.key?(:'LineStartingNumber')
         self.line_starting_number = attributes[:'LineStartingNumber']
       end
+
+
 
       if attributes.key?(:'Orientation')
         self.orientation = attributes[:'Orientation']
       end
 
+
+
       if attributes.key?(:'OtherPagesTray')
         self.other_pages_tray = attributes[:'OtherPagesTray']
       end
+
+
 
       if attributes.key?(:'PageHeight')
         self.page_height = attributes[:'PageHeight']
       end
 
+
+
       if attributes.key?(:'PageNumberStyle')
         self.page_number_style = attributes[:'PageNumberStyle']
       end
+
+
 
       if attributes.key?(:'PageStartingNumber')
         self.page_starting_number = attributes[:'PageStartingNumber']
       end
 
+
+
       if attributes.key?(:'PageWidth')
         self.page_width = attributes[:'PageWidth']
       end
+
+
 
       if attributes.key?(:'PaperSize')
         self.paper_size = attributes[:'PaperSize']
       end
 
+
+
       if attributes.key?(:'RestartPageNumbering')
         self.restart_page_numbering = attributes[:'RestartPageNumbering']
       end
+
+
 
       if attributes.key?(:'RightMargin')
         self.right_margin = attributes[:'RightMargin']
       end
 
+
+
       if attributes.key?(:'RtlGutter')
         self.rtl_gutter = attributes[:'RtlGutter']
       end
+
+
 
       if attributes.key?(:'SectionStart')
         self.section_start = attributes[:'SectionStart']
       end
 
+
+
       if attributes.key?(:'SuppressEndnotes')
         self.suppress_endnotes = attributes[:'SuppressEndnotes']
       end
+
+
 
       if attributes.key?(:'TopMargin')
         self.top_margin = attributes[:'TopMargin']
       end
 
+
+
       if attributes.key?(:'VerticalAlignment')
         self.vertical_alignment = attributes[:'VerticalAlignment']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -386,20 +444,28 @@ module AsposeWordsCloud
     def valid?
       border_applies_to_validator = EnumAttributeValidator.new('String', ["AllPages", "FirstPage", "OtherPages"])
       return false unless border_applies_to_validator.valid?(@border_applies_to)
+
       border_distance_from_validator = EnumAttributeValidator.new('String', ["Text", "PageEdge"])
       return false unless border_distance_from_validator.valid?(@border_distance_from)
+
       line_number_restart_mode_validator = EnumAttributeValidator.new('String', ["RestartPage", "RestartSection", "Continuous"])
       return false unless line_number_restart_mode_validator.valid?(@line_number_restart_mode)
+
       orientation_validator = EnumAttributeValidator.new('String', ["Portrait", "Landscape"])
       return false unless orientation_validator.valid?(@orientation)
+
       page_number_style_validator = EnumAttributeValidator.new('String', ["Arabic", "UppercaseRoman", "LowercaseRoman", "UppercaseLetter", "LowercaseLetter", "Ordinal", "Number", "OrdinalText", "Hex", "ChicagoManual", "Kanji", "KanjiDigit", "AiueoHalfWidth", "IrohaHalfWidth", "ArabicFullWidth", "ArabicHalfWidth", "KanjiTraditional", "KanjiTraditional2", "NumberInCircle", "DecimalFullWidth", "Aiueo", "Iroha", "LeadingZero", "Bullet", "Ganada", "Chosung", "GB1", "GB2", "GB3", "GB4", "Zodiac1", "Zodiac2", "Zodiac3", "TradChinNum1", "TradChinNum2", "TradChinNum3", "TradChinNum4", "SimpChinNum1", "SimpChinNum2", "SimpChinNum3", "SimpChinNum4", "HanjaRead", "HanjaReadDigit", "Hangul", "Hanja", "Hebrew1", "Arabic1", "Hebrew2", "Arabic2", "HindiLetter1", "HindiLetter2", "HindiArabic", "HindiCardinalText", "ThaiLetter", "ThaiArabic", "ThaiCardinalText", "VietCardinalText", "NumberInDash", "LowercaseRussian", "UppercaseRussian", "None", "Custom"])
       return false unless page_number_style_validator.valid?(@page_number_style)
+
       paper_size_validator = EnumAttributeValidator.new('String', ["A3", "A4", "A5", "B4", "B5", "Executive", "Folio", "Ledger", "Legal", "Letter", "EnvelopeDL", "Quarto", "Statement", "Tabloid", "Paper10x14", "Paper11x17", "Number10Envelope", "JisB4", "JisB5", "Custom"])
       return false unless paper_size_validator.valid?(@paper_size)
+
       section_start_validator = EnumAttributeValidator.new('String', ["Continuous", "NewColumn", "NewPage", "EvenPage", "OddPage"])
       return false unless section_start_validator.valid?(@section_start)
+
       vertical_alignment_validator = EnumAttributeValidator.new('String', ["Top", "Center", "Justify", "Bottom"])
       return false unless vertical_alignment_validator.valid?(@vertical_alignment)
+
 
       return true
     end
@@ -412,6 +478,7 @@ module AsposeWordsCloud
         unless validator.valid?(border_applies_to)
           raise ArgumentError, "invalid value for 'border_applies_to', must be one of #{validator.allowable_values}."
         end
+
         @border_applies_to = border_applies_to
       else
         @border_applies_to = validator.allowable_values[border_applies_to.to_i]
@@ -426,6 +493,7 @@ module AsposeWordsCloud
         unless validator.valid?(border_distance_from)
           raise ArgumentError, "invalid value for 'border_distance_from', must be one of #{validator.allowable_values}."
         end
+
         @border_distance_from = border_distance_from
       else
         @border_distance_from = validator.allowable_values[border_distance_from.to_i]
@@ -440,6 +508,7 @@ module AsposeWordsCloud
         unless validator.valid?(line_number_restart_mode)
           raise ArgumentError, "invalid value for 'line_number_restart_mode', must be one of #{validator.allowable_values}."
         end
+
         @line_number_restart_mode = line_number_restart_mode
       else
         @line_number_restart_mode = validator.allowable_values[line_number_restart_mode.to_i]
@@ -454,6 +523,7 @@ module AsposeWordsCloud
         unless validator.valid?(orientation)
           raise ArgumentError, "invalid value for 'orientation', must be one of #{validator.allowable_values}."
         end
+
         @orientation = orientation
       else
         @orientation = validator.allowable_values[orientation.to_i]
@@ -468,6 +538,7 @@ module AsposeWordsCloud
         unless validator.valid?(page_number_style)
           raise ArgumentError, "invalid value for 'page_number_style', must be one of #{validator.allowable_values}."
         end
+
         @page_number_style = page_number_style
       else
         @page_number_style = validator.allowable_values[page_number_style.to_i]
@@ -482,6 +553,7 @@ module AsposeWordsCloud
         unless validator.valid?(paper_size)
           raise ArgumentError, "invalid value for 'paper_size', must be one of #{validator.allowable_values}."
         end
+
         @paper_size = paper_size
       else
         @paper_size = validator.allowable_values[paper_size.to_i]
@@ -496,6 +568,7 @@ module AsposeWordsCloud
         unless validator.valid?(section_start)
           raise ArgumentError, "invalid value for 'section_start', must be one of #{validator.allowable_values}."
         end
+
         @section_start = section_start
       else
         @section_start = validator.allowable_values[section_start.to_i]
@@ -510,17 +583,18 @@ module AsposeWordsCloud
         unless validator.valid?(vertical_alignment)
           raise ArgumentError, "invalid value for 'vertical_alignment', must be one of #{validator.allowable_values}."
         end
+
         @vertical_alignment = vertical_alignment
       else
         @vertical_alignment = validator.allowable_values[vertical_alignment.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           bidi == other.bidi &&
@@ -571,6 +645,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -653,6 +728,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -676,13 +752,11 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
-      end
+    def validate
+      self.link&.validate
 
     end
 

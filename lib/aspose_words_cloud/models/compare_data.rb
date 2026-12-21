@@ -94,29 +94,42 @@ module AsposeWordsCloud
         self.advanced_options = attributes[:'AdvancedOptions']
       end
 
+
+
       if attributes.key?(:'Author')
         self.author = attributes[:'Author']
       end
+
+
 
       if attributes.key?(:'CompareOptions')
         self.compare_options = attributes[:'CompareOptions']
       end
 
+
+
       if attributes.key?(:'ComparingWithDocument')
         self.comparing_with_document = attributes[:'ComparingWithDocument']
       end
+
+
 
       if attributes.key?(:'DateTime')
         self.date_time = attributes[:'DateTime']
       end
 
+
+
       if attributes.key?(:'FileReference')
         self.file_reference = attributes[:'FileReference']
       end
 
+
+
       if attributes.key?(:'ResultDocumentFormat')
         self.result_document_format = attributes[:'ResultDocumentFormat']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -129,6 +142,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           advanced_options == other.advanced_options &&
           author == other.author &&
@@ -156,6 +170,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -238,6 +253,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -261,26 +277,20 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
-      if self.file_reference
-          self.file_reference.collectFilesContent(resultFilesContent)
-      end
-
+    def collectFilesContent(result_files_content)
+      self.file_reference&.collectFilesContent(result_files_content)
 
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property author in CompareData is required.' if self.author.nil?
+
       raise ArgumentError, 'Property file_reference in CompareData is required.' if self.file_reference.nil?
-      unless self.advanced_options.nil?
-          self.advanced_options.validate
-      end
-      unless self.compare_options.nil?
-          self.compare_options.validate
-      end
-      unless self.file_reference.nil?
-          self.file_reference.validate
-      end
+
+
+      self.advanced_options&.validate
+      self.compare_options&.validate
+      self.file_reference&.validate
 
     end
 

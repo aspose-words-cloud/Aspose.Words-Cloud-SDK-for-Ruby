@@ -13,6 +13,12 @@ This repository contains Aspose.Words Cloud SDK for Ruby source code. This SDK a
 * Watermarks and protection
 * Full read & write access to Document Object Model, including sections, paragraphs, text, images, tables, headers/footers and many others
 
+## Enhancements in Version 27.1
+
+- Breaking change: the SDK now uses Faraday 2 ('faraday' '~> 2.14' with 'faraday-multipart' '~> 1.2') instead of Faraday 1.9. Applications that pin Faraday 1 must upgrade Faraday to install this version; code that only calls 'WordsApi' methods is not affected.
+- Multipart responses are parsed by the SDK itself; the unmaintained 'multipart-parser' gem is no longer used.
+- Added the 'base64' and 'logger' gems as dependencies, as they are no longer default gems in Ruby 3.4 and later.
+
 ## Enhancements in Version 26.12
 
 - Added 'InsertDrawingObjectByReference' method to insert a drawing object with the image passed as 'FileReference': a storage path in the document folder or its subfolders, a public HTTP(S) URL, or a request part.
@@ -66,8 +72,6 @@ This repository contains Aspose.Words Cloud SDK for Ruby source code. This SDK a
 - Added 'OfficeMathExportMode' property for TextSaveOptionsData class.
 - Added 'ExportFloatingShapesAsInlineTag' property for PdfSaveOptionsData class.
 
-
-## Enhancements in Version 25.8
 
 
 
@@ -300,8 +304,6 @@ This repository contains Aspose.Words Cloud SDK for Ruby source code. This SDK a
 - Added dependsOn and resultOf features for batch requests
 - Added query parameter 'displayIntermediateResults' for batch requests. If 'false', the last response in batch will be returned only. Default is 'true'
 - Support encryption of 'CommonRequest.Password'. Automatic encryption of all passwords sent to the API server as request parameters.
-
-## Enhancements in Version 21.11
 
 
 

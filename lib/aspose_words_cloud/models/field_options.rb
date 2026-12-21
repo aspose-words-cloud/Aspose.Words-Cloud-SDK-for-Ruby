@@ -84,8 +84,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -155,55 +154,78 @@ module AsposeWordsCloud
         self.current_user = attributes[:'CurrentUser']
       end
 
+
+
       if attributes.key?(:'CustomTocStyleSeparator')
         self.custom_toc_style_separator = attributes[:'CustomTocStyleSeparator']
       end
+
+
 
       if attributes.key?(:'DefaultDocumentAuthor')
         self.default_document_author = attributes[:'DefaultDocumentAuthor']
       end
 
+
+
       if attributes.key?(:'FieldIndexFormat')
         self.field_index_format = attributes[:'FieldIndexFormat']
       end
+
+
 
       if attributes.key?(:'FieldUpdateCultureName')
         self.field_update_culture_name = attributes[:'FieldUpdateCultureName']
       end
 
+
+
       if attributes.key?(:'FieldUpdateCultureSource')
         self.field_update_culture_source = attributes[:'FieldUpdateCultureSource']
       end
+
+
 
       if attributes.key?(:'FileName')
         self.file_name = attributes[:'FileName']
       end
 
+
+
       if attributes.key?(:'IsBidiTextSupportedOnUpdate')
         self.is_bidi_text_supported_on_update = attributes[:'IsBidiTextSupportedOnUpdate']
       end
+
+
 
       if attributes.key?(:'LegacyNumberFormat')
         self.legacy_number_format = attributes[:'LegacyNumberFormat']
       end
 
+
+
       if attributes.key?(:'PreProcessCultureName')
         self.pre_process_culture_name = attributes[:'PreProcessCultureName']
       end
+
+
 
       if attributes.key?(:'TemplateName')
         self.template_name = attributes[:'TemplateName']
       end
 
+
+
       if attributes.key?(:'UseInvariantCultureNumberFormat')
         self.use_invariant_culture_number_format = attributes[:'UseInvariantCultureNumberFormat']
       end
 
-      if attributes.key?(:'BuiltInTemplatesPaths')
-        if (value = attributes[:'BuiltInTemplatesPaths']).is_a?(Array)
-          self.built_in_templates_paths = value
-        end
+
+
+      if attributes.key?(:'BuiltInTemplatesPaths') && (value = attributes[:'BuiltInTemplatesPaths']).is_a?(Array)
+        self.built_in_templates_paths = value
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -211,8 +233,10 @@ module AsposeWordsCloud
     def valid?
       field_index_format_validator = EnumAttributeValidator.new('String', ["Template", "Classic", "Fancy", "Modern", "Bulleted", "Formal", "Simple"])
       return false unless field_index_format_validator.valid?(@field_index_format)
+
       field_update_culture_source_validator = EnumAttributeValidator.new('String', ["CurrentThread", "FieldCode"])
       return false unless field_update_culture_source_validator.valid?(@field_update_culture_source)
+
 
       return true
     end
@@ -225,6 +249,7 @@ module AsposeWordsCloud
         unless validator.valid?(field_index_format)
           raise ArgumentError, "invalid value for 'field_index_format', must be one of #{validator.allowable_values}."
         end
+
         @field_index_format = field_index_format
       else
         @field_index_format = validator.allowable_values[field_index_format.to_i]
@@ -239,17 +264,18 @@ module AsposeWordsCloud
         unless validator.valid?(field_update_culture_source)
           raise ArgumentError, "invalid value for 'field_update_culture_source', must be one of #{validator.allowable_values}."
         end
+
         @field_update_culture_source = field_update_culture_source
       else
         @field_update_culture_source = validator.allowable_values[field_update_culture_source.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           current_user == other.current_user &&
           custom_toc_style_separator == other.custom_toc_style_separator &&
@@ -283,6 +309,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -365,6 +392,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -388,13 +416,11 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.current_user.nil?
-          self.current_user.validate
-      end
+    def validate
+      self.current_user&.validate
 
     end
 

@@ -34,8 +34,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -80,6 +79,7 @@ module AsposeWordsCloud
       if attributes.key?(:'MsWordVersion')
         self.ms_word_version = attributes[:'MsWordVersion']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -87,6 +87,7 @@ module AsposeWordsCloud
     def valid?
       ms_word_version_validator = EnumAttributeValidator.new('String', ["Word2000", "Word2002", "Word2003", "Word2007", "Word2010", "Word2013", "Word2016", "Word2019"])
       return false unless ms_word_version_validator.valid?(@ms_word_version)
+
 
       return true
     end
@@ -99,17 +100,18 @@ module AsposeWordsCloud
         unless validator.valid?(ms_word_version)
           raise ArgumentError, "invalid value for 'ms_word_version', must be one of #{validator.allowable_values}."
         end
+
         @ms_word_version = ms_word_version
       else
         @ms_word_version = validator.allowable_values[ms_word_version.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           ms_word_version == other.ms_word_version
     end
@@ -131,6 +133,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -213,6 +216,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -236,11 +240,13 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property ms_word_version in OptimizationOptions is required.' if self.ms_word_version.nil?
+
+
     end
 
   end

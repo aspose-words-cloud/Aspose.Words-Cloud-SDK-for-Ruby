@@ -65,11 +65,12 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
-      if attributes.key?(:'ListLevel')
-        if (value = attributes[:'ListLevel']).is_a?(Array)
-          self.list_level = value
-        end
+
+
+      if attributes.key?(:'ListLevel') && (value = attributes[:'ListLevel']).is_a?(Array)
+        self.list_level = value
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -82,6 +83,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           list_level == other.list_level
@@ -104,6 +106,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -186,6 +189,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -209,19 +213,13 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
-      end
-      unless self.list_level.nil?
-          for elementListLevel in self.list_level
-              unless elementListLevel.nil?
-                  elementListLevel.validate
-              end
-          end
+    def validate
+      self.link&.validate
+      self.list_level&.each do |element|
+          element&.validate
       end
 
     end

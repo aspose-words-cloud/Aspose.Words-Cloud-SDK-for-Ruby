@@ -61,8 +61,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -120,29 +119,42 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'NodeId')
         self.node_id = attributes[:'NodeId']
       end
+
+
 
       if attributes.key?(:'Position')
         self.position = attributes[:'Position']
       end
 
+
+
       if attributes.key?(:'FootnoteType')
         self.footnote_type = attributes[:'FootnoteType']
       end
+
+
 
       if attributes.key?(:'ReferenceMark')
         self.reference_mark = attributes[:'ReferenceMark']
       end
 
+
+
       if attributes.key?(:'Text')
         self.text = attributes[:'Text']
       end
 
+
+
       if attributes.key?(:'Content')
         self.content = attributes[:'Content']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -150,6 +162,7 @@ module AsposeWordsCloud
     def valid?
       footnote_type_validator = EnumAttributeValidator.new('String', ["Footnote", "Endnote"])
       return false unless footnote_type_validator.valid?(@footnote_type)
+
 
       return true
     end
@@ -162,17 +175,18 @@ module AsposeWordsCloud
         unless validator.valid?(footnote_type)
           raise ArgumentError, "invalid value for 'footnote_type', must be one of #{validator.allowable_values}."
         end
+
         @footnote_type = footnote_type
       else
         @footnote_type = validator.allowable_values[footnote_type.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           node_id == other.node_id &&
@@ -200,6 +214,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -282,6 +297,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -305,19 +321,13 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
-      end
-      unless self.position.nil?
-          self.position.validate
-      end
-      unless self.content.nil?
-          self.content.validate
-      end
+    def validate
+      self.link&.validate
+      self.position&.validate
+      self.content&.validate
 
     end
 

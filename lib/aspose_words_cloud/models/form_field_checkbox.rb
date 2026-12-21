@@ -144,57 +144,84 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'NodeId')
         self.node_id = attributes[:'NodeId']
       end
+
+
 
       if attributes.key?(:'Name')
         self.name = attributes[:'Name']
       end
 
+
+
       if attributes.key?(:'Enabled')
         self.enabled = attributes[:'Enabled']
       end
+
+
 
       if attributes.key?(:'StatusText')
         self.status_text = attributes[:'StatusText']
       end
 
+
+
       if attributes.key?(:'OwnStatus')
         self.own_status = attributes[:'OwnStatus']
       end
+
+
 
       if attributes.key?(:'HelpText')
         self.help_text = attributes[:'HelpText']
       end
 
+
+
       if attributes.key?(:'OwnHelp')
         self.own_help = attributes[:'OwnHelp']
       end
+
+
 
       if attributes.key?(:'CalculateOnExit')
         self.calculate_on_exit = attributes[:'CalculateOnExit']
       end
 
+
+
       if attributes.key?(:'EntryMacro')
         self.entry_macro = attributes[:'EntryMacro']
       end
+
+
 
       if attributes.key?(:'ExitMacro')
         self.exit_macro = attributes[:'ExitMacro']
       end
 
+
+
       if attributes.key?(:'IsCheckBoxExactSize')
         self.is_check_box_exact_size = attributes[:'IsCheckBoxExactSize']
       end
+
+
 
       if attributes.key?(:'CheckBoxSize')
         self.check_box_size = attributes[:'CheckBoxSize']
       end
 
+
+
       if attributes.key?(:'Checked')
         self.checked = attributes[:'Checked']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -207,6 +234,7 @@ module AsposeWordsCloud
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           node_id == other.node_id &&
@@ -241,6 +269,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -323,6 +352,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -346,15 +376,16 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property name in FormFieldCheckbox is required.' if self.name.nil?
+
       raise ArgumentError, 'Property checked in FormFieldCheckbox is required.' if self.checked.nil?
-      unless self.link.nil?
-          self.link.validate
-      end
+
+
+      self.link&.validate
 
     end
 

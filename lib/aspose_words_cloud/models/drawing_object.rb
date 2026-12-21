@@ -78,8 +78,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -147,51 +146,72 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'NodeId')
         self.node_id = attributes[:'NodeId']
       end
 
-      if attributes.key?(:'RenderLinks')
-        if (value = attributes[:'RenderLinks']).is_a?(Array)
-          self.render_links = value
-        end
+
+
+      if attributes.key?(:'RenderLinks') && (value = attributes[:'RenderLinks']).is_a?(Array)
+        self.render_links = value
       end
+
+
 
       if attributes.key?(:'Width')
         self.width = attributes[:'Width']
       end
 
+
+
       if attributes.key?(:'Height')
         self.height = attributes[:'Height']
       end
+
+
 
       if attributes.key?(:'OleDataLink')
         self.ole_data_link = attributes[:'OleDataLink']
       end
 
+
+
       if attributes.key?(:'ImageDataLink')
         self.image_data_link = attributes[:'ImageDataLink']
       end
+
+
 
       if attributes.key?(:'RelativeHorizontalPosition')
         self.relative_horizontal_position = attributes[:'RelativeHorizontalPosition']
       end
 
+
+
       if attributes.key?(:'Left')
         self.left = attributes[:'Left']
       end
+
+
 
       if attributes.key?(:'RelativeVerticalPosition')
         self.relative_vertical_position = attributes[:'RelativeVerticalPosition']
       end
 
+
+
       if attributes.key?(:'Top')
         self.top = attributes[:'Top']
       end
 
+
+
       if attributes.key?(:'WrapType')
         self.wrap_type = attributes[:'WrapType']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -199,10 +219,13 @@ module AsposeWordsCloud
     def valid?
       relative_horizontal_position_validator = EnumAttributeValidator.new('String', ["Margin", "Page", "Column", "Default", "Character", "LeftMargin", "RightMargin", "InsideMargin", "OutsideMargin"])
       return false unless relative_horizontal_position_validator.valid?(@relative_horizontal_position)
+
       relative_vertical_position_validator = EnumAttributeValidator.new('String', ["Margin", "TableDefault", "Page", "Paragraph", "TextFrameDefault", "Line", "TopMargin", "BottomMargin", "InsideMargin", "OutsideMargin"])
       return false unless relative_vertical_position_validator.valid?(@relative_vertical_position)
+
       wrap_type_validator = EnumAttributeValidator.new('String', ["Inline", "TopBottom", "Square", "None", "Tight", "Through"])
       return false unless wrap_type_validator.valid?(@wrap_type)
+
 
       return true
     end
@@ -215,6 +238,7 @@ module AsposeWordsCloud
         unless validator.valid?(relative_horizontal_position)
           raise ArgumentError, "invalid value for 'relative_horizontal_position', must be one of #{validator.allowable_values}."
         end
+
         @relative_horizontal_position = relative_horizontal_position
       else
         @relative_horizontal_position = validator.allowable_values[relative_horizontal_position.to_i]
@@ -229,6 +253,7 @@ module AsposeWordsCloud
         unless validator.valid?(relative_vertical_position)
           raise ArgumentError, "invalid value for 'relative_vertical_position', must be one of #{validator.allowable_values}."
         end
+
         @relative_vertical_position = relative_vertical_position
       else
         @relative_vertical_position = validator.allowable_values[relative_vertical_position.to_i]
@@ -243,17 +268,18 @@ module AsposeWordsCloud
         unless validator.valid?(wrap_type)
           raise ArgumentError, "invalid value for 'wrap_type', must be one of #{validator.allowable_values}."
         end
+
         @wrap_type = wrap_type
       else
         @wrap_type = validator.allowable_values[wrap_type.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           node_id == other.node_id &&
@@ -286,6 +312,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -368,6 +395,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -391,26 +419,16 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
+    def validate
+      self.link&.validate
+      self.render_links&.each do |element|
+          element&.validate
       end
-      unless self.render_links.nil?
-          for elementRenderLinks in self.render_links
-              unless elementRenderLinks.nil?
-                  elementRenderLinks.validate
-              end
-          end
-      end
-      unless self.ole_data_link.nil?
-          self.ole_data_link.validate
-      end
-      unless self.image_data_link.nil?
-          self.image_data_link.validate
-      end
+      self.ole_data_link&.validate
+      self.image_data_link&.validate
 
     end
 

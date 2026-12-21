@@ -58,8 +58,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -113,35 +112,46 @@ module AsposeWordsCloud
       # convert string to symbol for hash key
       attributes = attributes.each_with_object({}) { |(k, v), h| h[k.to_sym] = v }
 
-      if attributes.key?(:'Links')
-        if (value = attributes[:'Links']).is_a?(Array)
-          self.links = value
-        end
+      if attributes.key?(:'Links') && (value = attributes[:'Links']).is_a?(Array)
+        self.links = value
       end
+
+
 
       if attributes.key?(:'DocumentProperties')
         self.document_properties = attributes[:'DocumentProperties']
       end
 
+
+
       if attributes.key?(:'FileName')
         self.file_name = attributes[:'FileName']
       end
+
+
 
       if attributes.key?(:'FileSize')
         self.file_size = attributes[:'FileSize']
       end
 
+
+
       if attributes.key?(:'IsEncrypted')
         self.is_encrypted = attributes[:'IsEncrypted']
       end
+
+
 
       if attributes.key?(:'IsSigned')
         self.is_signed = attributes[:'IsSigned']
       end
 
+
+
       if attributes.key?(:'SourceFormat')
         self.source_format = attributes[:'SourceFormat']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -149,6 +159,7 @@ module AsposeWordsCloud
     def valid?
       source_format_validator = EnumAttributeValidator.new('String', ["Unknown", "Doc", "Dot", "DocPreWord60", "Docx", "Docm", "Dotx", "Dotm", "FlatOpc", "Rtf", "WordML", "Html", "Mhtml", "Epub", "Text", "Odt", "Ott", "Pdf", "Xps", "Tiff", "Svg", "Azw3"])
       return false unless source_format_validator.valid?(@source_format)
+
 
       return true
     end
@@ -161,17 +172,18 @@ module AsposeWordsCloud
         unless validator.valid?(source_format)
           raise ArgumentError, "invalid value for 'source_format', must be one of #{validator.allowable_values}."
         end
+
         @source_format = source_format
       else
         @source_format = validator.allowable_values[source_format.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           links == other.links &&
           document_properties == other.document_properties &&
@@ -199,6 +211,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -281,6 +294,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -304,23 +318,21 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property is_encrypted in Document is required.' if self.is_encrypted.nil?
+
       raise ArgumentError, 'Property is_signed in Document is required.' if self.is_signed.nil?
+
       raise ArgumentError, 'Property source_format in Document is required.' if self.source_format.nil?
-      unless self.links.nil?
-          for elementLinks in self.links
-              unless elementLinks.nil?
-                  elementLinks.validate
-              end
-          end
+
+
+      self.links&.each do |element|
+          element&.validate
       end
-      unless self.document_properties.nil?
-          self.document_properties.validate
-      end
+      self.document_properties&.validate
 
     end
 

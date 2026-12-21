@@ -42,8 +42,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -93,13 +92,18 @@ module AsposeWordsCloud
         self.file_reference = attributes[:'FileReference']
       end
 
+
+
       if attributes.key?(:'EncryptedPassword')
         self.encrypted_password = attributes[:'EncryptedPassword']
       end
 
+
+
       if attributes.key?(:'ImportFormatMode')
         self.import_format_mode = attributes[:'ImportFormatMode']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -107,6 +111,7 @@ module AsposeWordsCloud
     def valid?
       import_format_mode_validator = EnumAttributeValidator.new('String', ["UseDestinationStyles", "KeepSourceFormatting", "KeepDifferentStyles"])
       return false unless import_format_mode_validator.valid?(@import_format_mode)
+
 
       return true
     end
@@ -119,17 +124,18 @@ module AsposeWordsCloud
         unless validator.valid?(import_format_mode)
           raise ArgumentError, "invalid value for 'import_format_mode', must be one of #{validator.allowable_values}."
         end
+
         @import_format_mode = import_format_mode
       else
         @import_format_mode = validator.allowable_values[import_format_mode.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           file_reference == other.file_reference &&
           encrypted_password == other.encrypted_password &&
@@ -153,6 +159,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -235,6 +242,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -258,21 +266,18 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
-      if self.file_reference
-          self.file_reference.collectFilesContent(resultFilesContent)
-      end
-
-
+    def collectFilesContent(result_files_content)
+      self.file_reference&.collectFilesContent(result_files_content)
 
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property file_reference in DocumentEntry is required.' if self.file_reference.nil?
+
       raise ArgumentError, 'Property import_format_mode in DocumentEntry is required.' if self.import_format_mode.nil?
-      unless self.file_reference.nil?
-          self.file_reference.validate
-      end
+
+
+      self.file_reference&.validate
 
     end
 

@@ -42,8 +42,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -93,13 +92,18 @@ module AsposeWordsCloud
         self.job_id = attributes[:'JobId']
       end
 
+
+
       if attributes.key?(:'Message')
         self.message = attributes[:'Message']
       end
 
+
+
       if attributes.key?(:'Status')
         self.status = attributes[:'Status']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -107,6 +111,7 @@ module AsposeWordsCloud
     def valid?
       status_validator = EnumAttributeValidator.new('String', ["Unknown", "Queued", "Processing", "Succeded", "Failed"])
       return false unless status_validator.valid?(@status)
+
 
       return true
     end
@@ -119,17 +124,18 @@ module AsposeWordsCloud
         unless validator.valid?(status)
           raise ArgumentError, "invalid value for 'status', must be one of #{validator.allowable_values}."
         end
+
         @status = status
       else
         @status = validator.allowable_values[status.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           job_id == other.job_id &&
           message == other.message &&
@@ -153,6 +159,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -235,6 +242,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -258,11 +266,13 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property status in JobInfo is required.' if self.status.nil?
+
+
     end
 
   end

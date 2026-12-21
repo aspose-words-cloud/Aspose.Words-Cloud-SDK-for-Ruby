@@ -38,8 +38,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -87,9 +86,12 @@ module AsposeWordsCloud
         self.style_name = attributes[:'StyleName']
       end
 
+
+
       if attributes.key?(:'StyleType')
         self.style_type = attributes[:'StyleType']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -97,6 +99,7 @@ module AsposeWordsCloud
     def valid?
       style_type_validator = EnumAttributeValidator.new('String', ["Paragraph", "Character", "Table", "List"])
       return false unless style_type_validator.valid?(@style_type)
+
 
       return true
     end
@@ -109,17 +112,18 @@ module AsposeWordsCloud
         unless validator.valid?(style_type)
           raise ArgumentError, "invalid value for 'style_type', must be one of #{validator.allowable_values}."
         end
+
         @style_type = style_type
       else
         @style_type = validator.allowable_values[style_type.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           style_name == other.style_name &&
           style_type == other.style_type
@@ -142,6 +146,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -224,6 +229,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -247,12 +253,15 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
+    def validate
       raise ArgumentError, 'Property style_name in StyleInsert is required.' if self.style_name.nil?
+
       raise ArgumentError, 'Property style_type in StyleInsert is required.' if self.style_type.nil?
+
+
     end
 
   end

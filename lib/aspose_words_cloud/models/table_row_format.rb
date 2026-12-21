@@ -50,8 +50,7 @@ module AsposeWordsCloud
 
 
     class EnumAttributeValidator
-      attr_reader :datatype
-      attr_reader :allowable_values
+      attr_reader :datatype, :allowable_values
 
       def initialize(datatype, allowable_values)
         @allowable_values = allowable_values.map do |value|
@@ -105,21 +104,30 @@ module AsposeWordsCloud
         self.link = attributes[:'Link']
       end
 
+
+
       if attributes.key?(:'Height')
         self.height = attributes[:'Height']
       end
+
+
 
       if attributes.key?(:'HeightRule')
         self.height_rule = attributes[:'HeightRule']
       end
 
+
+
       if attributes.key?(:'AllowBreakAcrossPages')
         self.allow_break_across_pages = attributes[:'AllowBreakAcrossPages']
       end
 
+
+
       if attributes.key?(:'HeadingFormat')
         self.heading_format = attributes[:'HeadingFormat']
       end
+
     end
 
     # Check to see if the all the properties in the model are valid
@@ -127,6 +135,7 @@ module AsposeWordsCloud
     def valid?
       height_rule_validator = EnumAttributeValidator.new('String', ["AtLeast", "Exactly", "Auto"])
       return false unless height_rule_validator.valid?(@height_rule)
+
 
       return true
     end
@@ -139,17 +148,18 @@ module AsposeWordsCloud
         unless validator.valid?(height_rule)
           raise ArgumentError, "invalid value for 'height_rule', must be one of #{validator.allowable_values}."
         end
+
         @height_rule = height_rule
       else
         @height_rule = validator.allowable_values[height_rule.to_i]
       end
     end
 
-
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(other)
       return true if self.equal?(other)
+
       self.class == other.class &&
           link == other.link &&
           height == other.height &&
@@ -175,6 +185,7 @@ module AsposeWordsCloud
     # @return [Object] Returns the model itself
     def build_from_hash(attributes)
       return nil unless attributes.is_a?(Hash)
+
       self.class.swagger_types.each_pair do |key, type|
         if type =~ /\AArray<(.*)>/i
           # check to ensure the input is an array given that the the attribute
@@ -257,6 +268,7 @@ module AsposeWordsCloud
       self.class.attribute_map.each_pair do |attr, param|
         value = self.send(attr)
         next if value.nil?
+
         hash[param] = _to_hash(value)
       end
       hash
@@ -280,13 +292,11 @@ module AsposeWordsCloud
       end
     end
 
-    def collectFilesContent(resultFilesContent)
+    def collectFilesContent(result_files_content)
     end
 
-    def validate()
-      unless self.link.nil?
-          self.link.validate
-      end
+    def validate
+      self.link&.validate
 
     end
 
