@@ -3,23 +3,38 @@
 
 # Common configuration.
 AllCops:
-  TargetRubyVersion: 2.3
+  TargetRubyVersion: 3.3
+  NewCops: disable
+  SuggestExtensions: false
   Exclude:
     - lib/aspose_words_cloud/api_client.rb
-Metrics/LineLength:
-  Max: 7010
+# Generated lines carry full enum lists, URLs and descriptions from the API spec and cannot be wrapped.
+Layout/LineLength:
+  Enabled: false
 Style/AccessModifierDeclarations:
   EnforcedStyle: inline
-Metrics/ClassLength:
-  Max: 10000
-Metrics/MethodLength:
-  Max: 200
-Metrics/PerceivedComplexity:
-  Max: 100
-Metrics/CyclomaticComplexity:
-  Max: 60
-Metrics/AbcSize:
-  Max: 350
+# Class, method, block and file sizes, ABC size, complexity and parameter lists follow the API spec, not hand-written design.
+Metrics:
+  Enabled: false
+# Method names such as collectFilesContent, getFullUrl, get_response_type and fromLocalFileContent are public SDK API.
+Naming/MethodName:
+  Enabled: false
+Naming/AccessorMethodName:
+  Enabled: false
+# @baseUrl backs the public baseUrl accessor of Configuration.
+Naming/VariableName:
+  AllowedIdentifiers:
+    - baseUrl
+# WordsApi#batch takes display_intermediate_result positionally; a keyword argument would break callers.
+Style/OptionalBooleanParameter:
+  AllowedMethods:
+    - batch
+# Enum value lists come from the spec; a %w[] literal would silently split a future value that contains a space.
+Style/WordArray:
+  Enabled: false
+# The generator emits the same multi-line method skeleton whether or not the spec gives it a body.
+Style/EmptyMethod:
+  EnforcedStyle: expanded
 Style/HashSyntax:
   EnforcedStyle: no_mixed_keys
 Style/IfUnlessModifier:
@@ -38,7 +53,7 @@ Style/SymbolLiteral:
   Enabled: false
 Lint:
   Enabled: false
-Naming/UncommunicativeMethodParamName:
+Naming/MethodParameterName:
   Enabled: false
 Style/RedundantSelf:
   Enabled: false
@@ -54,13 +69,11 @@ Style/PerlBackrefs:
   Enabled: false
 Layout/MultilineOperationIndentation:
   Enabled: false
-Metrics/ParameterLists:
-  Enabled: false
 Layout/EmptyLinesAroundModuleBody:
   Enabled: false
 Layout/EmptyLinesAroundClassBody:
   Enabled: false
-Layout/LeadingBlankLines:
+Layout/LeadingEmptyLines:
   Enabled: false
 Style/Documentation:
   Enabled: false
@@ -74,7 +87,7 @@ Style/AsciiComments:
   Enabled: false
 Layout/IndentationWidth:
   Enabled: false
-Layout/Tab:
+Layout/IndentationStyle:
   Enabled: false
 Style/FrozenStringLiteralComment:
   Enabled: false
